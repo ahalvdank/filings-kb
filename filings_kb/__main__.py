@@ -315,6 +315,26 @@ def _override_trace_paths(base: TracePaths, questions: Path | None, answers_dir:
     return replace(base, **changes)
 
 
+def _override_error(args: argparse.Namespace, defaults: TracePaths) -> str | None:
+    """Why the eval-run overrides in ``args`` are unsafe, or None when they are fine.
+
+    The three flags go together, and the answers and exports dirs must lie outside the
+    committed ones (``export_all`` deletes traces whose slugs are not in the run).
+    """
+    given = {"--questions": args.questions, "--answers-dir": args.answers_dir,
+             "--exports-dir": args.exports_dir}
+    if all(v is None for v in given.values()):
+        return None
+    if any(v is None for v in given.values()):
+        return "--questions, --answers-dir and --exports-dir must all be given together"
+    for flag, chosen, committed in (("--answers-dir", args.answers_dir, defaults.answers),
+                                    ("--exports-dir", args.exports_dir, defaults.exports)):
+        target, protected = chosen.resolve(), committed.resolve()
+        if target == protected or protected in target.parents:
+            return f"{flag} {chosen} is or lies inside the committed {committed}"
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI; returns the process exit code (1 if any section failed)."""
     parser = argparse.ArgumentParser(prog="filings_kb")
@@ -351,7 +371,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "signals":
         return _run_signals(args.write_committed)
     if args.command == "traces":
-        paths = _override_trace_paths(TracePaths.default(), args.questions, args.answers_dir,
+        defaults = TracePaths.default()
+        if (error := _override_error(args, defaults)) is not None:
+            print(error)
+            return 2
+        paths = _override_trace_paths(defaults, args.questions, args.answers_dir,
                                       args.exports_dir)
         return _run_traces(args.from_cache, paths, allow_dirty=args.exports_dir is not None)
 

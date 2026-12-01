@@ -1,7 +1,7 @@
 # Draft fresh faithfulness questions (Phase M Task 6), for Andrew's review.
 # Same schema as config/questions.yaml. Renamed to questions.yaml and frozen once approved.
 # Disjoint from config/questions.yaml (tests/test_v3_faithfulness_questions.py).
-# 6 comparative (more than one filing) + 6 single-filing; 6 questions need Item 7/8 tables.
+# 6 comparative (more than one filing) + 6 single-filing; 8 questions name Item 7/8 tables.
 top_k: 20
 max_passages: 40
 max_rejected: 10

@@ -189,7 +189,7 @@ def test_traces_override_sends_rejected_answers_under_the_answers_dir(
                         lambda repo, allow_dirty=False: COMMIT)
     monkeypatch.setattr(cli.TracePaths, "default", classmethod(lambda cls: paths))
     answers = tmp_path / "eval" / "answers"
-    cli.main(["traces", "--answers-dir", str(answers),
+    cli.main(["traces", "--questions", str(paths.questions), "--answers-dir", str(answers),
               "--exports-dir", str(tmp_path / "eval" / "exports")])
     assert (answers / "rejected" / "nvda-risk.attempt1.json").exists()
     assert not paths.rejected.exists()
@@ -297,7 +297,7 @@ def test_live_exit_only_for_new_failures(
     _live(monkeypatch, store, GOOD, BAD, BAD)
     assert cli._run_traces(False, paths) == 1  # other-q is a new failure
     # Same failure again (cache hit for nvda-risk, other-q fails twice): not new -> 0.
-    _live(monkeypatch, store, BAD, BAD, BAD, BAD)
+    _live(monkeypatch, store, BAD, BAD)
     assert cli._run_traces(False, paths) == 0
     # nvda-risk now fails too: a new failure -> 1.
     (paths.answers / "nvda-risk.json").unlink()
@@ -482,3 +482,65 @@ def test_traces_live_takes_featured_from_the_current_config_on_a_cache_hit(
     flags = {t["slug"]: t["featured"]
              for t in json.loads((paths.exports / "manifest.json").read_text())["traces"]}
     assert flags == {"nvda-risk": True, "other-q": False}
+
+
+# --- eval-run override guards: never reach the committed outputs ------------------
+
+def _guarded(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> "cli.TracePaths":
+    paths = _paths(tmp_path)
+    paths.exports.mkdir(parents=True)
+    paths.answers.mkdir(parents=True)
+    monkeypatch.setattr(cli.TracePaths, "default", classmethod(lambda cls: paths))
+
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise AssertionError("a refused override must not start a run")
+
+    monkeypatch.setattr(cli, "_run_traces", refuse)
+    return paths
+
+
+def _eval_args(tmp_path: Path, **overrides: Path) -> list[str]:
+    flags = {"questions": tmp_path / "q.yaml", "answers-dir": tmp_path / "eval" / "answers",
+             "exports-dir": tmp_path / "eval" / "exports"}
+    flags.update({k.replace("_", "-"): v for k, v in overrides.items()})
+    return ["traces", *(a for k, v in flags.items() for a in (f"--{k}", str(v)))]
+
+
+@pytest.mark.parametrize("given", ["questions", "answers-dir", "exports-dir"])
+def test_traces_override_needs_all_three_flags(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str],
+    given: str,
+) -> None:
+    _guarded(monkeypatch, tmp_path)
+    argv = _eval_args(tmp_path)
+    i = argv.index(f"--{given}")
+    assert cli.main(["traces", *argv[i:i + 2]]) == 2
+    assert "given together" in capsys.readouterr().out
+
+
+def test_traces_override_refuses_the_committed_exports_dir(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    paths = _guarded(monkeypatch, tmp_path)
+    assert cli.main(_eval_args(tmp_path, exports_dir=paths.exports)) == 2
+
+
+def test_traces_override_refuses_a_dir_inside_the_committed_answers(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    paths = _guarded(monkeypatch, tmp_path)
+    assert cli.main(_eval_args(tmp_path, answers_dir=paths.answers / "eval")) == 2
+    assert cli.main(_eval_args(tmp_path, exports_dir=paths.exports / "sub")) == 2
+
+
+def test_traces_override_refuses_dotdot_and_symlink_paths_into_the_committed_dirs(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    paths = _guarded(monkeypatch, tmp_path)
+    (tmp_path / "elsewhere").mkdir()
+    dotdot = tmp_path / "elsewhere" / ".." / "clone" / "exports"
+    link = tmp_path / "link"
+    link.symlink_to(paths.answers, target_is_directory=True)
+    assert cli.main(_eval_args(tmp_path, exports_dir=dotdot)) == 2
+    assert cli.main(_eval_args(tmp_path, answers_dir=link)) == 2
+    assert cli.main(_eval_args(tmp_path, answers_dir=link / "new")) == 2
