@@ -1,0 +1,47 @@
+{
+  "total_claims": 50,
+  "precision": 0.84,
+  "precision_wilson95": [
+    0.715,
+    0.917
+  ],
+  "false_positive_rate": 0.16,
+  "failure_breakdown": {
+    "hallucinated": 1,
+    "other": 0,
+    "schema_misclassification": 0,
+    "truncated_context": 0,
+    "wrong_attribute": 6,
+    "wrong_entity_link": 0,
+    "wrong_fiscal_year": 1
+  },
+  "standard": "whole record",
+  "verbatim": {
+    "rows_total": 6613,
+    "no_public_section": {
+      "rows": 80,
+      "claims": 75
+    },
+    "whitespace": {
+      "rows": 6533,
+      "rows_verbatim": 4754,
+      "claims": 5712,
+      "claims_with_non_verbatim": 1662
+    },
+    "fold": {
+      "rows": 6533,
+      "rows_verbatim": 5683,
+      "claims": 5712,
+      "claims_with_non_verbatim": 815
+    }
+  },
+  "meta": {
+    "git_commit": "07d090e6d90cf7114e29a1b39582db58510d8fb3",
+    "measured_at": "2026-12-01T17:03:21.592864+00:00",
+    "inputs": {
+      "evals/v2/claim_audit/sheet.csv": "3045c05b9c9ab758feff1090752daba4ca85a047741b83b81546cf866f6ce520",
+      "evals/v2/claim_audit/verbatim.json": "b5d778050f1e25b877f515ebeec98221673f55a9f05d9e95fb215a1b1a6904b4"
+    },
+    "labels_by": "repository author, blind (no rank, source or judge verdict shown)"
+  }
+}

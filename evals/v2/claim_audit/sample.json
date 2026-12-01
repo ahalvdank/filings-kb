@@ -1,0 +1,1055 @@
+{
+  "meta": {
+    "excluded_no_public_section": 70,
+    "git_commit": "7a7fe0ed9d60dabbf5458a53f10a6ad0fb687808",
+    "dirty": false,
+    "db_counts": {
+      "claim_evidence": 6613,
+      "sections": 1148,
+      "chunks": 12793
+    },
+    "built_at": "2026-11-26T03:33:25.928729+00:00",
+    "seed": 20261125
+  },
+  "distinct_claims_by_type": {
+    "Risk": 2141,
+    "MaterialEvent": 968,
+    "RevenueSegment": 724,
+    "LegalProceeding": 694,
+    "CapitalReturn": 402,
+    "CapitalStructureEvent": 370,
+    "GuidanceUpdate": 207,
+    "ESGCommitment": 132,
+    "InsiderTransaction": 62
+  },
+  "per_type": {
+    "Risk": 6,
+    "MaterialEvent": 6,
+    "RevenueSegment": 6,
+    "LegalProceeding": 6,
+    "CapitalReturn": 6,
+    "CapitalStructureEvent": 5,
+    "GuidanceUpdate": 5,
+    "ESGCommitment": 5,
+    "InsiderTransaction": 5
+  },
+  "claims": [
+    {
+      "claim_id": "ca01",
+      "accession": "0000002488-23-000047",
+      "item": "Item_1A",
+      "claim_type": "Risk",
+      "name": "AMD Customer Concentration Risk",
+      "ticker": "AMD",
+      "fiscal_year": 2022,
+      "subject": "ADVANCED MICRO DEVICES INC",
+      "attributes": {
+        "category": "customer",
+        "geography": "global"
+      },
+      "excerpt": "We depend on a small number of customers for a substantial portion of our business and we expect that a small number of customers will continue to account for a significant part of our revenue in the future. If one of our key customers decides to stop buying our products, or if one of these customers materially reduces its operations or its demand for our products, our business would be materially adversely affected.",
+      "excerpts": [
+        "We depend on a small number of customers for a substantial portion of our business and we expect that a small number of customers will continue to account for a significant part of our revenue in the future. If one of our key customers decides to stop buying our products, or if one of these customers materially reduces its operations or its demand for our products, our business would be materially adversely affected."
+      ]
+    },
+    {
+      "claim_id": "ca02",
+      "accession": "0000950170-25-100235",
+      "item": "Item_1A",
+      "claim_type": "Risk",
+      "name": "MSFT Geopolitical and Adverse Economic Conditions Risk",
+      "ticker": "MSFT",
+      "fiscal_year": 2025,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "category": "macroeconomic",
+        "geography": "global"
+      },
+      "excerpt": "Abrupt political change, terrorist activity, and armed conflict, such as the ongoing conflict in Ukraine, pose economic and other risks, which may negatively impact our ability to sell to and collect from customers, increase our operating costs, or otherwise disrupt our operations in markets both directly and indirectly impacted by such events.",
+      "excerpts": [
+        "Adverse economic or market conditions could harm our business. Worsening economic conditions, including inflation, recession, pandemic, or other changes in economic conditions, may cause lower IT spending and adversely affect our results of operations.",
+        "Abrupt political change, terrorist activity, and armed conflict, such as the ongoing conflict in Ukraine, pose economic and other risks, which may negatively impact our ability to sell to and collect from customers, increase our operating costs, or otherwise disrupt our operations in markets both directly and indirectly impacted by such events."
+      ]
+    },
+    {
+      "claim_id": "ca03",
+      "accession": "0001628280-26-003942",
+      "item": "Item_1A",
+      "claim_type": "Risk",
+      "name": "META FTC Consent Order and Broad Privacy Regulation Non-Compliance Risk",
+      "ticker": "META",
+      "fiscal_year": 2025,
+      "subject": "Meta Platforms, Inc.",
+      "attributes": {
+        "category": "regulatory_risk"
+      },
+      "excerpt": "If we are unable to successfully implement and comply with the mandates of the FTC consent order (including any future modifications to the order), GDPR and UK GDPR, U.S. state privacy laws, youth social media laws, ePrivacy Directive, DMA, DSA, or other regulatory or legislative requirements, or if any relevant authority believes that we are in violation of the consent order or other applicable requirements, we may be subject to regulatory or governmental investigations or lawsuits, which may result in significant monetary fines or damages (including for loss of control of data without other damage), judgments, penalties, or other remedies, and we may also be required to make additional changes to our business practices.",
+      "excerpts": [
+        "If we are unable to successfully implement and comply with the mandates of the FTC consent order (including any future modifications to the order), GDPR and UK GDPR, U.S. state privacy laws, youth social media laws, ePrivacy Directive, DMA, DSA, or other regulatory or legislative requirements, or if any relevant authority believes that we are in violation of the consent order or other applicable requirements, we may be subject to regulatory or governmental investigations or lawsuits, which may result in significant monetary fines or damages (including for loss of control of data without other damage), judgments, penalties, or other remedies, and we may also be required to make additional changes to our business practices."
+      ]
+    },
+    {
+      "claim_id": "ca04",
+      "accession": "0000050863-26-000011",
+      "item": "Item_2",
+      "claim_type": "Risk",
+      "name": "U.S. Government CHIPS Equity Stake Governance and Dilution Risk",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "category": "governance",
+        "related_transaction": "Q3 2025 U.S. government equity issuances"
+      },
+      "excerpt": "The transactions eliminate our contractual rights to receive future funds under the commercial CHIPS Act agreement and Secure Enclave agreement in the form of grants and may limit our ability to secure grants from government entities in the future. In converting future grant funding into investments in common stock by the U.S. government, the transactions make it such that we will no longer benefit from the reduced future operating costs made possible by such grant funding.",
+      "excerpts": [
+        "The transactions eliminate our contractual rights to receive future funds under the commercial CHIPS Act agreement and Secure Enclave agreement in the form of grants and may limit our ability to secure grants from government entities in the future. In converting future grant funding into investments in common stock by the U.S. government, the transactions make it such that we will no longer benefit from the reduced future operating costs made possible by such grant funding.",
+        "The U.S. government's equity position reduces the voting and other governance rights of our other stockholders and may limit potential future transactions that may be beneficial to such stockholders. The transactions resulted in the U.S. government becoming one of our largest stockholders. The U.S. government's interests in us may not be the same as those of other stockholders.",
+        "Sales outside the U.S. accounted for 70% of our revenue for 2025. Having the U.S. government as a significant stockholder could subject us to additional regulations, obligations or restrictions, such as foreign subsidy laws or otherwise, in other countries."
+      ]
+    },
+    {
+      "claim_id": "ca05",
+      "accession": "0000002488-26-000018",
+      "item": "Item_1A",
+      "claim_type": "Risk",
+      "name": "AMD Competitive Market Intensity Risk",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "subject": "ADVANCED MICRO DEVICES INC",
+      "attributes": {
+        "category": "competitive",
+        "geography": "global"
+      },
+      "excerpt": "Intel Corporation (Intel) uses its microprocessor market position to price its products aggressively and target our customers and channel partners with special incentives. These aggressive activities have reduced and may reduce our unit sales and average selling prices for many of our products, adversely affecting our business. Similarly, Nvidia Corporation (Nvidia) leverages its market position in data center GPU, financial resources, and proprietary software ecosystem to promote its systems and influences customers who do business with us.",
+      "excerpts": [
+        "Some of our competitors may possess stronger market positions, larger customer bases, more design wins, and greater financial, sales, marketing, and distribution resources than us. As a result, they may be able to acquire market share or limit our ability to do so, more effectively capitalize on new market opportunities, and transition their products more efficiently than we can.",
+        "Intel Corporation (Intel) uses its microprocessor market position to price its products aggressively and target our customers and channel partners with special incentives. These aggressive activities have reduced and may reduce our unit sales and average selling prices for many of our products, adversely affecting our business. Similarly, Nvidia Corporation (Nvidia) leverages its market position in data center GPU, financial resources, and proprietary software ecosystem to promote its systems and influences customers who do business with us.",
+        "in September 2025, Nvidia announced a partnership and investment in Intel to partner on new data center and client platform products. This partnership may result in increased competition and pricing pressure for our products or could prevent us from participating in other opportunities, which could materially adversely impact our business, financial condition and margins."
+      ]
+    },
+    {
+      "claim_id": "ca06",
+      "accession": "0001652044-26-000018",
+      "item": "Item_1C",
+      "claim_type": "Risk",
+      "name": "GOOGL Material Future Cybersecurity Incident Risk",
+      "ticker": "GOOGL",
+      "fiscal_year": 2025,
+      "subject": "Alphabet Inc.",
+      "attributes": {
+        "category": "cybersecurity",
+        "note": "Business strategy, results of operations and financial condition not materially affected to date but no assurance provided against future material impact"
+      },
+      "excerpt": "Our business strategy, results of operations and financial condition have not been materially affected by risks from cybersecurity threats, including as a result of previously identified cybersecurity incidents, but we cannot provide assurance that they will not be materially affected in the future by such risks or any future material incidents.",
+      "excerpts": [
+        "Our business strategy, results of operations and financial condition have not been materially affected by risks from cybersecurity threats, including as a result of previously identified cybersecurity incidents, but we cannot provide assurance that they will not be materially affected in the future by such risks or any future material incidents."
+      ]
+    },
+    {
+      "claim_id": "ca07",
+      "accession": "0000050863-25-000009",
+      "item": "Item_15",
+      "claim_type": "MaterialEvent",
+      "name": "INTC FY2024 Share-Based Compensation Disclosure",
+      "ticker": "INTC",
+      "fiscal_year": 2024,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "espp_proceeds_usd": 972000000,
+        "espp_shares_purchased_millions": 39,
+        "event_type": "compensation_disclosure",
+        "fiscal_year": 2024,
+        "rsu_psu_units_outstanding_millions": 117.4,
+        "share_based_compensation_usd": 3400000000,
+        "unrecognized_compensation_usd": 2700000000
+      },
+      "excerpt": "Share-based compensation recognized in 2024 was $3.4 billion ($3.2 billion in 2023 and $3.1 billion in 2022). During 2024, the actual tax benefit that we realized for the tax deduction from share-based awards totaled $684 million ($571 million in 2023 and $478 million in 2022).",
+      "excerpts": [
+        "Share-based compensation recognized in 2024 was $3.4 billion ($3.2 billion in 2023 and $3.1 billion in 2022). During 2024, the actual tax benefit that we realized for the tax deduction from share-based awards totaled $684 million ($571 million in 2023 and $478 million in 2022)."
+      ]
+    },
+    {
+      "claim_id": "ca08",
+      "accession": "0000019617-24-000225",
+      "item": "Item_15",
+      "claim_type": "MaterialEvent",
+      "name": "JPM Acquisition of First Republic Bank",
+      "ticker": "JPM",
+      "fiscal_year": 2023,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "consideration": "FDIC receivership asset purchase",
+        "effective_date": "2023-05-01",
+        "event_type": "acquisition",
+        "target_company": "First Republic Bank"
+      },
+      "excerpt": "On May 1, 2023, JPMorgan Chase acquired certain assets and assumed certain liabilities of First Republic Bank (the \"First Republic acquisition\") from the Federal Deposit Insurance Corporation (\"FDIC\"), as receiver. The Firm believes that the First Republic acquisition is complementary to the Firm's existing franchises. The acquisition resulted in an estimated bargain purchase gain, which represents the excess of the estimated fair value of the net assets acquired above the purchase price.",
+      "excerpts": [
+        "On May 1, 2023, JPMorgan Chase acquired certain assets and assumed certain liabilities of First Republic Bank (the \"First Republic acquisition\") from the Federal Deposit Insurance Corporation (\"FDIC\"), as receiver.",
+        "The following table presents selected impacts to CCB, CB, AWM and Corporate associated with First Republic from the acquisition date of May 1, 2023.",
+        "Loans increased, reflecting: •$146 billion of loans associated with First Republic, •growth in new accounts in Card Services, as well as higher revolving balances, which continued to normalize to pre-pandemic levels, and •growth in Auto loans due to net originations.",
+        "Included the preliminary estimated bargain purchase gain of $2.7 billion recorded in other income. For the year ended December 31, 2023, reflects measurement period adjustments of $63 million, resulting in an estimated bargain purchase gain of $2.8 billion for the year ended December 31, 2023.",
+        "Includes the impact of the First Republic acquisition. Refer to Notes 6 and 34 for additional information.",
+        "$608 million to establish the allowance for the First Republic loans and lending-related commitments in the second quarter of 2023; and net charge-offs of $316 million, up $232 million, primarily driven by Real Estate, predominantly concentrated in Office.",
+        "Noninterest revenue was $132 million, compared with a loss of $1.8 billion in the prior year, driven by: the $2.8 billion estimated bargain purchase gain associated with the First Republic acquisition",
+        "$1.0 billion associated with First Republic, predominantly driven by integration and restructuring costs as well as expenses recorded in the second quarter of 2023 with respect to individuals associated with First Republic who did not become employees of the Firm until July 2, 2023",
+        "The net increase also included $61 billion of deposits associated with First Republic, primarily reflected in CCB, AWM and CB.",
+        "The Firm continues to convert certain operations, and to integrate clients, products and services, associated with First Republic. Accordingly, reporting classifications and internal risk rating profiles in the wholesale portfolio may change in future periods.",
+        "As of December 31, 2023, retained loans increased $68.8 billion predominantly driven by the impact of First Republic. Lending-related commitments increased $64.8 billion, driven by the impact of First Republic, and net portfolio activity in CIB and CB.",
+        "The net addition also included $1.2 billion to establish the allowance for the First Republic loans and lending-related commitments in the second quarter of 2023.",
+        "As a result of the First Republic acquisition, the Firm recorded an allowance for credit losses for the loans acquired and lending-related commitments assumed as of May 1, 2023.",
+        "As of December 31, 2023, other intangible assets reflected core deposit and certain wealth management customer relationship intangibles related to the First Republic acquisition, and asset management contracts related to the Firm's acquisition of the remaining 51% interest in CIFM. Refer to Note 34 for additional information on the First Republic acquisition.",
+        "On May 1, 2023, JPMorgan Chase acquired certain assets and assumed certain liabilities of First Republic Bank (the \"First Republic acquisition\") from the Federal Deposit Insurance Corporation (\"FDIC\"), as receiver. The Firm believes that the First Republic acquisition is complementary to the Firm's existing franchises. The acquisition resulted in an estimated bargain purchase gain, which represents the excess of the estimated fair value of the net assets acquired above the purchase price.",
+        "The First Republic acquisition resulted in a preliminary estimated bargain purchase gain of $2.7 billion. The Firm has continued to progress in the settlement process with the FDIC and refine its acquisition-date fair value estimates. As a result, during the year ended December 31, 2023, adjustments totaling $63 million were made, increasing the estimated bargain purchase gain to $2.8 billion."
+      ]
+    },
+    {
+      "claim_id": "ca09",
+      "accession": "0000950170-24-087843",
+      "item": "Item_8",
+      "claim_type": "MaterialEvent",
+      "name": "MSFT Acquisition of Activision Blizzard",
+      "ticker": "MSFT",
+      "fiscal_year": 2024,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "consideration": "primarily cash",
+        "effective_date": "2023-10-13",
+        "event_type": "acquisition",
+        "goodwill_assigned_usd": 50969000000,
+        "operating_loss_since_acquisition_usd": 1362000000,
+        "purchase_price_usd": 75400000000,
+        "reported_segment": "More Personal Computing",
+        "revenue_contribution_since_acquisition_usd": 5729000000,
+        "target_company": "Activision Blizzard, Inc."
+      },
+      "excerpt": "On October 13, 2023, the Company completed the acquisition of Activision Blizzard, Inc. The Company accounted for the Activision Blizzard, Inc., acquisition as a business combination and, accordingly, allocated the purchase price to the assets acquired and liabilities assumed based on their respective estimated fair values as of the date of acquisition. Identifiable intangible assets acquired included marketing-related intangible assets, technology-based intangible assets, and customer-related intangible assets. The excess of the purchase consideration over the fair value of identifiable assets acquired and liabilities assumed was recorded as goodwill.",
+      "excerpts": [
+        "On October 13, 2023, we completed our acquisition of Activision Blizzard, Inc. (\"Activision Blizzard\") for a total purchase price of $75.4 billion, consisting primarily of cash. Activision Blizzard is a leader in game development and an interactive entertainment content publisher. The acquisition will accelerate the growth in our gaming business across mobile, PC, console, and cloud gaming. The financial results of Activision Blizzard have been included in our consolidated financial statements since the date of the acquisition. Activision Blizzard is reported as part of our More Personal Computing segment.",
+        "Following is the net impact of the Activision Blizzard acquisition on our consolidated income statements since the date of acquisition: Revenue $5,729 Operating loss (1,362) for the year ended June 30, 2024. The change of Activision Blizzard content from third-party to first-party is reflected in the net impact.",
+        "On October 13, 2023, the Company completed the acquisition of Activision Blizzard, Inc. The Company accounted for the Activision Blizzard, Inc., acquisition as a business combination and, accordingly, allocated the purchase price to the assets acquired and liabilities assumed based on their respective estimated fair values as of the date of acquisition. Identifiable intangible assets acquired included marketing-related intangible assets, technology-based intangible assets, and customer-related intangible assets. The excess of the purchase consideration over the fair value of identifiable assets acquired and liabilities assumed was recorded as goodwill."
+      ]
+    },
+    {
+      "claim_id": "ca10",
+      "accession": "0000050863-26-000011",
+      "item": "Item_1A",
+      "claim_type": "MaterialEvent",
+      "name": "INTC CEO Appointment of Lip-Bu Tan (March 2025)",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "effective_date": "2025-03",
+        "event_type": "management_change",
+        "incoming_executive": "Lip-Bu Tan",
+        "role": "Chief Executive Officer"
+      },
+      "excerpt": "Lip-Bu Tan has been our Chief Executive Officer since March 2025 and serves on the company's Board of Directors.",
+      "excerpts": [
+        "Lip-Bu Tan has been our Chief Executive Officer since March 2025 and serves on the company's Board of Directors."
+      ]
+    },
+    {
+      "claim_id": "ca11",
+      "accession": "0001045810-26-000021",
+      "item": "Item_7_MDA",
+      "claim_type": "MaterialEvent",
+      "name": "NVDA H20 Export Control $4.5B Charge",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "subject": "NVIDIA CORP",
+      "attributes": {
+        "charge_usd": 4500000000,
+        "effective_date": "2025-04",
+        "event_type": "regulatory_action",
+        "geography": "China",
+        "product": "H20"
+      },
+      "excerpt": "In April 2025, the USG informed us that a license is required for exports of our H20 product into the China market. As a result of these requirements, we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations, as the demand for H20 diminished.",
+      "excerpts": [
+        "In April 2025, the USG informed us that a license is required for exports of our H20 product into the China market. As a result of these requirements, we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations, as the demand for H20 diminished."
+      ]
+    },
+    {
+      "claim_id": "ca12",
+      "accession": "0000012927-25-000015",
+      "item": "Item_8",
+      "claim_type": "MaterialEvent",
+      "name": "BA 2024 777X Program Reach-Forward Loss",
+      "ticker": "BA",
+      "fiscal_year": 2024,
+      "subject": "BOEING CO",
+      "attributes": {
+        "charge_usd": 3499000000,
+        "event_type": "goodwill_impairment",
+        "note": "Reach-forward loss recorded as reduction of deferred production costs and other non-recurring costs in inventory; closest available event_type to a program-level impairment charge"
+      },
+      "excerpt": "During the year ended December 31, 2024, we determined that estimated costs to complete the 777X program plus the costs already included in 777X inventory exceed estimated revenues from the program. The resulting reach-forward loss of $3,499 was recorded as a reduction of deferred production costs and other non-recurring costs.",
+      "excerpts": [
+        "During the year ended December 31, 2024, we determined that estimated costs to complete the 777X program plus the costs already included in 777X inventory exceed estimated revenues from the program. The resulting reach-forward loss of $3,499 was recorded as a reduction of deferred production costs and other non-recurring costs."
+      ]
+    },
+    {
+      "claim_id": "ca13",
+      "accession": "0000050863-26-000011",
+      "item": "Item_15",
+      "claim_type": "RevenueSegment",
+      "name": "INTC CCG Segment",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "subject": "INTEL CORP",
+      "attributes": {},
+      "excerpt": "Year Ended (In Millions)Dec 27, 2025 Intel Products CCGDCAITotal Intel Products Intel Foundry All Other Corporate Unallocated Intersegment Eliminations Total Consolidated Revenue$32,228 $16,919 $49,147 $17,826 $3,563 $— $(17,683)$52,853 Cost of sales and operating expenses 22,911 13,497 36,408 28,144 3,299 5,518 (18,302)55,067 Operating income (loss) $9,317 $3,422 $12,739 $(10,318)$264 $(5,518)$619 $(2,214)",
+      "excerpts": [
+        "Year Ended (In Millions)Dec 27, 2025 Intel Products CCGDCAITotal Intel Products Intel Foundry All Other Corporate Unallocated Intersegment Eliminations Total Consolidated Revenue$32,228 $16,919 $49,147 $17,826 $3,563 $— $(17,683)$52,853 Cost of sales and operating expenses 22,911 13,497 36,408 28,144 3,299 5,518 (18,302)55,067 Operating income (loss) $9,317 $3,422 $12,739 $(10,318)$264 $(5,518)$619 $(2,214)"
+      ]
+    },
+    {
+      "claim_id": "ca14",
+      "accession": "0001652044-22-000019",
+      "item": "Item_1",
+      "claim_type": "RevenueSegment",
+      "name": "GOOGL Google Services Segment",
+      "ticker": "GOOGL",
+      "fiscal_year": 2021,
+      "subject": "Alphabet Inc.",
+      "attributes": {},
+      "excerpt": "Google Services' core products and platforms include ads, Android, Chrome, hardware, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube, each with broad and growing adoption by users around the world.",
+      "excerpts": [
+        "Google Services' core products and platforms include ads, Android, Chrome, hardware, Gmail, Google Drive, Google Maps, Google Photos, Google Play, Search, and YouTube, each with broad and growing adoption by users around the world."
+      ]
+    },
+    {
+      "claim_id": "ca15",
+      "accession": "0001018724-22-000005",
+      "item": "Item_8",
+      "claim_type": "RevenueSegment",
+      "name": "AMZN North America Segment",
+      "ticker": "AMZN",
+      "fiscal_year": 2021,
+      "subject": "AMAZON COM INC",
+      "attributes": {},
+      "excerpt": "North America\n\nNet sales$170,773 $236,282 $279,833 \n\nOperating expenses163,740 227,631 272,562 \n\nOperating income$7,033 $8,651 $7,271",
+      "excerpts": [
+        "North America\n\nNet sales$170,773 $236,282 $279,833 \n\nOperating expenses163,740 227,631 272,562 \n\nOperating income$7,033 $8,651 $7,271"
+      ]
+    },
+    {
+      "claim_id": "ca16",
+      "accession": "0000012927-22-000010",
+      "item": "Item_7_MDA",
+      "claim_type": "RevenueSegment",
+      "name": "BA Commercial Airplanes Segment",
+      "ticker": "BA",
+      "fiscal_year": 2021,
+      "subject": "BOEING CO",
+      "attributes": {},
+      "excerpt": "BCA loss from operations was $6,475 million in 2021 compared with $13,847 million in 2020. The 2021 loss includes a reach-forward loss on the 787 program of $3,460 million, abnormal production costs related to 737 MAX of $1,887 million, and abnormal production costs related to the 787 program of $468 million resulting from continued production issues, inspections and rework, partially offset by higher 737 MAX deliveries.",
+      "excerpts": [
+        "BCA revenues increased by $3,331 million in 2021 compared with 2020 primarily due to higher 737 MAX deliveries driven by recertification and return to service in most jurisdictions and the absence of charges for 737 MAX customer considerations which reduced revenues in 2020, partially offset by lower 787 deliveries in 2021.",
+        "BCA loss from operations was $6,475 million in 2021 compared with $13,847 million in 2020. The 2021 loss includes a reach-forward loss on the 787 program of $3,460 million, abnormal production costs related to 737 MAX of $1,887 million, and abnormal production costs related to the 787 program of $468 million resulting from continued production issues, inspections and rework, partially offset by higher 737 MAX deliveries."
+      ]
+    },
+    {
+      "claim_id": "ca17",
+      "accession": "0001628280-26-008131",
+      "item": "Item_15",
+      "claim_type": "RevenueSegment",
+      "name": "JPM Commissions and Other Fees",
+      "ticker": "JPM",
+      "fiscal_year": 2025,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {},
+      "excerpt": "Total commissions and other fees$8,539 $7,530 $6,836\n\nCommissions and other fees are earned primarily by CIB, CCB and AWM.",
+      "excerpts": [
+        "Total commissions and other fees$8,539 $7,530 $6,836\n\nCommissions and other fees are earned primarily by CIB, CCB and AWM."
+      ]
+    },
+    {
+      "claim_id": "ca18",
+      "accession": "0001652044-22-000019",
+      "item": "Item_8",
+      "claim_type": "RevenueSegment",
+      "name": "GOOGL Google Search & Other Segment",
+      "ticker": "GOOGL",
+      "fiscal_year": 2021,
+      "subject": "Alphabet Inc.",
+      "attributes": {},
+      "excerpt": "Google Search & other$98,115 $104,062 $148,951",
+      "excerpts": [
+        "Google Search & other$98,115 $104,062 $148,951"
+      ]
+    },
+    {
+      "claim_id": "ca19",
+      "accession": "0001018724-25-000004",
+      "item": "Item_8",
+      "claim_type": "LegalProceeding",
+      "name": "Amazon Biometric Privacy Class Actions",
+      "ticker": "AMZN",
+      "fiscal_year": 2024,
+      "subject": "AMAZON COM INC",
+      "attributes": {
+        "court": "United States District Court for the Northern District of Illinois",
+        "status": "pending",
+        "subject": "Illinois Biometric Information Privacy Act violations"
+      },
+      "excerpt": "Beginning in June 2019 with Wilcosky v. Amazon.com, Inc., now pending in the United States District Court for the Northern District of Illinois (\"N.D. Ill.\"), private litigants have filed a number of cases in U.S. federal and state courts, including Hogan v. Amazon.com, Inc. (N.D. Ill.), alleging, among other things, that Amazon's collection, storage, use, retention, and protection of biometric identifiers violated the Illinois Biometric Information Privacy Act.",
+      "excerpts": [
+        "Beginning in June 2019 with Wilcosky v. Amazon.com, Inc., now pending in the United States District Court for the Northern District of Illinois (\"N.D. Ill.\"), private litigants have filed a number of cases in U.S. federal and state courts, including Hogan v. Amazon.com, Inc. (N.D. Ill.), alleging, among other things, that Amazon's collection, storage, use, retention, and protection of biometric identifiers violated the Illinois Biometric Information Privacy Act."
+      ]
+    },
+    {
+      "claim_id": "ca20",
+      "accession": "0001652044-24-000022",
+      "item": "Item_8",
+      "claim_type": "LegalProceeding",
+      "name": "State AG Ad Tech Antitrust v. Google (E.D. Tex.)",
+      "ticker": "GOOGL",
+      "fiscal_year": 2023,
+      "subject": "Alphabet Inc.",
+      "attributes": {
+        "counterparty": "State Attorneys General",
+        "court": "U.S. District Court for the Eastern District of Texas",
+        "filed": "2020-12-16",
+        "status": "pending",
+        "subject": "advertising technology antitrust",
+        "trial_scheduled": "2025-03"
+      },
+      "excerpt": "On December 16, 2020, a number of state Attorneys General filed an antitrust complaint in the U.S. District Court for the Eastern District of Texas, alleging that Google violated U.S. antitrust laws as well as state deceptive trade laws relating to its advertising technology, and a trial is scheduled for March 2025.",
+      "excerpts": [
+        "On December 16, 2020, a number of state Attorneys General filed an antitrust complaint in the U.S. District Court for the Eastern District of Texas, alleging that Google violated U.S. antitrust laws as well as state deceptive trade laws relating to its advertising technology, and a trial is scheduled for March 2025."
+      ]
+    },
+    {
+      "claim_id": "ca21",
+      "accession": "0000012927-24-000010",
+      "item": "Item_7_MDA",
+      "claim_type": "LegalProceeding",
+      "name": "Boeing SEC 737 MAX Enforcement Settlement",
+      "ticker": "BA",
+      "fiscal_year": 2023,
+      "subject": "BOEING CO",
+      "attributes": {
+        "counterparty": "Securities and Exchange Commission",
+        "matter": "737 MAX accidents",
+        "settlement_amount_usd": 200000000,
+        "status": "settled"
+      },
+      "excerpt": "Eliminations and other unallocated expense increased by $498 million in 2022 primarily due to a $200 million settlement with the Securities and Exchange Commission related to the 737 MAX accidents, lower income from operating investments and an increase in environmental remediation expense.",
+      "excerpts": [
+        "Eliminations and other unallocated expense increased by $498 million in 2022 primarily due to a $200 million settlement with the Securities and Exchange Commission related to the 737 MAX accidents, lower income from operating investments and an increase in environmental remediation expense."
+      ]
+    },
+    {
+      "claim_id": "ca22",
+      "accession": "0000012927-22-000010",
+      "item": "Item_1A",
+      "claim_type": "LegalProceeding",
+      "name": "SEC Investigation into Boeing re 737 MAX",
+      "ticker": "BA",
+      "fiscal_year": 2021,
+      "subject": "BOEING CO",
+      "attributes": {
+        "counterparty": "U.S. Securities and Exchange Commission",
+        "status": "pending",
+        "subject": "737 MAX evaluation by the FAA"
+      },
+      "excerpt": "We also are fully cooperating with U.S. government investigations related to the accidents and the 737 MAX, including an ongoing investigation by the Securities and Exchange Commission.",
+      "excerpts": [
+        "We also are fully cooperating with U.S. government investigations related to the accidents and the 737 MAX, including an ongoing investigation by the Securities and Exchange Commission."
+      ]
+    },
+    {
+      "claim_id": "ca23",
+      "accession": "0001652044-22-000019",
+      "item": "Item_8",
+      "claim_type": "LegalProceeding",
+      "name": "GOOGL Irish Tax Authority Examination 2014-2020",
+      "ticker": "GOOGL",
+      "fiscal_year": 2021,
+      "subject": "Alphabet Inc.",
+      "attributes": {
+        "counterparty": "Irish tax authorities",
+        "jurisdiction": "Ireland",
+        "status": "pending",
+        "years_under_examination": "2014-2020"
+      },
+      "excerpt": "The tax years 2014 through 2020 remain subject to examination by the appropriate governmental agencies for Irish tax purposes. There are other ongoing audits in various other jurisdictions that are not material to our financial statements.",
+      "excerpts": [
+        "The tax years 2014 through 2020 remain subject to examination by the appropriate governmental agencies for Irish tax purposes. There are other ongoing audits in various other jurisdictions that are not material to our financial statements."
+      ]
+    },
+    {
+      "claim_id": "ca24",
+      "accession": "0001018724-22-000005",
+      "item": "Item_8",
+      "claim_type": "LegalProceeding",
+      "name": "European Commission State Aid Appeal re Amazon Luxembourg Tax",
+      "ticker": "AMZN",
+      "fiscal_year": 2021,
+      "subject": "AMAZON COM INC",
+      "attributes": {
+        "counterparty": "European Commission",
+        "ec_appeal_to_coj_date": "2021-07",
+        "eu_general_court_annulment_date": "2021-05",
+        "investigation_opened": "2014-10",
+        "status": "appealed",
+        "subject": "EU state aid rules compliance re Luxembourg corporate income tax treatment"
+      },
+      "excerpt": "On October 4, 2017, the European Commission announced its decision that determinations by the tax authorities in Luxembourg did not comply with European Union rules on state aid. Based on that decision the European Commission announced an estimated recovery amount of approximately €250 million, plus interest, for the period May 2006 through June 2014, and ordered Luxembourg tax authorities to calculate the actual amount of additional taxes subject to recovery. On May 12, 2021, the European Union General Court annulled the European Commission's state aid decision. In July 2021, the European Commission appealed the decision to the European Court of Justice.",
+      "excerpts": [
+        "On October 4, 2017, the European Commission announced its decision that determinations by the tax authorities in Luxembourg did not comply with European Union rules on state aid. Based on that decision the European Commission announced an estimated recovery amount of approximately €250 million, plus interest, for the period May 2006 through June 2014, and ordered Luxembourg tax authorities to calculate the actual amount of additional taxes subject to recovery. On May 12, 2021, the European Union General Court annulled the European Commission's state aid decision. In July 2021, the European Commission appealed the decision to the European Court of Justice."
+      ]
+    },
+    {
+      "claim_id": "ca25",
+      "accession": "0001652044-23-000016",
+      "item": "Item_7_MDA",
+      "claim_type": "CapitalReturn",
+      "name": "GOOGL April 2022 $70B Share Repurchase Authorization",
+      "ticker": "GOOGL",
+      "fiscal_year": 2022,
+      "subject": "Alphabet Inc.",
+      "attributes": {
+        "amount_repurchased_in_2022_usd": 59300000000,
+        "amount_usd": 70000000000,
+        "effective_date": "2022-04",
+        "remaining_authorization_usd": 28100000000,
+        "return_type": "repurchase_authorization",
+        "shares_repurchased_in_2022": 530000000
+      },
+      "excerpt": "In April 2022, the Board of Directors of Alphabet authorized the company to repurchase up to $70.0 billion of its Class A and Class C shares. As of December 31, 2022, $28.1 billion remains available for Class A and Class C share repurchases. In accordance with the authorization of the Board of Directors of Alphabet, during 2022 we repurchased and subsequently retired 530 million shares for $59.3 billion.",
+      "excerpts": [
+        "In April 2022, the Board of Directors of Alphabet authorized the company to repurchase up to $70.0 billion of its Class A and Class C shares. As of December 31, 2022, $28.1 billion remains available for Class A and Class C share repurchases. In accordance with the authorization of the Board of Directors of Alphabet, during 2022 we repurchased and subsequently retired 530 million shares for $59.3 billion."
+      ]
+    },
+    {
+      "claim_id": "ca26",
+      "accession": "0001564590-22-026876",
+      "item": "Item_5",
+      "claim_type": "CapitalReturn",
+      "name": "MSFT Q4 FY2022 Quarterly Dividend",
+      "ticker": "MSFT",
+      "fiscal_year": 2022,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "amount_usd": 4627000000,
+        "declaration_date": "2022-06-14",
+        "effective_date": "2022-09-08",
+        "per_share": 0.62,
+        "record_date": "2022-08-18",
+        "return_type": "dividend"
+      },
+      "excerpt": "Our Board of Directors declared the following dividends during the fourth quarter of fiscal year 2022: Declaration Date June 14, 2022, Record Date August 18, 2022, Payment Date September 8, 2022, Dividend Per Share $0.62, Amount $4,627 (in millions).",
+      "excerpts": [
+        "Our Board of Directors declared the following dividends during the fourth quarter of fiscal year 2022: Declaration Date June 14, 2022, Record Date August 18, 2022, Payment Date September 8, 2022, Dividend Per Share $0.62, Amount $4,627 (in millions)."
+      ]
+    },
+    {
+      "claim_id": "ca27",
+      "accession": "0001193125-26-323660",
+      "item": "Item_7_MDA",
+      "claim_type": "CapitalReturn",
+      "name": "MSFT $60B Share Repurchase Program",
+      "ticker": "MSFT",
+      "fiscal_year": 2026,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "amount_usd": 60000000000,
+        "as_of_date": "2026-06-30",
+        "remaining_authorization_usd": 40600000000,
+        "return_type": "repurchase_authorization"
+      },
+      "excerpt": "As of June 30, 2026, $40.6 billion remained of our $60 billion share repurchase program.",
+      "excerpts": [
+        "As of June 30, 2026, $40.6 billion remained of our $60 billion share repurchase program."
+      ]
+    },
+    {
+      "claim_id": "ca28",
+      "accession": "0000019617-24-000225",
+      "item": "Item_15",
+      "claim_type": "CapitalReturn",
+      "name": "JPM Quarterly Common Dividend $1.05 Per Share",
+      "ticker": "JPM",
+      "fiscal_year": 2023,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "per_share": 1.05,
+        "return_type": "dividend"
+      },
+      "excerpt": "The Firm's quarterly common stock dividend is currently $1.05 per share. The Firm's dividends are subject to approval by the Board of Directors on a quarterly basis.",
+      "excerpts": [
+        "The Firm's quarterly common stock dividend is currently $1.05 per share. The Firm's dividends are subject to approval by the Board of Directors on a quarterly basis."
+      ]
+    },
+    {
+      "claim_id": "ca29",
+      "accession": "0001326801-24-000012",
+      "item": "Item_7_MDA",
+      "claim_type": "CapitalReturn",
+      "name": "META FY2023 Class A Common Stock Repurchases",
+      "ticker": "META",
+      "fiscal_year": 2023,
+      "subject": "Meta Platforms, Inc.",
+      "attributes": {
+        "amount_usd": 20030000000,
+        "period": "FY2023",
+        "remaining_authorization_usd": 30930000000,
+        "return_type": "buyback",
+        "shares_repurchased": 92000000
+      },
+      "excerpt": "In 2023, we repurchased and subsequently retired 92 million shares of our Class A common stock for an aggregate amount of $20.03 billion, which includes the 1% excise tax accruals as a result of the Inflation Reduction Act of 2022. As of December 31, 2023, $30.93 billion remained available and authorized for repurchases.",
+      "excerpts": [
+        "In 2023, we repurchased and subsequently retired 92 million shares of our Class A common stock for an aggregate amount of $20.03 billion, which includes the 1% excise tax accruals as a result of the Inflation Reduction Act of 2022. As of December 31, 2023, $30.93 billion remained available and authorized for repurchases."
+      ]
+    },
+    {
+      "claim_id": "ca30",
+      "accession": "0000012927-23-000007",
+      "item": "Item_5",
+      "claim_type": "CapitalReturn",
+      "name": "BA Share Repurchase Program Termination",
+      "ticker": "BA",
+      "fiscal_year": 2022,
+      "subject": "BOEING CO",
+      "attributes": {
+        "note": "Board of Directors terminated prior authorization on March 21, 2020; no open market repurchases since April 2019",
+        "return_type": "repurchase_authorization",
+        "status": "terminated",
+        "suspension_since": "2019-04",
+        "termination_date": "2020-03-21"
+      },
+      "excerpt": "On March 21, 2020, the Board of Directors terminated its prior authorization to repurchase shares of the Company's outstanding common stock. Share repurchases under this open market repurchase program have been suspended since April 2019.",
+      "excerpts": [
+        "On March 21, 2020, the Board of Directors terminated its prior authorization to repurchase shares of the Company's outstanding common stock. Share repurchases under this open market repurchase program have been suspended since April 2019."
+      ]
+    },
+    {
+      "claim_id": "ca31",
+      "accession": "0000050863-22-000007",
+      "item": "Item_5",
+      "claim_type": "CapitalStructureEvent",
+      "name": "INTC 2021 $5.0B Senior Notes Issuance",
+      "ticker": "INTC",
+      "fiscal_year": 2021,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "instrument_type": "notes",
+        "issuance_year": "2021",
+        "principal_usd": 5000000000
+      },
+      "excerpt": "During 2021, we issued a total of $5.0 billion aggregate principal amount of senior notes, and entered into a $5.0 billion variable-rate revolving credit facility that matures in March 2026.",
+      "excerpts": [
+        "During 2021, we issued a total of $5.0 billion aggregate principal amount of senior notes, and entered into a $5.0 billion variable-rate revolving credit facility that matures in March 2026."
+      ]
+    },
+    {
+      "claim_id": "ca32",
+      "accession": "0000050863-23-000006",
+      "item": "Item_2",
+      "claim_type": "CapitalStructureEvent",
+      "name": "INTC FY2022 Commercial Paper Issuance ($3.9B)",
+      "ticker": "INTC",
+      "fiscal_year": 2022,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "instrument_type": "notes",
+        "principal_usd": 3945000000
+      },
+      "excerpt": "Issuance of commercial paper, net of issuance costs 3,945",
+      "excerpts": [
+        "Issuance of commercial paper, net of issuance costs 3,945"
+      ]
+    },
+    {
+      "claim_id": "ca33",
+      "accession": "0000050863-26-000011",
+      "item": "Item_2",
+      "claim_type": "CapitalStructureEvent",
+      "name": "INTC August 2025 U.S. Government Agreement Equity and Warrant Issuance",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "agreement_date": "2025-08",
+        "instrument_type": "equity_issuance",
+        "net_proceeds_usd": 11835000000,
+        "shares_issued_millions": 580,
+        "warrant_proceeds_usd": 110000000
+      },
+      "excerpt": "Includes $110 million of allocated proceeds to warrants from the U.S. Government Agreement we entered into in August 2025.",
+      "excerpts": [
+        "Net proceeds attributed to common stock and warrants issued, and Escrowed Shares12,706 — —",
+        "Includes $110 million of allocated proceeds to warrants from the U.S. Government Agreement we entered into in August 2025."
+      ]
+    },
+    {
+      "claim_id": "ca34",
+      "accession": "0001628280-26-008131",
+      "item": "Item_15",
+      "claim_type": "CapitalStructureEvent",
+      "name": "JPM 2025 Parent Company Subordinated Debt Issuance",
+      "ticker": "JPM",
+      "fiscal_year": 2025,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "instrument_type": "bonds",
+        "issuance_year": 2025,
+        "issuer": "JPMorgan Chase & Co. (Parent Company)",
+        "principal_usd": 4000000000
+      },
+      "excerpt": "Subordinated debt4,000",
+      "excerpts": [
+        "Subordinated debt4,000"
+      ]
+    },
+    {
+      "claim_id": "ca35",
+      "accession": "0000050863-24-000010",
+      "item": "Item_2",
+      "claim_type": "CapitalStructureEvent",
+      "name": "Intel 2023 Oregon and Arizona Bonds Remarketing",
+      "ticker": "INTC",
+      "fiscal_year": 2023,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "coupons": [
+          "3.8%",
+          "4.1%"
+        ],
+        "instrument_type": "bonds",
+        "maturity_range": "2035-2040",
+        "principal_usd": 423000000
+      },
+      "excerpt": "In 2023, we remarketed $423 million aggregate principal amount of bonds issued by the Industrial Development Authority of the City of Chandler, Arizona (the Arizona bonds) and the State of Oregon Business Development Commission (the Oregon bonds). The bonds are unsecured general obligations in accordance with loan agreements we entered into with each of the Industrial Development Authority of the City of Chandler, Arizona (CIDA) and the State of Oregon Business Development Commission. The bonds mature in 2035 and 2040 and have 3.8% and 4.1% coupons.",
+      "excerpts": [
+        "In 2023, we remarketed $423 million aggregate principal amount of bonds issued by the Industrial Development Authority of the City of Chandler, Arizona (the Arizona bonds) and the State of Oregon Business Development Commission (the Oregon bonds). The bonds are unsecured general obligations in accordance with loan agreements we entered into with each of the Industrial Development Authority of the City of Chandler, Arizona (CIDA) and the State of Oregon Business Development Commission. The bonds mature in 2035 and 2040 and have 3.8% and 4.1% coupons."
+      ]
+    },
+    {
+      "claim_id": "ca36",
+      "accession": "0001652044-24-000022",
+      "item": "Item_7_MDA",
+      "claim_type": "GuidanceUpdate",
+      "name": "GOOGL FY2024 Technical Infrastructure Capex Increase Guidance",
+      "ticker": "GOOGL",
+      "fiscal_year": 2023,
+      "subject": "Alphabet Inc.",
+      "attributes": {
+        "metric": "capital_expenditures_technical_infrastructure",
+        "new_value": "increase_relative_to_FY2023",
+        "period": "FY2024",
+        "update_type": "confirmation"
+      },
+      "excerpt": "We expect to increase, relative to 2023, our investment in our technical infrastructure, including servers, network equipment, and data centers, to support the growth of our business and our long-term initiatives, in particular in support of AI products and services.",
+      "excerpts": [
+        "We expect to increase, relative to 2023, our investment in our technical infrastructure, including servers, network equipment, and data centers, to support the growth of our business and our long-term initiatives, in particular in support of AI products and services."
+      ]
+    },
+    {
+      "claim_id": "ca37",
+      "accession": "0000034088-25-000010",
+      "item": "Item_5",
+      "claim_type": "GuidanceUpdate",
+      "name": "XOM $20B Annual Share Repurchase Pace Guidance Through 2026",
+      "ticker": "XOM",
+      "fiscal_year": 2024,
+      "subject": "EXXON MOBIL CORP",
+      "attributes": {
+        "metric": "share_repurchase_pace",
+        "new_value": "20000000000",
+        "period": "through 2026",
+        "unit": "USD_per_year",
+        "update_type": "confirmation"
+      },
+      "excerpt": "In its 2024 Corporate Plan Update released December 11, 2024, the Corporation stated that it expects to continue its share repurchase program with a $20 billion repurchase pace per year through 2026, assuming reasonable market conditions.",
+      "excerpts": [
+        "In its 2024 Corporate Plan Update released December 11, 2024, the Corporation stated that it expects to continue its share repurchase program with a $20 billion repurchase pace per year through 2026, assuming reasonable market conditions."
+      ]
+    },
+    {
+      "claim_id": "ca38",
+      "accession": "0000050863-26-000011",
+      "item": "Item_8",
+      "claim_type": "GuidanceUpdate",
+      "name": "INTC 2025 Restructuring Plan Total Charge Estimate",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "subject": "INTEL CORP",
+      "attributes": {
+        "metric": "total_restructuring_charges_2025_plan",
+        "new_value": 2200000000,
+        "period": "FY2025-FY2026",
+        "unit": "USD",
+        "update_type": "confirmation"
+      },
+      "excerpt": "The cumulative cost of the 2025 Restructuring Plan as of December 27, 2025 was $2.0 billion. Any changes to our estimates or timing will be reflected in our results of operations in future periods. We expect to recognize total charges of approximately $2.2 billion under the 2025 Restructuring Plan. A substantial majority of actions pursuant to the 2025 Restructuring Plan were completed in the fourth quarter of 2025 with the remainder expected to be completed in 2026.",
+      "excerpts": [
+        "The cumulative cost of the 2025 Restructuring Plan as of December 27, 2025 was $2.0 billion. Any changes to our estimates or timing will be reflected in our results of operations in future periods. We expect to recognize total charges of approximately $2.2 billion under the 2025 Restructuring Plan. A substantial majority of actions pursuant to the 2025 Restructuring Plan were completed in the fourth quarter of 2025 with the remainder expected to be completed in 2026."
+      ]
+    },
+    {
+      "claim_id": "ca39",
+      "accession": "0000093410-22-000019",
+      "item": "Item_1",
+      "claim_type": "GuidanceUpdate",
+      "name": "CVX 2022 Production Outlook",
+      "ticker": "CVX",
+      "fiscal_year": 2021,
+      "subject": "CHEVRON CORP",
+      "attributes": {
+        "brent_assumption_usd_per_barrel": 60.0,
+        "excl_contract_expirations_and_asset_sales": "up_2_to_5pct",
+        "metric": "worldwide_oil_equivalent_production",
+        "new_value": "flat_to_down_3pct_vs_2021",
+        "period": "FY2022",
+        "unit": "pct_change_yoy",
+        "update_type": "confirmation"
+      },
+      "excerpt": "The company estimates its average worldwide oil-equivalent production in 2022 to be flat to down three percent compared to 2021 assuming a Brent crude oil price of $60 per barrel and excluding the impact of asset sales that may close in 2022. Excluding contract expirations and 2022 asset sales, 2022 production is expected to increase by two to five percent compared to 2021.",
+      "excerpts": [
+        "The company estimates its average worldwide oil-equivalent production in 2022 to be flat to down three percent compared to 2021 assuming a Brent crude oil price of $60 per barrel and excluding the impact of asset sales that may close in 2022. Excluding contract expirations and 2022 asset sales, 2022 production is expected to increase by two to five percent compared to 2021."
+      ]
+    },
+    {
+      "claim_id": "ca40",
+      "accession": "0001628280-26-003942",
+      "item": "Item_7_MDA",
+      "claim_type": "GuidanceUpdate",
+      "name": "META 2026 Capital Expenditure Guidance",
+      "ticker": "META",
+      "fiscal_year": 2025,
+      "subject": "Meta Platforms, Inc.",
+      "attributes": {
+        "metric": "capital_expenditures",
+        "new_value": "$115B-$135B",
+        "period": "FY2026",
+        "unit": "USD",
+        "update_type": "confirmation"
+      },
+      "excerpt": "We anticipate making capital expenditures of approximately $115 billion to $135 billion in 2026 to support our AI efforts and core business.",
+      "excerpts": [
+        "We anticipate making capital expenditures of approximately $115 billion to $135 billion in 2026 to support our AI efforts and core business."
+      ]
+    },
+    {
+      "claim_id": "ca41",
+      "accession": "0000093410-24-000013",
+      "item": "Item_1",
+      "claim_type": "ESGCommitment",
+      "name": "CVX Lower Carbon Energy Strategy",
+      "ticker": "CVX",
+      "fiscal_year": 2023,
+      "subject": "CHEVRON CORP",
+      "attributes": {
+        "commitment_type": "ghg_reduction",
+        "focus_areas": [
+          "renewable_fuels",
+          "carbon_capture_and_offsets",
+          "hydrogen"
+        ],
+        "scope": "operations_and_lower_carbon_businesses"
+      },
+      "excerpt": "Chevron's strategy is to leverage our strengths to safely deliver lower carbon energy to a growing world. Our objective is to safely deliver higher returns, lower carbon and superior shareholder value in any business environment. We aim to grow our oil and gas business, lower the carbon intensity of our operations and grow lower carbon businesses in renewable fuels, carbon capture and offsets, hydrogen and other emerging technologies.",
+      "excerpts": [
+        "Chevron's strategy is to leverage our strengths to safely deliver lower carbon energy to a growing world. Our objective is to safely deliver higher returns, lower carbon and superior shareholder value in any business environment. We aim to grow our oil and gas business, lower the carbon intensity of our operations and grow lower carbon businesses in renewable fuels, carbon capture and offsets, hydrogen and other emerging technologies."
+      ]
+    },
+    {
+      "claim_id": "ca42",
+      "accession": "0000950170-24-087843",
+      "item": "Item_1",
+      "claim_type": "ESGCommitment",
+      "name": "MSFT 2030 Carbon Negative Commitment",
+      "ticker": "MSFT",
+      "fiscal_year": 2024,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "commitment_date": "2020",
+        "commitment_type": "carbon_neutral",
+        "note": "commitment is carbon negative, more aggressive than carbon neutral",
+        "target_year": 2030
+      },
+      "excerpt": "In 2020, we committed to being a carbon negative, water positive, and zero waste company by 2030.",
+      "excerpts": [
+        "In 2020, we committed to being a carbon negative, water positive, and zero waste company by 2030."
+      ]
+    },
+    {
+      "claim_id": "ca43",
+      "accession": "0000002488-24-000012",
+      "item": "Item_8",
+      "claim_type": "ESGCommitment",
+      "name": "AMD Sustainability-Linked Revolving Credit GHG Pricing",
+      "ticker": "AMD",
+      "fiscal_year": 2023,
+      "subject": "ADVANCED MICRO DEVICES INC",
+      "attributes": {
+        "commitment_type": "ghg_reduction",
+        "note": "Revolving Credit Agreement contains sustainability-linked pricing with interest rate and facility fee reductions or increases based on meeting or missing greenhouse gas emissions targets"
+      },
+      "excerpt": "The Revolving Credit Agreement also contains a sustainability-linked pricing component which provides for interest rate and facility fee reductions or increases based on the Company meeting or missing targets related to environmental sustainability, specifically greenhouse gas emissions.",
+      "excerpts": [
+        "The Revolving Credit Agreement also contains a sustainability-linked pricing component which provides for interest rate and facility fee reductions or increases based on the Company meeting or missing targets related to environmental sustainability, specifically greenhouse gas emissions."
+      ]
+    },
+    {
+      "claim_id": "ca44",
+      "accession": "0001564590-22-026876",
+      "item": "Item_1",
+      "claim_type": "ESGCommitment",
+      "name": "MSFT Racial Equity Initiative DEI Commitment",
+      "ticker": "MSFT",
+      "fiscal_year": 2022,
+      "subject": "MICROSOFT CORP",
+      "attributes": {
+        "commitment_type": "dei",
+        "goal": "double_Black_African_American_Hispanic_Latinx_leaders_US",
+        "investment_usd": 150000000,
+        "target_year": 2025
+      },
+      "excerpt": "Increasing representation and strengthening inclusion: build on our momentum, adding a $150 million investment to strengthen inclusion and double the number of Black, African American, Hispanic, and Latinx leaders in the United States by 2025.",
+      "excerpts": [
+        "Increasing representation and strengthening inclusion: build on our momentum, adding a $150 million investment to strengthen inclusion and double the number of Black, African American, Hispanic, and Latinx leaders in the United States by 2025."
+      ]
+    },
+    {
+      "claim_id": "ca45",
+      "accession": "0001045810-25-000023",
+      "item": "Item_1",
+      "claim_type": "ESGCommitment",
+      "name": "NVDA Scope 3 Supplier Science-Based Targets FY2026",
+      "ticker": "NVDA",
+      "fiscal_year": 2025,
+      "subject": "NVIDIA CORP",
+      "attributes": {
+        "commitment_type": "ghg_reduction",
+        "target_value": "engage suppliers comprising 67% of scope 3 category 1 GHG emissions",
+        "target_year": 2026
+      },
+      "excerpt": "By the end of fiscal year 2026, we also aim to engage manufacturing suppliers comprising at least 67% of NVIDIA's scope 3 category 1 GHG emissions with the goal of effecting supplier adoption of science-based targets.",
+      "excerpts": [
+        "By the end of fiscal year 2026, we also aim to engage manufacturing suppliers comprising at least 67% of NVIDIA's scope 3 category 1 GHG emissions with the goal of effecting supplier adoption of science-based targets."
+      ]
+    },
+    {
+      "claim_id": "ca46",
+      "accession": "0001018724-26-000004",
+      "item": "Item_9B",
+      "claim_type": "InsiderTransaction",
+      "name": "Jeffrey P. Bezos 10b5-1 Plan Adoption 2025-11-14",
+      "ticker": "AMZN",
+      "fiscal_year": 2025,
+      "subject": "AMAZON COM INC",
+      "attributes": {
+        "plan_action": "adoption",
+        "plan_end_date": "2027-02-26",
+        "reporting_person": "Jeffrey P. Bezos",
+        "shares": 15000000,
+        "source": "10-K_Item_9B_partial",
+        "transaction_code": "S",
+        "transaction_date": "2025-11-14"
+      },
+      "excerpt": "On November 14, 2025, Jeffrey P. Bezos, our founder and Executive Chair, adopted a trading plan intended to satisfy Rule 10b5-1(c) to sell up to 15,000,000 shares of Amazon.com, Inc. common stock over a period ending on February 26, 2027, subject to certain conditions.",
+      "excerpts": [
+        "On November 14, 2025, Jeffrey P. Bezos, our founder and Executive Chair, adopted a trading plan intended to satisfy Rule 10b5-1(c) to sell up to 15,000,000 shares of Amazon.com, Inc. common stock over a period ending on February 26, 2027, subject to certain conditions."
+      ]
+    },
+    {
+      "claim_id": "ca47",
+      "accession": "0000019617-24-000225",
+      "item": "Item_9B",
+      "claim_type": "InsiderTransaction",
+      "name": "Stacey Friedman 10b5-1 Plan Q4-2023 (6,030 shares)",
+      "ticker": "JPM",
+      "fiscal_year": 2023,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "plan_adoption_date": "2023-11-07",
+        "plan_duration_end": "2024-05-17",
+        "plan_duration_start": "2023-11-07",
+        "reporting_person": "Stacey Friedman",
+        "shares": 6030,
+        "source": "10-K_Item_9B_10b5-1_plan",
+        "transaction_code": "S"
+      },
+      "excerpt": "Stacey Friedman General Counsel November 7, 2023 November 7, 2023 - May 17, 2024 6,030",
+      "excerpts": [
+        "Stacey Friedman General Counsel November 7, 2023 November 7, 2023 - May 17, 2024 6,030"
+      ]
+    },
+    {
+      "claim_id": "ca48",
+      "accession": "0001628280-26-008131",
+      "item": "Item_9B",
+      "claim_type": "InsiderTransaction",
+      "name": "Ashley Bacon 10b5-1 Plan Q4-2025 (PSU Sale)",
+      "ticker": "JPM",
+      "fiscal_year": 2025,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "plan_adoption_date": "2025-11-12",
+        "plan_expiry": "2026-06-30",
+        "reporting_person": "Ashley Bacon",
+        "shares_description": "50% of net issued shares from PSUs vesting 2026-03-25",
+        "source": "10-K_Item_9B_10b5-1",
+        "transaction_code": "S"
+      },
+      "excerpt": "Ashley BaconChief Risk OfficerNovember 12, 2025November 12, 2025 – June 30, 202650% of the net issued shares received as a result of Performance Share Units (\"PSUs\") vesting on March 25, 2026",
+      "excerpts": [
+        "Ashley BaconChief Risk OfficerNovember 12, 2025November 12, 2025 – June 30, 202650% of the net issued shares received as a result of Performance Share Units (\"PSUs\") vesting on March 25, 2026"
+      ]
+    },
+    {
+      "claim_id": "ca49",
+      "accession": "0001018724-26-000004",
+      "item": "Item_9B",
+      "claim_type": "InsiderTransaction",
+      "name": "Douglas J. Herrington 10b5-1 Plan Adoption 2025-11-10",
+      "ticker": "AMZN",
+      "fiscal_year": 2025,
+      "subject": "AMAZON COM INC",
+      "attributes": {
+        "plan_action": "adoption",
+        "plan_end_date": "2026-12-31",
+        "reporting_person": "Douglas J. Herrington",
+        "shares": 132937,
+        "source": "10-K_Item_9B_partial",
+        "transaction_code": "S",
+        "transaction_date": "2025-11-10"
+      },
+      "excerpt": "On November 10, 2025, Douglas J. Herrington, CEO Worldwide Amazon Stores, adopted a trading plan intended to satisfy Rule 10b5-1(c) to sell up to 132,937 shares of Amazon.com, Inc. common stock over a period ending on December 31, 2026, subject to certain conditions.",
+      "excerpts": [
+        "On November 10, 2025, Douglas J. Herrington, CEO Worldwide Amazon Stores, adopted a trading plan intended to satisfy Rule 10b5-1(c) to sell up to 132,937 shares of Amazon.com, Inc. common stock over a period ending on December 31, 2026, subject to certain conditions."
+      ]
+    },
+    {
+      "claim_id": "ca50",
+      "accession": "0000019617-25-000270",
+      "item": "Item_9B",
+      "claim_type": "InsiderTransaction",
+      "name": "Jennifer Piepszak 10b5-1 Plan Oct-2024",
+      "ticker": "JPM",
+      "fiscal_year": 2024,
+      "subject": "JPMORGAN CHASE & CO",
+      "attributes": {
+        "plan_adoption_date": "2024-10-30",
+        "plan_expiration": "2025-03-31",
+        "plan_type": "10b5-1",
+        "reporting_person": "Jennifer Piepszak",
+        "shares": 8545,
+        "source": "10-K_Item_9B",
+        "transaction_code": "S",
+        "transaction_date": "2024-10-30"
+      },
+      "excerpt": "Jennifer Piepszak(b)\n\nCo-CEO, CIB\n\nOctober 30, 2024October 30, 2024 - March 31, 2025\n\n8,545",
+      "excerpts": [
+        "Jennifer Piepszak(b)\n\nCo-CEO, CIB\n\nOctober 30, 2024October 30, 2024 - March 31, 2025\n\n8,545"
+      ]
+    }
+  ]
+}
