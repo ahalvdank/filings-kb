@@ -44,3 +44,8 @@ def test_cli_writes_json(tmp_path):
     out = tmp_path / "o" / "b.json"
     main(["--db", str(_db(tmp_path)), "--out", str(out)])
     assert json.loads(out.read_text())["total"]["ungrounded"] == 1
+
+
+def test_meta_records_known_artefacts(tmp_path):
+    meta = grounding_report(_db(tmp_path))["meta"]
+    assert "sign is not checked" in meta["known_artefacts"]

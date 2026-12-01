@@ -107,3 +107,35 @@ def test_date_values_period_code_forms():
     assert date_values("Q4_FY2022") == ["Q4 2022"]
     assert date_values("2021-Q1") == ["Q1 2021"]
     assert numeric_values("2021-Q1") == []
+
+
+def test_identifier_tokens_are_not_numbers():
+    assert numeric_values("Item 9B") == []
+    assert numeric_values("10b5-1") == []
+    assert numeric_values("10-K_Item_9B_10b5-1_plan") == []
+    assert numeric_values("CUSIP 037833100") == []
+
+
+def test_dollar_abbreviation_still_scales():
+    assert numeric_values("$12M") == [Decimal("12000000")]
+    assert numeric_values("$3.5B") == [Decimal("3500000000")]
+
+
+def test_source_key_is_skipped():
+    assert ungrounded({"source": "10-K_Item_9B_10b5-1_plan"}, "x", exempt_years=set()) == []
+    assert ungrounded({"source": 123}, "x", exempt_years=set(), skip_keys=frozenset()) == ["source"]
+
+
+def test_glued_table_cell_dates():
+    assert ungrounded({"d": "2024-11-07"}, "November 7, 2024November 7, 2025", exempt_years=set()) == []
+
+
+def test_percent_fraction_grounding():
+    assert ungrounded({"c": 0.045}, "notes bearing 4.5% interest", exempt_years=set()) == []
+    assert ungrounded({"c": 0.15}, "a 15% rate", exempt_years=set()) == []
+    assert ungrounded({"c": 0.32}, "a 33% rate", exempt_years=set()) == ["c"]
+
+
+def test_word_scaled_excerpt_also_grounds_unscaled_literal():
+    assert ungrounded({"shares_millions": 11.2}, "repurchased 11.2 million shares", exempt_years=set()) == []
+    assert ungrounded({"loss_usd_millions": 33}, "a loss of $33 million", exempt_years=set()) == []

@@ -21,6 +21,11 @@ from filings_kb.grounding import date_values, numeric_values, ungrounded
 
 log = logging.getLogger(__name__)
 
+KNOWN_ARTEFACTS = (
+    "amount flags include unit-less-table cases (Phase C passes units_hint); "
+    "sign is not checked."
+)
+
 
 def _filing_years(conn) -> dict[str, set[int]]:
     years: dict[str, set[int]] = {}
@@ -95,7 +100,11 @@ def grounding_report(db: Path) -> dict:
             "ungrounded": sum(v["ungrounded"] for v in by_type.values()),
             "no_evidence": no_evidence,
         },
-        "meta": {"git_commit": _git_commit(), "db_counts": db_counts},
+        "meta": {
+            "git_commit": _git_commit(),
+            "db_counts": db_counts,
+            "known_artefacts": KNOWN_ARTEFACTS,
+        },
     }
 
 

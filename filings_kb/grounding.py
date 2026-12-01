@@ -4,7 +4,7 @@ appear in the claim's quoted excerpt?
 Decimal throughout, never float. Library code: Phase C reuses it as a gate.
 
 Matching rules:
-- Numbers compare by absolute value (tables print negatives as "(43)" or after
+- Sign is not checked: numbers compare by absolute value (tables print negatives as "(43)" or after
   a dash that folds into a minus sign, so sign carries no grounding signal).
 - An excerpt number E grounds attribute number A when A == E * scale for a scale
   the excerpt allows, or, when E * scale has scale > 1 (the excerpt states a
@@ -56,28 +56,33 @@ _MONTH_RE = "|".join(sorted(_MONTHS, key=len, reverse=True))
 _ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 
 _YEAR = r"(?:19|20)\d{2}"
-_FULL_DATE_MDY = re.compile(rf"\b({_MONTH_RE})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+({_YEAR})\b", re.I)
-_FULL_DATE_DMY = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_RE})\.?,?\s+({_YEAR})\b", re.I)
+_FULL_DATE_MDY = re.compile(rf"(?<![A-Za-z])({_MONTH_RE})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+({_YEAR})(?!\d)", re.I)
+_FULL_DATE_DMY = re.compile(rf"(?<![\d\w])(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_RE})\.?,?\s+({_YEAR})(?!\d)", re.I)
 _ISO_DATE = re.compile(rf"(?<![\d-])({_YEAR})-(\d{{2}})-(\d{{2}})(?![\d-])")
 _SLASH_DATE = re.compile(rf"(?<![\d/])(\d{{1,2}})/(\d{{1,2}})/({_YEAR})(?![\d/])")
-_MONTH_YEAR = re.compile(rf"\b({_MONTH_RE})\.?,?\s+({_YEAR})\b", re.I)
+_MONTH_YEAR = re.compile(rf"(?<![A-Za-z])({_MONTH_RE})\.?,?\s+({_YEAR})(?!\d)", re.I)
 _ISO_MONTH = re.compile(rf"(?<![\d-])({_YEAR})-(0[1-9]|1[0-2])(?![\d-])")
-_QUARTER_Q = re.compile(rf"(?<![A-Za-z0-9])Q([1-4])[\s_]*(?:of\s+)?(?:fiscal[\s_]+|FY[\s_]*)?({_YEAR})\b", re.I)
-_QUARTER_YEAR_FIRST = re.compile(rf"(?<![\d-])({_YEAR})[-_ ]?Q([1-4])\b", re.I)
+_QUARTER_Q = re.compile(rf"(?<![A-Za-z0-9])Q([1-4])[\s_]*(?:of\s+)?(?:fiscal[\s_]+|FY[\s_]*)?({_YEAR})(?!\d)", re.I)
+_QUARTER_YEAR_FIRST = re.compile(rf"(?<![\d-])({_YEAR})[-_ ]?Q([1-4])(?!\d)", re.I)
 _QUARTER_WORD = re.compile(
-    rf"\b(first|second|third|fourth)\s+quarter(?:\s+of)?\s+(?:fiscal\s+)?({_YEAR})\b", re.I
+    rf"(?<![A-Za-z])(first|second|third|fourth)\s+quarter(?:\s+of)?\s+(?:fiscal\s+)?({_YEAR})(?!\d)", re.I
 )
 _YEAR_TOKEN = re.compile(
     rf"(?<![\d,.$\-])({_YEAR})(?![\d,]|\.\d|\s?%|\s*(?:thousand|million|billion|trillion)\b)", re.I
 )
 
 _NUMBER = re.compile(
-    r"(?P<open>\()?(?P<neg>(?<![\w.])-)?\$?\s?(?P<open2>\()?"
+    r"(?P<open>\()?(?P<neg>(?<![\w.])-)?(?P<dollar>\$)?\s?(?P<open2>\()?"
+    r"(?<![A-Za-z_\d])"
     r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)"
     r"(?P<close>\))?"
-    r"(?:\s*(?P<word>trillion|billion|million|thousand)\b|(?P<abbr>[BMK])\b)?",
+    r"(?:\s*(?P<word>trillion|billion|million|thousand)\b|(?(dollar)(?P<abbr>[BMK])\b))?"
+    r"(?P<pct>\s?%)?"
+    r"(?![A-Za-z_\d]|[.,]\d|-[A-Za-z])",
     re.I,
 )
+# Rule-style identifiers such as "10b5-1": digits glued to letters are not numbers.
+_GLUED_ID = re.compile(r"(?<![A-Za-z0-9_])\d+[A-Za-z]\d+(?:-\d+)*(?![A-Za-z0-9_])")
 
 
 def _fold(text: str) -> str:
@@ -132,6 +137,7 @@ def _scan_dates(text: str) -> tuple[list[str], str]:
     sub(_MONTH_YEAR, lambda m: _month_year(m[1], m[2]))
     sub(_ISO_MONTH, lambda m: f"{m[1]}-{m[2]}")
     found.sort()
+    work = _GLUED_ID.sub(lambda m: " " * (m.end() - m.start()), work)
     return [iso for _, iso in found], work
 
 
@@ -162,6 +168,8 @@ class _Num:
     value: Decimal
     scale: Decimal
     sig_digits: int
+    raw: Decimal = Decimal(0)
+    pct: bool = False
 
 
 def _sig_digits(literal: str) -> int:
@@ -174,13 +182,17 @@ def _scan_numbers(text: str) -> list[_Num]:
     out: list[_Num] = []
     for m in _NUMBER.finditer(text):
         literal = m["num"]
+        if len(literal) > 1 and literal[0] == "0" and literal[1].isdigit():
+            continue  # identifiers such as CUSIP 037833100, not quantities
         value = Decimal(literal.replace(",", ""))
         word = (m["word"] or m["abbr"] or "").lower()
         scale = _SCALE_WORDS.get(word, Decimal(1))
         parenthesised = bool((m["open"] or m["open2"]) and m["close"])
         negative = bool(m["neg"]) or parenthesised
+        raw = value
         value = value * scale
-        out.append(_Num(-value if negative else value, scale, _sig_digits(literal)))
+        sign = -1 if negative else 1
+        out.append(_Num(sign * value, scale, _sig_digits(literal), sign * raw, bool(m["pct"])))
     return out
 
 
@@ -249,6 +261,10 @@ def _excerpt_entries(excerpt: str, units_hint: str | None) -> tuple[list[_Entry]
     for n in _scan_numbers(rest):
         # A word scale ("3.5 billion") is a stated rounding; plain numbers are exact.
         entries.append(_Entry(n.value, n.scale > 1, n.sig_digits))
+        if n.scale > 1:
+            entries.append(_Entry(n.raw, False, n.sig_digits))  # "11.2 million" also grounds 11.2
+        if n.pct:
+            entries.append(_Entry(n.value / 100, False, n.sig_digits))  # "4.5%" grounds 0.045
         if n.scale == 1:
             for s in table_scales:
                 entries.append(_Entry(n.value * s, True, n.sig_digits))
@@ -290,13 +306,20 @@ def ungrounded(
     *,
     exempt_years: set[int],
     units_hint: str | None = None,
+    skip_keys: frozenset[str] = frozenset({"source"}),
 ) -> list[str]:
-    """Attribute keys holding at least one number or date absent from the excerpt."""
+    """Attribute keys holding at least one number or date absent from the excerpt.
+
+    ``skip_keys`` names provenance keys (e.g. "source") that hold identifiers,
+    not claims about the excerpt, and are never checked.
+    """
     entries, dates = _excerpt_entries(excerpt, units_hint)
     excerpt_numbers = {abs(e.value) for e in entries}
     exempt = {str(y) for y in exempt_years}
     flagged: list[str] = []
     for key, value in attributes.items():
+        if key in skip_keys:
+            continue
         missing = False
         for d in date_values(value):
             if d in dates or d in exempt:

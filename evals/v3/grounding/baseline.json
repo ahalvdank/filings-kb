@@ -2,48 +2,48 @@
   "by_type": {
     "CapitalReturn": {
       "with_numeric": 434,
-      "ungrounded": 177
+      "ungrounded": 175
     },
     "CapitalStructureEvent": {
       "with_numeric": 373,
-      "ungrounded": 183
+      "ungrounded": 155
     },
     "ESGCommitment": {
-      "with_numeric": 98,
+      "with_numeric": 97,
       "ungrounded": 16
     },
     "GuidanceUpdate": {
-      "with_numeric": 182,
-      "ungrounded": 59
+      "with_numeric": 178,
+      "ungrounded": 31
     },
     "InsiderTransaction": {
       "with_numeric": 62,
-      "ungrounded": 62
+      "ungrounded": 21
     },
     "LegalProceeding": {
-      "with_numeric": 508,
-      "ungrounded": 68
+      "with_numeric": 503,
+      "ungrounded": 65
     },
     "MaterialEvent": {
       "with_numeric": 995,
-      "ungrounded": 289
+      "ungrounded": 247
     },
     "RevenueSegment": {
       "with_numeric": 20,
-      "ungrounded": 12
+      "ungrounded": 10
     },
     "Risk": {
-      "with_numeric": 469,
-      "ungrounded": 216
+      "with_numeric": 439,
+      "ungrounded": 159
     }
   },
   "total": {
-    "with_numeric": 3141,
-    "ungrounded": 1082,
+    "with_numeric": 3101,
+    "ungrounded": 879,
     "no_evidence": 19
   },
   "meta": {
-    "git_commit": "e0bc663529e2e79e1bb9c65776a6a95866210c6d",
+    "git_commit": "73cc45d4adb51146f246551a84aa7e524392c986",
     "db_counts": {
       "chunks": 12793,
       "claim_evidence": 6613,
@@ -53,6 +53,7 @@
       "relationships": 12562,
       "runs": 3294,
       "sections": 1148
-    }
+    },
+    "known_artefacts": "amount flags include unit-less-table cases (Phase C passes units_hint); sign is not checked."
   }
 }
