@@ -18,10 +18,53 @@
   ],
   "dev_sections": [
     {
+      "ticker": "AMZN",
+      "fiscal_year": 2022,
+      "accession": "0001018724-23-000004",
+      "item": "Item_1A",
+      "chars": 55552,
+      "claims": 27,
+      "type_counts": {
+        "LegalProceeding": 1,
+        "MaterialEvent": 1,
+        "Risk": 25
+      },
+      "claim_types": [
+        "LegalProceeding",
+        "MaterialEvent",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "fiscal_year": 2023,
+      "accession": "0001018724-24-000008",
+      "item": "Item_9B",
+      "chars": 2175,
+      "claims": 8,
+      "type_counts": {
+        "InsiderTransaction": 8
+      },
+      "claim_types": [
+        "InsiderTransaction"
+      ]
+    },
+    {
       "ticker": "BA",
       "fiscal_year": 2022,
       "accession": "0000012927-23-000007",
       "item": "Item_7_MDA",
+      "chars": 97922,
+      "claims": 35,
+      "type_counts": {
+        "CapitalReturn": 2,
+        "CapitalStructureEvent": 1,
+        "GuidanceUpdate": 8,
+        "LegalProceeding": 2,
+        "MaterialEvent": 6,
+        "RevenueSegment": 5,
+        "Risk": 11
+      },
       "claim_types": [
         "CapitalReturn",
         "CapitalStructureEvent",
@@ -36,37 +79,13 @@
       "ticker": "BA",
       "fiscal_year": 2023,
       "accession": "0000012927-24-000010",
-      "item": "Item_1",
+      "item": "Item_1C",
+      "chars": 8781,
+      "claims": 1,
+      "type_counts": {
+        "Risk": 1
+      },
       "claim_types": [
-        "ESGCommitment",
-        "MaterialEvent",
-        "RevenueSegment",
-        "Risk"
-      ]
-    },
-    {
-      "ticker": "BA",
-      "fiscal_year": 2024,
-      "accession": "0000012927-25-000015",
-      "item": "Item_1A",
-      "claim_types": [
-        "CapitalStructureEvent",
-        "MaterialEvent",
-        "Risk"
-      ]
-    },
-    {
-      "ticker": "BA",
-      "fiscal_year": 2024,
-      "accession": "0000012927-25-000015",
-      "item": "Item_7_MDA",
-      "claim_types": [
-        "CapitalReturn",
-        "CapitalStructureEvent",
-        "GuidanceUpdate",
-        "LegalProceeding",
-        "MaterialEvent",
-        "RevenueSegment",
         "Risk"
       ]
     },
@@ -75,6 +94,13 @@
       "fiscal_year": 2022,
       "accession": "0000093410-23-000009",
       "item": "Item_1",
+      "chars": 74913,
+      "claims": 17,
+      "type_counts": {
+        "ESGCommitment": 4,
+        "GuidanceUpdate": 2,
+        "MaterialEvent": 11
+      },
       "claim_types": [
         "ESGCommitment",
         "GuidanceUpdate",
@@ -83,46 +109,93 @@
     },
     {
       "ticker": "CVX",
-      "fiscal_year": 2023,
-      "accession": "0000093410-24-000013",
+      "fiscal_year": 2022,
+      "accession": "0000093410-23-000009",
       "item": "Item_1A",
+      "chars": 32636,
+      "claims": 15,
+      "type_counts": {
+        "ESGCommitment": 1,
+        "Risk": 14
+      },
       "claim_types": [
         "ESGCommitment",
         "Risk"
       ]
     },
     {
-      "ticker": "CVX",
+      "ticker": "MSFT",
       "fiscal_year": 2024,
-      "accession": "0000093410-25-000009",
+      "accession": "0000950170-24-087843",
       "item": "Item_1C",
+      "chars": 9159,
+      "claims": 2,
+      "type_counts": {
+        "Risk": 2
+      },
       "claim_types": [
         "Risk"
       ]
     },
     {
-      "ticker": "CVX",
-      "fiscal_year": 2024,
-      "accession": "0000093410-25-000009",
-      "item": "Item_3",
+      "ticker": "UNH",
+      "fiscal_year": 2022,
+      "accession": "0000731766-23-000008",
+      "item": "Item_8",
+      "chars": 96233,
+      "claims": 17,
+      "type_counts": {
+        "CapitalReturn": 4,
+        "CapitalStructureEvent": 2,
+        "LegalProceeding": 2,
+        "MaterialEvent": 4,
+        "RevenueSegment": 4,
+        "Risk": 1
+      },
       "claim_types": [
-        "LegalProceeding"
-      ]
-    },
-    {
-      "ticker": "CVX",
-      "fiscal_year": 2024,
-      "accession": "0000093410-25-000009",
-      "item": "Item_9B",
-      "claim_types": [
-        "InsiderTransaction"
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
       ]
     },
     {
       "ticker": "UNH",
       "fiscal_year": 2023,
       "accession": "0000731766-24-000081",
-      "item": "Item_1C",
+      "item": "Item_8",
+      "chars": 95312,
+      "claims": 19,
+      "type_counts": {
+        "CapitalReturn": 3,
+        "CapitalStructureEvent": 2,
+        "LegalProceeding": 1,
+        "MaterialEvent": 4,
+        "RevenueSegment": 7,
+        "Risk": 2
+      },
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "fiscal_year": 2024,
+      "accession": "0000731766-25-000063",
+      "item": "Item_1A",
+      "chars": 65717,
+      "claims": 21,
+      "type_counts": {
+        "MaterialEvent": 1,
+        "Risk": 20
+      },
       "claim_types": [
         "MaterialEvent",
         "Risk"
@@ -130,21 +203,30 @@
     },
     {
       "ticker": "XOM",
-      "fiscal_year": 2024,
-      "accession": "0000034088-25-000010",
-      "item": "Item_1",
+      "fiscal_year": 2022,
+      "accession": "0000034088-23-000020",
+      "item": "Item_3",
+      "chars": 2029,
+      "claims": 2,
+      "type_counts": {
+        "LegalProceeding": 2
+      },
       "claim_types": [
-        "MaterialEvent"
+        "LegalProceeding"
       ]
     },
     {
       "ticker": "XOM",
-      "fiscal_year": 2025,
-      "accession": "0000034088-26-000045",
-      "item": "Item_5",
+      "fiscal_year": 2024,
+      "accession": "0000034088-25-000010",
+      "item": "Item_9A",
+      "chars": 2656,
+      "claims": 1,
+      "type_counts": {
+        "MaterialEvent": 1
+      },
       "claim_types": [
-        "CapitalReturn",
-        "GuidanceUpdate"
+        "MaterialEvent"
       ]
     }
   ],
@@ -154,58 +236,65 @@
       "fiscal_year": 2022,
       "accession": "0000002488-23-000047",
       "item": "Item_7_MDA",
+      "chars": 41632,
+      "claims": 10,
+      "type_counts": {
+        "CapitalReturn": 1,
+        "CapitalStructureEvent": 3,
+        "MaterialEvent": 2,
+        "RevenueSegment": 4
+      },
       "claim_types": [
         "CapitalReturn",
         "CapitalStructureEvent",
         "MaterialEvent",
         "RevenueSegment"
-      ]
-    },
-    {
-      "ticker": "AMD",
-      "fiscal_year": 2023,
-      "accession": "0000002488-24-000012",
-      "item": "Item_7A",
-      "claim_types": [
-        "Risk"
       ]
     },
     {
       "ticker": "AMD",
       "fiscal_year": 2024,
       "accession": "0000002488-25-000012",
-      "item": "Item_15",
+      "item": "Item_9B",
+      "chars": 663,
+      "claims": 2,
+      "type_counts": {
+        "InsiderTransaction": 2
+      },
       "claim_types": [
-        "CapitalStructureEvent",
-        "LegalProceeding",
-        "MaterialEvent"
+        "InsiderTransaction"
       ]
     },
     {
-      "ticker": "AMD",
-      "fiscal_year": 2025,
-      "accession": "0000002488-26-000021",
-      "item": "Item_7_MDA",
-      "claim_types": [
-        "CapitalReturn",
-        "CapitalStructureEvent",
-        "MaterialEvent",
-        "RevenueSegment",
-        "Risk"
-      ]
-    },
-    {
-      "ticker": "INTC",
+      "ticker": "GOOGL",
       "fiscal_year": 2022,
-      "accession": "0000050863-23-000006",
-      "item": "Item_15",
+      "accession": "0001652044-23-000016",
+      "item": "Item_1",
+      "chars": 25007,
+      "claims": 10,
+      "type_counts": {
+        "CapitalStructureEvent": 1,
+        "ESGCommitment": 6,
+        "RevenueSegment": 3
+      },
       "claim_types": [
-        "CapitalReturn",
         "CapitalStructureEvent",
-        "GuidanceUpdate",
-        "LegalProceeding",
-        "MaterialEvent",
+        "ESGCommitment",
         "RevenueSegment"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "fiscal_year": 2025,
+      "accession": "0001652044-26-000018",
+      "item": "Item_7A",
+      "chars": 7988,
+      "claims": 3,
+      "type_counts": {
+        "Risk": 3
+      },
+      "claim_types": [
+        "Risk"
       ]
     },
     {
@@ -213,6 +302,15 @@
       "fiscal_year": 2022,
       "accession": "0000050863-23-000006",
       "item": "Item_1A",
+      "chars": 100983,
+      "claims": 28,
+      "type_counts": {
+        "CapitalStructureEvent": 1,
+        "GuidanceUpdate": 1,
+        "LegalProceeding": 1,
+        "MaterialEvent": 4,
+        "Risk": 21
+      },
       "claim_types": [
         "CapitalStructureEvent",
         "GuidanceUpdate",
@@ -226,6 +324,11 @@
       "fiscal_year": 2021,
       "accession": "0000019617-22-000272",
       "item": "Item_1A",
+      "chars": 128234,
+      "claims": 33,
+      "type_counts": {
+        "Risk": 33
+      },
       "claim_types": [
         "Risk"
       ]
@@ -234,56 +337,110 @@
       "ticker": "JPM",
       "fiscal_year": 2022,
       "accession": "0000019617-23-000231",
-      "item": "Item_15",
+      "item": "Item_1",
+      "chars": 42264,
+      "claims": 3,
+      "type_counts": {
+        "ESGCommitment": 1,
+        "LegalProceeding": 1,
+        "RevenueSegment": 1
+      },
+      "claim_types": [
+        "ESGCommitment",
+        "LegalProceeding",
+        "RevenueSegment"
+      ]
+    },
+    {
+      "ticker": "META",
+      "fiscal_year": 2022,
+      "accession": "0001326801-23-000013",
+      "item": "Item_7_MDA",
+      "chars": 74624,
+      "claims": 18,
+      "type_counts": {
+        "CapitalReturn": 3,
+        "CapitalStructureEvent": 2,
+        "GuidanceUpdate": 5,
+        "MaterialEvent": 3,
+        "RevenueSegment": 3,
+        "Risk": 2
+      },
       "claim_types": [
         "CapitalReturn",
         "CapitalStructureEvent",
-        "ESGCommitment",
         "GuidanceUpdate",
-        "LegalProceeding",
         "MaterialEvent",
         "RevenueSegment",
         "Risk"
       ]
     },
     {
-      "ticker": "JPM",
+      "ticker": "META",
       "fiscal_year": 2022,
-      "accession": "0000019617-23-000231",
-      "item": "Item_1A",
+      "accession": "0001326801-23-000013",
+      "item": "Item_8",
+      "chars": 120277,
+      "claims": 30,
+      "type_counts": {
+        "CapitalReturn": 3,
+        "CapitalStructureEvent": 2,
+        "LegalProceeding": 17,
+        "MaterialEvent": 6,
+        "RevenueSegment": 2
+      },
       "claim_types": [
-        "Risk"
-      ]
-    },
-    {
-      "ticker": "JPM",
-      "fiscal_year": 2024,
-      "accession": "0000019617-25-000270",
-      "item": "Item_1",
-      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
         "LegalProceeding",
         "MaterialEvent",
-        "RevenueSegment",
-        "Risk"
+        "RevenueSegment"
       ]
     },
     {
       "ticker": "NVDA",
       "fiscal_year": 2023,
       "accession": "0001045810-23-000017",
-      "item": "Item_1A",
+      "item": "Item_1",
+      "chars": 53179,
+      "claims": 5,
+      "type_counts": {
+        "ESGCommitment": 1,
+        "MaterialEvent": 1,
+        "RevenueSegment": 2,
+        "Risk": 1
+      },
       "claim_types": [
         "ESGCommitment",
-        "LegalProceeding",
         "MaterialEvent",
+        "RevenueSegment",
         "Risk"
       ]
     },
     {
       "ticker": "NVDA",
-      "fiscal_year": 2024,
-      "accession": "0001045810-24-000029",
+      "fiscal_year": 2025,
+      "accession": "0001045810-25-000023",
       "item": "Item_9B",
+      "chars": 933,
+      "claims": 3,
+      "type_counts": {
+        "InsiderTransaction": 3
+      },
+      "claim_types": [
+        "InsiderTransaction"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "accession": "0001045810-26-000021",
+      "item": "Item_9B",
+      "chars": 729,
+      "claims": 2,
+      "type_counts": {
+        "InsiderTransaction": 2
+      },
       "claim_types": [
         "InsiderTransaction"
       ]
@@ -468,7 +625,7 @@
     ]
   ],
   "meta": {
-    "git_commit": "12524a84b2912c58536f041b496c504544ce47a9",
+    "git_commit": "cdb761d19d2a05d3439710189c278d7b4f3f4a87",
     "dirty": false,
     "db_counts": {
       "chunks": 12793,
@@ -480,6 +637,16 @@
       "runs": 3294,
       "sections": 1148
     },
-    "seed_requested": 20261201
+    "seed_requested": 20261201,
+    "rule": {
+      "version": 2,
+      "max_section_chars": 130000,
+      "min_claims_per_type": 5,
+      "min_sections_per_company": 1,
+      "n": 12
+    },
+    "caveats": [
+      "sections are chosen where the production extractor found each type; production is a bake-off arm (mitigated by pooled labelling)"
+    ]
   }
 }
