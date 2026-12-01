@@ -159,8 +159,12 @@ plausible-sounding answers that drift from the source.
   of its verdict against yours (supported vs not), raw agreement, and Cohen's kappa where it is
   defined. Kappa is agreement above what two raters would reach by chance: 1 is perfect, 0 is chance
   level. It is undefined when one rater gives the same label to every row.
-- **The spot sample is not random.** Across both sheets (52 rows) it holds every sentence any judge
-  flagged (39) and 13 sentences every judge passed, drawn by a seeded random sample. That is deliberate: a random 40 would contain almost
+- **The spot sample is not random.** The first sheet (40 rows) was frozen from Opus run 1 alone,
+  before the other runs existed: the 25 sentences it flagged and a seeded sample of 15 it passed.
+  The second sheet (12 rows) adds the sentences flagged only by a later run that the first sheet
+  did not already hold. Together (52 rows) they
+  hold every sentence any judge run flagged (39); the other 13 were passed by every judge. That is
+  deliberate: a random 40 would contain almost
   no failures, so it couldn't test whether the judges' flags are right. As a consequence, agreement
   is reported as agreement on this sample, not as a population estimate.
 - **What goes public:** the judges' rates, how often each agrees with you, and the sample size.
