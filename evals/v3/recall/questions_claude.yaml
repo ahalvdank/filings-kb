@@ -1,0 +1,71 @@
+# Recall@k v3 candidate questions, author: Claude (Sonnet 5.5), drafted 2026-12-01.
+# Each question targets ONE filing section: retrieval runs inside (ticker, fiscal_year, item),
+# exactly as the trace retriever does. kind: fact = one specific disclosure, likely 1-2
+# relevant passages; thematic = a topic spread over several passages.
+# Rules followed: no repeat or paraphrase of evals/v2/recall/questions.yaml (checked by
+# check_disjoint in tests/test_v3_recall_questions.py); no (ticker, fiscal_year, item) scope
+# that v2 used; 22 of 30 sit in table-heavy sections (Item 7 MD&A, Item 8, Item 15).
+# Each answer was confirmed present in data/kb.sqlite section text or its extracted claims.
+# These are candidates: 30 of the 60 (this file + questions_gemini.yaml) are picked by the
+# owner, and only the picked set is frozen in questions.yaml before labelling.
+questions:
+  - {id: v3c01, ticker: AMD, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What does AMD's revolving credit agreement tie its interest rate and fees to on the environmental side?"}
+  - {id: v3c02, ticker: AMD, fiscal_year: 2022, item: Item_1A, kind: thematic,
+     question: "How could Intel's market position and business practices hurt AMD?"}
+  - {id: v3c03, ticker: AMZN, fiscal_year: 2022, item: Item_7_MDA, kind: fact,
+     question: "What operating income did Amazon guide to for the first quarter of 2023?"}
+  - {id: v3c04, ticker: AMZN, fiscal_year: 2022, item: Item_8, kind: thematic,
+     question: "Which patent infringement suits against Amazon and AWS are disclosed, and who filed them?"}
+  - {id: v3c05, ticker: AMZN, fiscal_year: 2024, item: Item_7_MDA, kind: thematic,
+     question: "How did sales and operating income move in each of Amazon's three segments in 2024, and why?"}
+  - {id: v3c06, ticker: BA, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What portion of Boeing's year-end 2023 backlog did it expect to turn into revenue during 2024?"}
+  - {id: v3c07, ticker: BA, fiscal_year: 2021, item: Item_7_MDA, kind: thematic,
+     question: "What went wrong on the 787 and KC-46A programs in 2021, and what did Boeing book as a result?"}
+  - {id: v3c08, ticker: BA, fiscal_year: 2022, item: Item_8, kind: thematic,
+     question: "What legal and regulatory proceedings stemming from the 737 MAX accidents does Boeing describe in its 2022 notes?"}
+  - {id: v3c09, ticker: CVX, fiscal_year: 2023, item: Item_1, kind: fact,
+     question: "By how much did Chevron expect its worldwide production to grow in 2024?"}
+  - {id: v3c10, ticker: CVX, fiscal_year: 2021, item: Item_1, kind: thematic,
+     question: "Which overseas oil and gas interests did Chevron agree to sell or sell during 2021?"}
+  - {id: v3c11, ticker: GOOGL, fiscal_year: 2022, item: Item_7_MDA, kind: fact,
+     question: "How big a layoff did Alphabet announce in January 2023, and what charges did it expect?"}
+  - {id: v3c12, ticker: GOOGL, fiscal_year: 2024, item: Item_8, kind: thematic,
+     question: "Where do Google's European Commission antitrust fines stand, case by case?"}
+  - {id: v3c13, ticker: GOOGL, fiscal_year: 2021, item: Item_7_MDA, kind: fact,
+     question: "What did Alphabet pay to buy Fitbit, and when did that deal close?"}
+  - {id: v3c14, ticker: INTC, fiscal_year: 2023, item: Item_8, kind: thematic,
+     question: "What patent, antitrust and class action litigation is Intel dealing with, and what has happened in each?"}
+  - {id: v3c15, ticker: INTC, fiscal_year: 2021, item: Item_1A, kind: thematic,
+     question: "How exposed is Intel to losing business from a handful of large customers?"}
+  - {id: v3c16, ticker: INTC, fiscal_year: 2025, item: Item_8, kind: fact,
+     question: "At what price per share did Intel agree to sell stock to NVIDIA in 2025?"}
+  - {id: v3c17, ticker: JPM, fiscal_year: 2022, item: Item_1A, kind: thematic,
+     question: "How does JPMorgan say climate change could hurt it financially?"}
+  - {id: v3c18, ticker: JPM, fiscal_year: 2021, item: Item_1A, kind: fact,
+     question: "When will the main U.S. dollar LIBOR rates stop being published, according to JPMorgan?"}
+  - {id: v3c19, ticker: META, fiscal_year: 2024, item: Item_8, kind: fact,
+     question: "How large a fine did European regulators hit Meta with in November 2024 over Facebook Marketplace?"}
+  - {id: v3c20, ticker: META, fiscal_year: 2023, item: Item_7_MDA, kind: thematic,
+     question: "How did Reality Labs perform in 2023, and what does Meta expect from it going forward?"}
+  - {id: v3c21, ticker: META, fiscal_year: 2022, item: Item_8, kind: fact,
+     question: "What did the FTC do in July 2022 about Meta's planned purchase of Within Unlimited?"}
+  - {id: v3c22, ticker: MSFT, fiscal_year: 2024, item: Item_8, kind: fact,
+     question: "How much commercial paper did Microsoft have outstanding at June 30, 2024, and at what average rate?"}
+  - {id: v3c23, ticker: MSFT, fiscal_year: 2023, item: Item_7_MDA, kind: thematic,
+     question: "What drove the revenue changes in each of Microsoft's three segments during fiscal 2023?"}
+  - {id: v3c24, ticker: MSFT, fiscal_year: 2022, item: Item_8, kind: thematic,
+     question: "What legal and regulatory disputes, apart from taxes, does Microsoft disclose in its fiscal 2022 notes?"}
+  - {id: v3c25, ticker: NVDA, fiscal_year: 2024, item: Item_15, kind: thematic,
+     question: "What shareholder class action and derivative suits is NVIDIA facing, and how far along are they?"}
+  - {id: v3c26, ticker: NVDA, fiscal_year: 2025, item: Item_1, kind: fact,
+     question: "How much of its electricity use has NVIDIA pledged to cover with renewable energy for offices and data centers?"}
+  - {id: v3c27, ticker: NVDA, fiscal_year: 2026, item: Item_15, kind: fact,
+     question: "How much did NVIDIA enlarge its commercial paper program in January 2026?"}
+  - {id: v3c28, ticker: UNH, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What did UnitedHealth agree to do with its Brazil business in December 2023, and what loss did it expect?"}
+  - {id: v3c29, ticker: UNH, fiscal_year: 2021, item: Item_7_MDA, kind: thematic,
+     question: "Which government programs does UnitedHealth expect to squeeze its margins, and why?"}
+  - {id: v3c30, ticker: UNH, fiscal_year: 2022, item: Item_1A, kind: fact,
+     question: "How large were UnitedHealth's goodwill and intangibles at the end of 2022 relative to total assets?"}
