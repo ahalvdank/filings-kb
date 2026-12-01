@@ -71,7 +71,7 @@ def evaluate_recall(golden_path: Path, traces_dir: Path, ks: tuple[int, ...] = D
     return result
 
 
-def _read_labels(labels_csv: Path) -> dict[tuple[str, str], bool]:
+def read_labels(labels_csv: Path) -> dict[tuple[str, str], bool]:
     """Read the labelled sheet into {(qid, chunk_id): relevant}; each label must be y or n."""
     labels: dict[tuple[str, str], bool] = {}
     with labels_csv.open(encoding="utf-8", newline="") as fh:
@@ -108,7 +108,7 @@ def evaluate_pooled_recall(pool_json: Path, labels_csv: Path,
             pool, or a pooled passage has no labelled row.
     """
     questions = json.loads(pool_json.read_text(encoding="utf-8"))["questions"]
-    labels = _read_labels(labels_csv)
+    labels = read_labels(labels_csv)
     pooled = {(qid, cid) for qid, entry in questions.items() for cid in entry["pooled"]}
     extra = sorted(set(labels) - pooled)
     missing = sorted(pooled - set(labels))

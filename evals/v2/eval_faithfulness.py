@@ -13,6 +13,7 @@ instead of being read as true.
 
 import csv
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
 JUDGE_VERDICTS = ("supported", "partial", "unsupported")
@@ -70,7 +71,7 @@ def evaluate_faithfulness(judge_results_path: Path) -> dict:
     }
 
 
-def _judge_verdicts(path: Path) -> dict[str, str]:
+def judge_verdicts(path: Path) -> dict[str, str]:
     """``unit_id -> verdict`` from a judge JSONL file.
 
     Raises:
@@ -111,6 +112,23 @@ def _human_verdicts(spot_csv: Path, judged: dict[str, str]) -> dict[str, str]:
     return out
 
 
+def human_verdicts(spot_csvs: Path | Sequence[Path], judged: dict[str, str]) -> dict[str, str]:
+    """Labelled rows of one spot sheet, or of several combined in memory.
+
+    Raises:
+        ValueError: as ``_human_verdicts``, or when a unit is labelled in more than one sheet.
+    """
+    paths = [spot_csvs] if isinstance(spot_csvs, Path) else list(spot_csvs)
+    out: dict[str, str] = {}
+    for path in paths:
+        labels = _human_verdicts(path, judged)
+        repeated = sorted(set(out) & set(labels))
+        if repeated:
+            raise ValueError(f"{path}: units already labelled in an earlier sheet: {repeated[:5]}")
+        out |= labels
+    return out
+
+
 def _binary(verdict: str) -> int:
     return int(verdict == "supported")
 
@@ -132,7 +150,8 @@ def _expected_count(expected_units: int | Path, judged: dict[str, str]) -> int:
     return len(ids)
 
 
-def evaluate_faithfulness_v2(judge_jsonl: Path, spot_csv: Path | None = None,
+def evaluate_faithfulness_v2(judge_jsonl: Path,
+                             spot_csv: Path | Sequence[Path] | None = None,
                              second_run: Path | None = None,
                              expected_units: int | Path | None = None) -> dict:
     """Three-way judge verdict counts, judge-human 2x2 and kappa, and judge self-agreement.
@@ -144,9 +163,9 @@ def evaluate_faithfulness_v2(judge_jsonl: Path, spot_csv: Path | None = None,
     is ``units / expected``. The 2x2 and kappa are binary (``supported`` vs
     ``not_supported``) over labelled spot rows that have a judge verdict.
     ``self_agreement`` compares ``judge_jsonl`` with ``second_run`` over units with a
-    verdict in both.
+    verdict in both. ``spot_csv`` may be several sheets; they are combined in memory.
     """
-    judged = _judge_verdicts(judge_jsonl)
+    judged = judge_verdicts(judge_jsonl)
     counts = {v: sum(1 for x in judged.values() if x == v)
               for v in JUDGE_VERDICTS + HARNESS_VERDICTS}
     scored = len(judged) - counts["parse_error"] - counts["refusal"]
@@ -162,7 +181,7 @@ def evaluate_faithfulness_v2(judge_jsonl: Path, spot_csv: Path | None = None,
         result |= {"expected_units": expected,
                    "coverage": len(judged) / expected if expected else None}
     if spot_csv is not None:
-        humans = _human_verdicts(spot_csv, judged)
+        humans = human_verdicts(spot_csv, judged)
         pairs = [(_binary(h), _binary(judged[u])) for u, h in humans.items()
                  if judged[u] in JUDGE_VERDICTS]
         name = {1: "supported", 0: "not_supported"}
@@ -173,7 +192,7 @@ def evaluate_faithfulness_v2(judge_jsonl: Path, spot_csv: Path | None = None,
         result |= {"spot_n": len(pairs), "table": table, "raw_agreement": agreement,
                    "cohens_kappa": kappa}
     if second_run is not None:
-        other = _judge_verdicts(second_run)
+        other = judge_verdicts(second_run)
         both = [u for u in judged if judged[u] in JUDGE_VERDICTS
                 and other.get(u) in JUDGE_VERDICTS]
         first = [_binary(judged[u]) for u in both]

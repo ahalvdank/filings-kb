@@ -533,3 +533,36 @@ def test_passage_header_matches_answer_model_input(item) -> None:
     model_input = build_user_message(SimpleNamespace(question="q"), [snapshot], [])
     assert units.passage_header(unit_passage) + "\n" + text in model_input
     assert units.format_passages({"passages": [unit_passage]}) in model_input
+
+
+def test_v2_scoring_combines_several_spot_sheets(tmp_path) -> None:
+    verdicts = {"u1": "supported", "u2": "supported", "u3": "partial", "u4": "unsupported"}
+    judge_jsonl = _judge_file(tmp_path / "judge.jsonl", verdicts)
+    first = _spot_csv(tmp_path / "a.csv", {"u1": "supported", "u2": "partial"})
+    second = _spot_csv(tmp_path / "b.csv", {"u3": "partial", "u4": "supported"})
+
+    result = eval_faithfulness.evaluate_faithfulness_v2(judge_jsonl, [first, second])
+
+    assert result["spot_n"] == 4
+    assert result["table"] == {
+        "judge_supported&human_supported": 1, "judge_supported&human_not_supported": 1,
+        "judge_not_supported&human_supported": 1, "judge_not_supported&human_not_supported": 1,
+    }
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.csv", "b.csv", "judge.jsonl"]
+
+
+def test_v2_scoring_rejects_a_unit_labelled_in_two_spot_sheets(tmp_path) -> None:
+    judge_jsonl = _judge_file(tmp_path / "judge.jsonl", {"u1": "supported", "u2": "partial"})
+    first = _spot_csv(tmp_path / "a.csv", {"u1": "supported"})
+    second = _spot_csv(tmp_path / "b.csv", {"u1": "partial", "u2": "partial"})
+    with pytest.raises(ValueError, match="u1"):
+        eval_faithfulness.evaluate_faithfulness_v2(judge_jsonl, [first, second])
+
+
+def test_human_verdicts_merges_sheets_and_validates_against_judge(tmp_path) -> None:
+    judged = {"u1": "supported", "u2": "partial"}
+    first = _spot_csv(tmp_path / "a.csv", {"u1": "Supported"})
+    second = _spot_csv(tmp_path / "b.csv", {"u2": "unsupported"})
+    assert eval_faithfulness.human_verdicts([first, second], judged) == {
+        "u1": "supported", "u2": "unsupported"}
+    assert eval_faithfulness.human_verdicts(first, judged) == {"u1": "supported"}
