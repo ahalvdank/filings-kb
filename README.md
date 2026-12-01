@@ -128,7 +128,7 @@ Four evals measure retrieval, citations, extraction and cost. The code and input
 
 #### Citation faithfulness
 
-**Method.** The 12 published answers have 126 cited sentences. Each API judge read each sentence on its own, with exactly the passages and headers the answer model saw. The Gemini run read all 126 in one conversation, from a packet in the same format. Each judge returned `supported`, `partial` or `unsupported`. Only `supported` counts; `partial` counts as not supported. I labelled 52 sentences by the same rubric, in two sheets. The first holds the 25 sentences Opus run 1 flagged and 15 it passed, drawn with a fixed seed before the other runs existed. The second adds the 12 sentences flagged only by a later run that the first sheet did not already hold. Together they hold every sentence any judge run flagged (39); the other 13 were passed by every judge. Agreement with my labels is binary (supported or not), with Cohen's kappa.
+**Method.** The 12 published answers have 126 cited sentences. Each API judge read each sentence on its own, with exactly the passages and headers the answer model saw. The Gemini run read all 126 in one conversation, from a packet in the same format. Each judge returned `supported`, `partial` or `unsupported`. Only `supported` counts; `partial` counts as not supported. I labelled 52 sentences by the same rubric, in two sheets. The first holds the 25 sentences Opus run 1 flagged and 15 it passed, drawn with a fixed seed before the other runs existed. The second adds the 12 sentences that only a later run flagged and that the first sheet did not already hold. Together they hold every sentence any judge run flagged (39); the other 13 were passed by every judge. Agreement with my labels is binary (supported or not), with Cohen's kappa.
 
 **Result.** No judge gave `unsupported`, and none failed to return a verdict.
 
@@ -166,7 +166,7 @@ I ran Opus twice. The second run supported 100 of 126, and the two runs agree on
 
 #### Against the thresholds proposed before measurement
 
-An earlier version of this section proposed thresholds before any result existed. The final design dropped them. Here they are next to what was measured. Recall@20: 0.85 proposed, 1.0 measured. Recall@5: 0.65 proposed, 0.838 measured (micro). Recall's metric changed in between, from phrase targets in the traces to pooled, labelled passages. Faithfulness: 0.95 proposed; the judges measured 0.802, 0.706 and 0.873. Kappa: 0.80 proposed; measured 0.657, 0.616 and 0.435, on the 52-sentence spot sample, which over-represents flagged sentences, rather than the 25-sentence check first planned. Audit precision: 0.88 proposed, 0.84 measured. Hallucinated share: under 0.02 proposed, 1 of 50 (0.02) measured. Cost had no proposed threshold.
+An earlier version of this section proposed thresholds before any result existed. The final design dropped them. Here they are next to what was measured. Recall@20: 0.85 proposed, 1.000 measured. Recall@5: 0.65 proposed, 0.838 measured (micro). Recall's metric changed in between, from phrase targets in the traces to pooled, labelled passages. Faithfulness: 0.95 proposed; the judges measured 0.802, 0.706 and 0.873. Kappa: 0.80 proposed; measured 0.657, 0.616 and 0.435, on the 52-sentence spot sample, which over-represents flagged sentences, rather than the 25-sentence check first planned. Audit precision: 0.88 proposed, 0.84 measured. Hallucinated share: under 0.02 proposed, 1 of 50 (0.02) measured. Cost had no proposed threshold.
 
 ## Limits
 

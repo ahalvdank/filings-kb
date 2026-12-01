@@ -161,8 +161,8 @@ plausible-sounding answers that drift from the source.
   level. It is undefined when one rater gives the same label to every row.
 - **The spot sample is not random.** The first sheet (40 rows) was frozen from Opus run 1 alone,
   before the other runs existed: the 25 sentences it flagged and a seeded sample of 15 it passed.
-  The second sheet (12 rows) adds the sentences flagged only by a later run that the first sheet
-  did not already hold. Together (52 rows) they
+  The second sheet (12 rows) adds the sentences that only a later run flagged and that the first
+  sheet did not already hold. Together (52 rows) they
   hold every sentence any judge run flagged (39); the other 13 were passed by every judge. That is
   deliberate: a random 40 would contain almost
   no failures, so it couldn't test whether the judges' flags are right. As a consequence, agreement
