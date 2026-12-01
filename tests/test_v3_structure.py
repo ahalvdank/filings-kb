@@ -61,7 +61,7 @@ def test_report_counts_and_shares(tmp_kb):
     r = structure_report(tmp_kb)
     assert r["n_chunks"] == 4
     assert r["counts"] == {"bullet": 1, "table_row": 1, "lowercase": 1, "prose": 1}
-    assert r["share"]["bullet"] == 0.25
+    assert r["share"] == {"bullet": 0.25, "table_row": 0.25, "lowercase": 0.25, "prose": 0.25}
     assert r["meta"]["db_counts"] == {"chunks": 4}
     assert "git_commit" in r["meta"]
 
