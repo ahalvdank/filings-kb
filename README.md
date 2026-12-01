@@ -104,16 +104,69 @@ The number match compares quantity and scale, and the answer-time check uses the
 
 Without `--network` the list goes to the gitignored `data/audit_list.local.md`; only a `--network` run rewrites the committed `exports/audit_list.md`, so the committed copy always has the link check in it. `exports/audit_list.md` lists what a person still has to check: the 8 scale-unverified numbers, each with its source snippet and SEC link; the one fiscal-year label that no cited filing has; and 5 "claims to judge". These are sentences that say what a filing doesn't say, says again or says of all of something ("no specific incident", "absent from", "the same two", "all three", "entirely new"). A number check can't see them, and they are not failures. The 136 verified numbers and the 83 labels that match a cited filing are counted, not listed. The word list is narrow on purpose, so it misses claims phrased in other ways. The list helps with reading the traces. It is not a count of what is wrong.
 
-### v2 evals (designed, not run)
+### v2 evals
 
-The four v2 evals are in `evals/v2/`, with the input formats in each module's docstring and tests in `tests/test_v2_evals.py`. They need labelling time I have not spent, so there are no results.
+Four evals measure retrieval, citations, extraction and cost. The code and inputs are in `evals/v2/`, and `evals/v2/LABELLING.md` says how each sheet was labelled and how each number is computed. I labelled every sheet myself, blind: no sheet shows retriever rank, which search found a passage, or what a judge said. `python -m evals.v2.write_results` recomputes the first three results from the committed sheets and writes them to `evals/v2/*/result.json`, with the git commit, the time and the sha256 of every input. It calls no model.
 
-| eval | metric | sample | proposed pass |
-|---|---|---|---|
-| retrieval recall | Recall@5 and @20 over `(ticker, fiscal_year, section, must_contain_phrase)` targets | 30 questions, 1 to 3 targets each | @20 >= 0.85, @5 >= 0.65 |
-| citation faithfulness | share of cited sentences supported by their passages; an LLM judge against a 25-sentence human check, with Cohen's kappa | every cited sentence in the 12 published traces | faithfulness >= 0.95, kappa >= 0.80 |
-| 50-claim extraction audit | precision and a five-way failure breakdown | 50 claims across the 9 claim types | precision >= 0.88, hallucinated < 0.02 |
-| ingest cost | median and p90 cost and seconds per filing, by stage | the 61 filings | none, it is a measurement |
+#### Retrieval recall@k
+
+**Method.** I froze 30 questions, each about one section of one filing, before building any pool. For each question I pooled the dense retriever's top 5 and a BM25 top 5 over the same section, 230 passages in all, and labelled each one relevant or not. The relevant passages are the gold set. Recall@k is the share of gold passages in the dense retriever's top k. Micro pools every gold passage; macro averages the 30 per-question scores.
+
+**Result.** 68 gold passages over 30 questions; every question has at least one.
+
+| k | micro | macro |
+|---|---:|---:|
+| 5 | 57 / 68 (83.8%) | 0.874 |
+| 10 | 65 / 68 (95.6%) | 0.974 |
+| 20 | 68 / 68 (100%) | 1.000 |
+
+11 gold passages are outside the dense top 5, at dense ranks 6, 6, 6, 6, 8, 9, 9, 10, 13, 14 and 16.
+
+**Reproduce.** `python -m evals.v2.write_results` scores the committed sheet. Counting section sizes needs `data/kb.sqlite`, which `make ingest` builds with no API key. Rebuilding the pool needs that store and the vector index: `python -m evals.v2.recall.pool --questions evals/v2/recall/questions.yaml --db data/kb.sqlite --chroma data/chroma --out-dir evals/v2/recall/`.
+
+**Caveats.** Recall is measured against the pooled gold set, so a relevant passage that neither search put in its top 5 is not counted. Recall@20 is structurally high where a section has few passages. The 30 sections hold 23 to 100 passages, median 44.5, so the top 20 covers 87% of the smallest.
+
+#### Citation faithfulness
+
+**Method.** The 12 published answers have 126 cited sentences. Each LLM judge read each sentence with exactly the passages and headers the answer model saw, and returned `supported`, `partial` or `unsupported`. Only `supported` counts; `partial` counts as not supported. I labelled 52 sentences by the same rubric: every sentence any judge run flagged (39) and 13 that every judge passed, drawn with a fixed seed. Agreement with my labels is binary (supported or not), with Cohen's kappa.
+
+**Result.** No judge gave `unsupported`, and none failed to return a verdict.
+
+| judge | supported, of 126 | agrees with my labels, of 52 | kappa | cost |
+|---|---:|---:|---:|---:|
+| Claude Opus 5.5, effort high | 101 (80.2%) | 43 | 0.657 | $1.22 |
+| GPT-6.2 Sol, effort high | 89 (70.6%) | 43 | 0.616 | $0.41 |
+| Gemini Neon, by hand | 110 (87.3%) | 36 | 0.435 | $0 (unmetered chat) |
+
+I ran Opus twice. The second run supported 100, and the two runs agree on 125 of 126 sentences (binary). The second run cost $1.23. I marked 20 of the 52 sentences supported: 8 of the 39 flagged and 12 of the 13 that every judge passed. 10 of my 32 not-supported labels carry a note that the sentence is a fair analyst's reading under a strict rubric.
+
+**Reproduce.** `python -m evals.v2.write_results` scores the committed judge runs and labels. A new judge run makes paid calls and needs `ANTHROPIC_API_KEY`, or `OPENAI_API_KEY` with `--provider openai`: `python -m evals.v2.faithfulness.judge --units evals/v2/faithfulness/units.jsonl --out <file> --run-label <label> --max-usd 15`.
+
+**Caveats.** The spot sample over-represents flagged sentences, so agreement describes the sample, not all 126. The Gemini run was manual, in one conversation, and its input went in two parts because the first was cut off (`evals/v2/faithfulness/manual/NOTES.md`). I am the only labeller, so there is no second human to check my labels against.
+
+#### Claim extraction audit
+
+**Method.** I drew 50 claims with a fixed seed, stratified across the 9 claim types, from sections in the public store. The claims are the committed extractions, made by my private pipeline's v3 prompt, on this repo's sample. A claim counts as correct only if the whole record is right: type, subject, fiscal year, name and every attribute. Each wrong claim gets one failure code, for the first wrong field. Separately, with no labels, I checked whether every extracted excerpt appears in its section text.
+
+**Result.** 42 of 50 correct: precision 0.84, 95% Wilson interval 0.715 to 0.917. The 8 failures are 6 wrong attribute, 1 wrong fiscal year and 1 hallucinated. Of 6,613 excerpts, 80 have no section in the public store. Of the other 6,533, 4,754 (72.8%) appear verbatim once whitespace is collapsed, and 5,683 (87.0%) once curly quotes and dashes are also treated as straight ones.
+
+**Reproduce.** `python -m evals.v2.write_results` scores the committed sheet. Rebuilding the sample and the excerpt check needs a local `data/kb.sqlite` with the committed extractions loaded: `python -m evals.v2.claim_audit.build --db data/kb.sqlite --out-dir evals/v2/claim_audit/ --seed 20261125`.
+
+**Caveats.** n is 50, so the interval is wide. The audit measures the private pipeline's extractions on the public sample, not an extraction run from this repo.
+
+#### Cost per 10-K
+
+**Method.** This one comes from my private pipeline, not the public sample: the extraction stage only, for 14 API-billed 10-Ks from UAA, USB and VFC (Claude Sonnet 4.6, prompt v3, default mode). Cost and time are summed per filing from the logged successful calls. I checked the logged total against the billing console.
+
+**Result.** Logged cost per 10-K: median $3.82, p90 $5.67, over 14 filings. Time per 10-K, as the sum of logged successful calls: median 45 minutes, p90 62 minutes. Billing shows $61.70 against $53.71 logged, so the logs capture 87.1%. The billed mean is $4.11 per 10-K over 15 filings. One VFC filing is excluded from the logged figures: one of its Item 1A sub-chunks was cached without a logged cost, so its logged cost is known to be low.
+
+**Reproduce.** It can't be reproduced from this repo, because the inputs are private logs. The parser is `evals/v2/ingest_cost/from_replay_logs.py`, and its output is `evals/v2/ingest_cost/result.json`.
+
+**Caveats.** Failed calls write no log line, so the logged cost and time leave them out; the billed figures include them. Fetching, sectioning, chunking, embedding and entity linking are not in the cost.
+
+#### Against the thresholds proposed before measurement
+
+An earlier version of this section proposed pass thresholds before any result existed. The final design dropped them. Here they are next to what was measured. Recall@20: 0.85 proposed, 1.0 measured. Recall@5: 0.65 proposed, 0.838 measured (micro). Recall's metric changed in between, from phrase targets in the traces to pooled, labelled passages. Faithfulness: 0.95 proposed; the judges measured 0.802, 0.706 and 0.873. Kappa: 0.80 proposed; measured 0.657, 0.616 and 0.435, on 52 labelled sentences rather than the 25 first planned. Audit precision: 0.88 proposed, 0.84 measured. Hallucinated share: under 0.02 proposed, 1 of 50 (0.02) measured.
 
 ## Limits
 
