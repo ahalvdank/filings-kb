@@ -80,8 +80,10 @@ def require_code_unchanged(repo: Path, commit: str) -> None:
             + ", ".join(changed))
 
 
-def require_clean_tree(repo: Path) -> str:
+def require_clean_tree(repo: Path, allow_dirty: bool = False) -> str:
     """Return ``HEAD`` of ``repo`` if its working tree is clean.
+
+    ``allow_dirty`` skips the cleanliness check (eval runs that write untracked output).
 
     Untracked files count as dirty. The pipeline's own outputs (``exports/`` and
     ``data/committed/answers/``) are ignored so the export can be re-run.
@@ -97,7 +99,8 @@ def require_clean_tree(repo: Path) -> str:
             raise RuntimeError(f"git {' '.join(args)} failed in {repo}: {proc.stderr.strip()}")
         return proc.stdout
 
-    dirty = git("status", "--porcelain", "--untracked-files=all", "--", ".", *OUTPUT_PATHSPECS)
+    dirty = ("" if allow_dirty else
+             git("status", "--porcelain", "--untracked-files=all", "--", ".", *OUTPUT_PATHSPECS))
     if dirty.strip():
         raise DirtyTreeError(
             f"{repo} has uncommitted changes; commit them first so the trace's build_commit "

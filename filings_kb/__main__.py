@@ -233,13 +233,14 @@ def _failed_slugs(path: Path) -> set[str]:
         return set()
 
 
-def _run_traces(from_cache: bool, paths: TracePaths | None = None) -> int:
+def _run_traces(from_cache: bool, paths: TracePaths | None = None,
+                allow_dirty: bool = False) -> int:
     """Answer every configured question (or reuse the cache) and export the traces.
 
     A question whose human audit verdict is ``fail`` is never answered or exported, in
     either mode; ``failed.json`` gives the reason ``failed human audit: <audit_note>``.
-    Live mode needs a clean git tree (the commit is recorded in every trace) and the
-    ``claude`` CLI; it exits 1 when a question failed (other than on audit) that the
+    Live mode needs a clean git tree (the commit is recorded in every trace; ``allow_dirty``
+    waives that for eval runs that write untracked output elsewhere) and the ``claude`` CLI; it exits 1 when a question failed (other than on audit) that the
     previous ``exports/failed.json`` did not already list. ``from_cache`` never opens
     the store or calls a model: it re-exports the committed answers, keeps the
     committed manifest's ``build_commit`` and the committed failure reasons, and
@@ -271,7 +272,8 @@ def _run_traces(from_cache: bool, paths: TracePaths | None = None) -> int:
             return 2
         runs, failures = _cached_runs(cfg, paths)
     else:
-        commit = require_clean_tree(paths.repo)
+        commit = (require_clean_tree(paths.repo, allow_dirty=True) if allow_dirty
+                  else require_clean_tree(paths.repo))
         if not _claude_available():
             print("answer synthesis needs the claude CLI")
             return 1
@@ -299,6 +301,20 @@ def _run_traces(from_cache: bool, paths: TracePaths | None = None) -> int:
     return 1 if new else 0
 
 
+def _override_trace_paths(base: TracePaths, questions: Path | None, answers_dir: Path | None,
+                          exports_dir: Path | None) -> TracePaths:
+    """``base`` with the eval-run overrides applied; rejected answers follow ``answers_dir``."""
+    changes: dict[str, Path] = {}
+    if questions is not None:
+        changes["questions"] = questions
+    if answers_dir is not None:
+        changes["answers"] = answers_dir
+        changes["rejected"] = answers_dir / "rejected"
+    if exports_dir is not None:
+        changes["exports"] = exports_dir
+    return replace(base, **changes)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the CLI; returns the process exit code (1 if any section failed)."""
     parser = argparse.ArgumentParser(prog="filings_kb")
@@ -315,6 +331,14 @@ def main(argv: list[str] | None = None) -> int:
     traces = sub.add_parser("traces", help="cited answers for every question -> exports/")
     traces.add_argument("--from-cache", action="store_true",
                         help="re-export the committed answers; no model call, keeps build_commit")
+    traces.add_argument("--questions", type=Path,
+                        help="question config to answer (default: config/questions.yaml)")
+    traces.add_argument("--answers-dir", type=Path,
+                        help="answer cache dir (default: data/committed/answers); rejected "
+                             "raw answers go to <answers-dir>/rejected")
+    traces.add_argument("--exports-dir", type=Path,
+                        help="export dir (default: exports/). Giving it also skips the "
+                             "clean-git-tree check: eval runs write untracked output")
     signals = sub.add_parser("signals",
                              help="YoY tone, sentiment and claim-diff signals -> signals.json")
     signals.add_argument("--write-committed", action="store_true",
@@ -327,7 +351,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "signals":
         return _run_signals(args.write_committed)
     if args.command == "traces":
-        return _run_traces(args.from_cache)
+        paths = _override_trace_paths(TracePaths.default(), args.questions, args.answers_dir,
+                                      args.exports_dir)
+        return _run_traces(args.from_cache, paths, allow_dirty=args.exports_dir is not None)
 
     if args.refresh and not args.write_committed:
         print("--refresh overwrites data/committed/extractions; pass --write-committed "

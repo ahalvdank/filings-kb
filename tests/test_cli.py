@@ -155,6 +155,46 @@ def test_traces_live_exits_0_when_every_question_exports(
     assert json.loads((paths.exports / "failed.json").read_text()) == {"failed": []}
 
 
+def test_traces_overrides_write_only_to_given_dirs(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, store: Store,
+) -> None:
+    paths = _paths(tmp_path)
+    _live(monkeypatch, store, GOOD, GOOD)
+    assert cli._run_traces(False, paths) == 0  # populate the committed exports and answers
+    # eval runs need no clean tree: only the plain call may require_clean_tree's strictness
+    monkeypatch.setattr("filings_kb.export.require_clean_tree",
+                        lambda repo, allow_dirty=False: COMMIT if allow_dirty else 1 / 0)
+    monkeypatch.setattr(cli.TracePaths, "default", classmethod(lambda cls: paths))
+    before = {"exports": _files(paths.exports), "answers": _files(paths.answers)}
+    eval_dir = tmp_path / "eval"
+    questions = tmp_path / "eval_questions.yaml"
+    questions.write_text(yaml.safe_dump({
+        "top_k": 20, "max_passages": 40, "display_cutoff": 0.6,
+        "questions": [{"slug": "fresh-q", **QUESTION}]}))
+    monkeypatch.setattr("filings_kb.llm.ClaudeCliBackend", lambda: FakeBackend(GOOD))
+    argv = ["traces", "--questions", str(questions), "--answers-dir", str(eval_dir / "answers"),
+            "--exports-dir", str(eval_dir / "exports")]
+    assert cli.main(argv) == 0
+    assert (eval_dir / "exports" / "traces" / "fresh-q.json").exists()
+    assert (eval_dir / "answers" / "fresh-q.json").exists()
+    assert {"exports": _files(paths.exports), "answers": _files(paths.answers)} == before
+
+
+def test_traces_override_sends_rejected_answers_under_the_answers_dir(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, store: Store,
+) -> None:
+    paths = _paths(tmp_path)
+    _live(monkeypatch, store, BAD, BAD, BAD, BAD)
+    monkeypatch.setattr("filings_kb.export.require_clean_tree",
+                        lambda repo, allow_dirty=False: COMMIT)
+    monkeypatch.setattr(cli.TracePaths, "default", classmethod(lambda cls: paths))
+    answers = tmp_path / "eval" / "answers"
+    cli.main(["traces", "--answers-dir", str(answers),
+              "--exports-dir", str(tmp_path / "eval" / "exports")])
+    assert (answers / "rejected" / "nvda-risk.attempt1.json").exists()
+    assert not paths.rejected.exists()
+
+
 def test_traces_from_cache_never_opens_the_store_and_needs_no_sqlite(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, store: Store,
 ) -> None:
@@ -257,7 +297,7 @@ def test_live_exit_only_for_new_failures(
     _live(monkeypatch, store, GOOD, BAD, BAD)
     assert cli._run_traces(False, paths) == 1  # other-q is a new failure
     # Same failure again (cache hit for nvda-risk, other-q fails twice): not new -> 0.
-    _live(monkeypatch, store, BAD, BAD)
+    _live(monkeypatch, store, BAD, BAD, BAD, BAD)
     assert cli._run_traces(False, paths) == 0
     # nvda-risk now fails too: a new failure -> 1.
     (paths.answers / "nvda-risk.json").unlink()
