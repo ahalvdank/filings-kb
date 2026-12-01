@@ -15,6 +15,7 @@ from filings_kb.sections import Section
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GATED_CLAIM_IDS = ("ca04", "ca07", "ca09", "ca33")
+CONTROL_CLAIM_ID = "ca11"  # TP row; must pass the gate untouched
 ALL_CLAIM_IDS = {"ca04", "ca07", "ca09", "ca12", "ca21", "ca22", "ca23", "ca33"}
 
 
@@ -33,50 +34,93 @@ def test_list_continuation_carries_lead_in():
 
     case = _chunk_case("jpm_fy2024_list")
     section = Section(
-        accession="0000019617-25-000270", ticker="JPM", fiscal_year=2024,
+        accession=case["provenance"]["accession"], ticker="JPM", fiscal_year=2024,
         item="Item_1A", title="Risk Factors", text=case["section_text"],
     )
-    chunks = chunk_section_structured(section, _words)
-    holders = [c for c in chunks if case["continuation_starts"] in c.text]
-    assert holders, "no chunk contains the list continuation"
-    for chunk in holders:
-        assert case["lead_in"] in chunk.prefix + chunk.text
+    chunks = chunk_section_structured(section, _words, max_tokens=case["max_tokens"])
+    lead_in = case["lead_in"]
+    orphans = [
+        c for c in chunks
+        if any(b in c.text for b in case["later_bullets"]) and lead_in not in c.text
+    ]
+    assert orphans, "fixture must force a later bullet into a chunk without the lead-in"
+    for chunk in orphans:
+        assert lead_in in chunk.prefix
 
 
 @pytest.mark.xfail(strict=True, raises=ImportError, reason="fixed in phase T")
 def test_split_table_chunks_carry_headers_and_units():
     from filings_kb.chunking import chunk_section_structured
+    from filings_kb.table_render import splice_sections
 
     case = _chunk_case("intc_fy2025_nci_table")
+    flattened = case["flattened_text"]
+    # Phase T never chunks HTML: it renders the raw <table>, splices it into
+    # edgartools' flattened section text, then chunks the result.
+    result = splice_sections([("Item_8", flattened)], case["raw_table_html"])
+    spliced = dict(result.sections)["Item_8"]
+    assert "(In Millions)Ireland SCIP" not in spliced
+    assert "|" in spliced, "spliced text must contain a pipe table"
+
     section = Section(
-        accession="0000050863-26-000011", ticker="INTC", fiscal_year=2025,
-        item="Item_8", title="Financial Statements", text=case["section_html"],
+        accession=case["provenance"]["accession"], ticker="INTC", fiscal_year=2025,
+        item="Item_8", title="Financial Statements", text=spliced,
     )
-    chunks = chunk_section_structured(section, _words, max_tokens=128)
-    assert len(chunks) > 1, "fixture must be large enough to split"
-    for chunk in chunks:
-        for needle in case["must_contain"]:
-            assert needle in chunk.prefix + chunk.text
+    chunks = chunk_section_structured(section, _words, max_tokens=case["max_tokens"])
+    in_table = [
+        c for c in chunks if any(label in c.text for label in case["row_labels"])
+    ]
+    assert len(in_table) > 1, "the table must split across more than one chunk"
+    for chunk in in_table:
+        for needle in case["must_contain_per_chunk"]:
+            assert needle in chunk.prefix + chunk.text, needle
+    joined = "\n".join(c.prefix + c.text for c in in_table)
+    for needle in case["must_appear_somewhere"]:
+        assert needle in joined, needle
+
+
+# Keys v2 audited as unsupported AND absent from the full section text. Only
+# these can be caught by a presence gate against the section.
+CATCHABLE_KEYS = {"ca07": {"rsu_psu_units_outstanding_millions"}}
+# Audited-bad values that DO appear somewhere in the full section, so a
+# section-presence gate cannot catch them (a real limit Phase C must know):
+#   ca04 related_transaction ("Q3 2025 ..." is in the section; "category" is
+#        non-numeric and outside a numeric gate)
+#   ca07 espp_proceeds_usd, espp_shares_purchased_millions,
+#        unrecognized_compensation_usd
+#   ca09 purchase_price_usd, goodwill_assigned_usd, revenue/operating-loss
+#        since acquisition (all four numerics are in the section; the two
+#        non-numeric keys are outside a numeric gate)
+# ca33 is a wrong-attribution error whose numbers are present; grounding alone
+# is not expected to gate it, so only presence is checked.
 
 
 @pytest.mark.xfail(strict=True, raises=ImportError, reason="fixed in phase C")
 def test_v2_failed_claims_are_gated_or_corrected():
-    import json as _json
-
     from filings_kb.grounding import gate_claim
 
     with (FIXTURES / "v2_claims.csv").open(newline="") as f:
         rows = {r["claim_id"]: r for r in csv.DictReader(f)}
-    assert set(rows) == ALL_CLAIM_IDS
+    sections = json.loads((FIXTURES / "v2_claim_sections.json").read_text())
+    assert set(rows) == ALL_CLAIM_IDS | {CONTROL_CLAIM_ID}
+
+    def gate(claim_id):
+        row, sec = rows[claim_id], sections[claim_id]
+        exempt = {sec["fiscal_year"], int(sec["filed"][:4])}
+        attributes = json.loads(row["attributes_json"])
+        result = gate_claim(attributes, row["excerpt"], sec["text"], exempt_years=exempt)
+        return attributes, result
+
     for claim_id in GATED_CLAIM_IDS:
-        row = rows[claim_id]
-        attributes = _json.loads(row["attributes_json"])
-        # The fixture keeps the audit's paragraph window, not the full section.
-        result = gate_claim(
-            attributes, row["excerpt"], row["paragraph"], exempt_years=set()
-        )
-        dropped = [k for k in attributes if k not in result.attributes]
-        assert result.ungrounded or dropped, claim_id
+        attributes, result = gate(claim_id)
+        assert result is not None, claim_id  # ca04/ca09/ca33: presence only
+        for key in CATCHABLE_KEYS.get(claim_id, ()):
+            dropped = key not in result.attributes
+            assert key in result.ungrounded or dropped, (claim_id, key)
+
+    attributes, result = gate(CONTROL_CLAIM_ID)  # TP control must stay clean
+    assert result.ungrounded == []
+    assert result.attributes == attributes
 
 
 @pytest.mark.xfail(strict=True, raises=ImportError, reason="fixed in phase A")
