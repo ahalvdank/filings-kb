@@ -112,7 +112,7 @@ def _faithfulness_inputs(root: Path, spot2: dict[str, tuple[str, str]] | None = 
     _spot_sheet(d / "spot_sheet.csv", {"u2": (S, "fair reading"), "u3": (P, "a FAIR reading"),
                                        "u4": (S, "")})
     _spot_sheet(d / "spot_sheet_supplement.csv",
-                spot2 if spot2 is not None else {"u5": (P, "unclear"), "u1": (P, "Fair.")})
+                spot2 if spot2 is not None else {"u5": (P, "unfair framing"), "u1": (P, "Fair.")})
     return d
 
 
@@ -182,7 +182,8 @@ def test_recall_result_adds_gold_outside_top5_and_section_sizes(tmp_path) -> Non
 
     assert result["recall@5"]["micro"] == pytest.approx(2 / 3)
     assert result["relevant_passages"] == 3
-    assert result["gold_outside_dense_top5"] == {"count": 1, "dense_ranks": [7]}
+    assert result["gold_outside_dense_top5"] == {"count": 1, "dense_ranks": [7],
+                                                 "beyond_dense_rank_k": 0}
     assert result["section_passages"] == {"q1": 3, "q2": 7}
     assert set(result["meta"]["inputs"]) == {"evals/v2/recall/pool.json",
                                              "evals/v2/recall/labelling_sheet.csv",
@@ -218,12 +219,56 @@ def test_recall_result_raises_when_dense_ranking_disagrees_with_section_size(tmp
         write_results.recall_result(pool, labels, db, tmp_path, COMMIT, WHEN)
 
 
-def test_recall_result_opens_db_read_only(tmp_path) -> None:
+def test_recall_result_opens_db_read_only(tmp_path, monkeypatch) -> None:
     pool, labels, db = _recall_inputs(tmp_path)
-    before = _sha(db)
+    calls: list[tuple[tuple, dict]] = []
+    real_connect = sqlite3.connect
+
+    def recording_connect(*args, **kwargs):
+        calls.append((args, kwargs))
+        return real_connect(*args, **kwargs)
+
+    monkeypatch.setattr(write_results.sqlite3, "connect", recording_connect)
     write_results.recall_result(pool, labels, db, tmp_path, COMMIT, WHEN)
-    assert _sha(db) == before
-    assert not (tmp_path / "data/kb.sqlite-journal").exists()
+
+    assert len(calls) == 1
+    args, kwargs = calls[0]
+    assert "mode=ro" in args[0]
+    assert kwargs.get("uri") is True
+
+
+def test_recall_result_counts_gold_beyond_the_dense_ranking(tmp_path) -> None:
+    pool, labels, db = _recall_inputs(tmp_path)
+    c = _chunk_ids("0000000003-25-000003", "Item_8", 25)
+    data = json.loads(pool.read_text())
+    # Dense ranking keeps 20 of 25; c[21] (dense rank 22) is found only by BM25 and is gold.
+    data["questions"]["q3"] = {"accession": "0000000003-25-000003", "item": "Item_8",
+                               "dense_ranking": c[:20], "bm25_top": [c[21]],
+                               "pooled": c[:5] + [c[21]]}
+    pool.write_text(json.dumps(data))
+    with labels.open("a", newline="") as f:
+        w = csv.writer(f)
+        for row, cid in enumerate(c[:5] + [c[21]], start=1):
+            w.writerow(["q3", "?", row, cid, "p", "y" if cid in (c[0], c[21]) else "n"])
+    with sqlite3.connect(db) as conn:
+        conn.executemany("INSERT INTO chunks (chunk_id, accession, item, text) VALUES (?, ?, ?, 't')",
+                         [(cid, "0000000003-25-000003", "Item_8") for cid in c])
+    conn.close()
+
+    result = write_results.recall_result(pool, labels, db, tmp_path, COMMIT, WHEN)
+
+    assert result["gold_outside_dense_top5"] == {"count": 2, "dense_ranks": [7],
+                                                 "beyond_dense_rank_k": 1}
+    assert result["section_passages"]["q3"] == 25
+
+
+def test_recall_result_raises_when_gold_is_missing_from_a_full_section_ranking(tmp_path) -> None:
+    pool, labels, db = _recall_inputs(tmp_path)
+    data = json.loads(pool.read_text())
+    data["questions"]["q2"]["dense_ranking"] = data["questions"]["q2"]["dense_ranking"][:6]
+    pool.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="q2"):
+        write_results.recall_result(pool, labels, db, tmp_path, COMMIT, WHEN)
 
 
 # --- claim audit -------------------------------------------------------------------
@@ -259,7 +304,8 @@ def test_faithfulness_result_counts_spot_sample_over_both_sheets(tmp_path) -> No
         "n": 5, "flagged_by_any_judge": 3, "passed_by_all_judges": 2,
         "human_supported_among_flagged": 1, "human_supported_among_all_pass": 1,
     }
-    # u3 "a FAIR reading" and u1 "Fair." are non-supported; u2's "fair" note is on a supported row.
+    # u3 "a FAIR reading" and u1 "Fair." count; u5 "unfair" is not the word "fair"; u2's
+    # "fair" note is on a supported row.
     assert result["human_notes_marking_fair_reading"] == 2
     for judge in result["judges"].values():
         assert judge["spot_n"] == 5
@@ -279,10 +325,11 @@ def test_faithfulness_result_per_judge_config_and_exact_cost(tmp_path) -> None:
                                                                  "anthropic")
     assert opus["cost_usd"] == "0.300001"  # Decimal sum; float would give 0.30000100000000004
     assert opus["second_run_cost_usd"] == "0.3"
+    assert opus["second_run_supported"] == 3
     assert opus["supported"] == 4
     assert opus["self_agreement"]["binary_agreement"] == pytest.approx(4 / 5)
     assert (gpt["provider"], gpt["cost_usd"]) == ("openai", "0.03")  # "0.030" would be unnormalised
-    assert "self_agreement" not in gpt
+    assert "self_agreement" not in gpt and "second_run_supported" not in gpt
     assert (gemini["effort"], gemini["provider"], gemini["cost_usd"]) == (None, "manual", "0")
 
 
@@ -311,6 +358,14 @@ def test_faithfulness_result_raises_on_provider_mismatch(tmp_path) -> None:
     d = _faithfulness_inputs(tmp_path)
     _judge_file(d / "judge_gpt_run1.jsonl", dict.fromkeys(["u1", "u2", "u3", "u4", "u5"], S),
                 ["0"] * 5, model="gpt-6.2-sol", effort="high", provider="anthropic")
+    with pytest.raises(ValueError, match="provider"):
+        write_results.faithfulness_result(d, tmp_path, COMMIT, WHEN)
+
+
+def test_faithfulness_result_requires_provider_field_for_non_anthropic_runs(tmp_path) -> None:
+    d = _faithfulness_inputs(tmp_path)
+    _judge_file(d / "judge_gpt_run1.jsonl", {"u1": S, "u2": P, "u3": P, "u4": S, "u5": S},
+                ["0"] * 5, model="gpt-6.2-sol", effort="high", provider=None)
     with pytest.raises(ValueError, match="provider"):
         write_results.faithfulness_result(d, tmp_path, COMMIT, WHEN)
 

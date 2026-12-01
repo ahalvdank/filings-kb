@@ -14,6 +14,7 @@ The ingest-cost result is not written here: its inputs are private logs.
 import csv
 import hashlib
 import json
+import re
 import sqlite3
 import statistics
 import subprocess
@@ -97,8 +98,9 @@ def recall_result(pool_json: Path, labels_csv: Path, db: Path, root: Path, git_c
 
     Raises:
         FileNotFoundError: if the store is missing.
-        ValueError: if a gold passage is not in the dense ranking, a section has no chunks, or
-            a dense ranking's length disagrees with its section's size.
+        ValueError: if a gold passage is missing from a dense ranking that covers its whole
+            section (shorter than ``rank_k``), a section has no chunks, or a dense ranking's
+            length disagrees with its section's size.
     """
     pool = json.loads(pool_json.read_text(encoding="utf-8"))
     questions, rank_k = pool["questions"], pool["meta"]["rank_k"]
@@ -106,12 +108,17 @@ def recall_result(pool_json: Path, labels_csv: Path, db: Path, root: Path, git_c
     labels = read_labels(labels_csv)
 
     outside: list[int] = []
+    beyond_rank_k = 0
     for qid, q in questions.items():
         for cid in q["pooled"]:
             if not labels[(qid, cid)]:
                 continue
             if cid not in q["dense_ranking"]:
-                raise ValueError(f"{qid}: gold passage {cid} is not in the dense ranking")
+                if len(q["dense_ranking"]) < rank_k:
+                    raise ValueError(f"{qid}: gold passage {cid} is not in a dense ranking that "
+                                     f"covers the whole section")
+                beyond_rank_k += 1
+                continue
             rank = q["dense_ranking"].index(cid) + 1
             if rank > TOP_K:
                 outside.append(rank)
@@ -125,7 +132,9 @@ def recall_result(pool_json: Path, labels_csv: Path, db: Path, root: Path, git_c
     smallest = min(values)
     at_or_below = sum(n <= rank_k for n in values)
 
-    result["gold_outside_dense_top5"] = {"count": len(outside), "dense_ranks": sorted(outside)}
+    result["gold_outside_dense_top5"] = {"count": len(outside) + beyond_rank_k,
+                                         "dense_ranks": sorted(outside),
+                                         "beyond_dense_rank_k": beyond_rank_k}
     result["section_passages"] = sizes
     result["caveats"] = [
         "The gold set is pooled: the dense top 5 and the BM25 top 5 of each question, labelled "
@@ -136,7 +145,8 @@ def recall_result(pool_json: Path, labels_csv: Path, db: Path, root: Path, git_c
         f"{statistics.median(values):g}, max {max(values)} passages. The top {rank_k} covers "
         f"{min(rank_k, smallest) / smallest:.0%} of the smallest section. {at_or_below} of "
         f"{len(values)} sections have {rank_k} or fewer passages, where recall@{rank_k} is 1.0 "
-        f"by construction.",
+        f"by construction. Because the pool includes the dense top {TOP_K} itself, every miss "
+        f"is a passage BM25 found that the dense retriever ranked lower.",
     ]
     result["meta"] = build_meta([pool_json, labels_csv, db], root, git_commit, measured_at)
     return result
@@ -162,8 +172,8 @@ def claim_audit_result(sheet_csv: Path, verbatim_json: Path, root: Path, git_com
 def _run_config(path: Path, expected_provider: str) -> dict:
     """``model``, ``effort``, ``provider`` and exact ``cost_usd`` of one judge run file.
 
-    A row without ``provider`` is taken as the expected provider (the Anthropic runs predate
-    the field); a row that names another provider is an error.
+    A row without ``provider`` is an Anthropic row (judge.py writes the field for other
+    providers only), so a missing field is accepted only when Anthropic is expected.
 
     Raises:
         ValueError: if the file mixes models or efforts, or names an unexpected provider.
@@ -176,8 +186,8 @@ def _run_config(path: Path, expected_provider: str) -> dict:
         if len(values) != 1:
             raise ValueError(f"{path.name}: expected one {field}, found {sorted(map(str, values))}")
         config[field] = values.pop()
-    providers = {r["provider"] for r in rows if "provider" in r}
-    if providers - {expected_provider}:
+    providers = {r.get("provider", "anthropic") for r in rows}
+    if providers != {expected_provider}:
         raise ValueError(f"{path.name}: provider {sorted(providers)} is not {expected_provider!r}")
     config["provider"] = expected_provider
     config["cost_usd"] = f"{sum((Decimal(r['cost_usd']) for r in rows), Decimal(0)).normalize():f}"
@@ -201,10 +211,11 @@ def faithfulness_result(directory: Path, root: Path, git_commit: str, measured_a
         run = directory / j.run_file
         second = directory / j.second_run_file if j.second_run_file else None
         config = _run_config(run, j.provider)
+        scores = evaluate_faithfulness_v2(run, spots, second_run=second, expected_units=units)
         if second is not None:
             config["second_run_cost_usd"] = _run_config(second, j.provider)["cost_usd"]
-        judges[j.name] = evaluate_faithfulness_v2(run, spots, second_run=second,
-                                                  expected_units=units) | config
+            config["second_run_supported"] = evaluate_faithfulness_v2(second)["supported"]
+        judges[j.name] = scores | config
 
     verdicts = [judge_verdicts(p) for p in run_paths]
     flagged = {u for run in verdicts for u, v in run.items() if v != "supported"}
@@ -215,7 +226,7 @@ def faithfulness_result(directory: Path, root: Path, git_commit: str, measured_a
     all_pass = set(humans) - flagged
     notes = _spot_notes(spots)
     fair = sum(1 for u, label in humans.items()
-               if label != "supported" and "fair" in notes[u].lower())
+               if label != "supported" and re.search(r"\bfair\b", notes[u], re.IGNORECASE))
 
     return {
         "judges": judges,
@@ -229,8 +240,9 @@ def faithfulness_result(directory: Path, root: Path, git_commit: str, measured_a
         "human_notes_marking_fair_reading": fair,
         "caveats": [
             "The spot sample over-represents flagged sentences: it holds every sentence any "
-            "judge run flagged plus a seeded sample of sentences every judge passed. Agreement "
-            "with the human labels describes this sample, not all 126 sentences.",
+            "judge run flagged, plus the sentences that remain from a seeded sample of 15 that "
+            f"Opus run 1 passed ({len(all_pass)} that every judge passed). Agreement with the "
+            "human labels describes this sample, not all 126 sentences.",
             "The Gemini run is manual: one conversation, with its input split in two after the "
             "first part was cut off by the input limit (see manual/NOTES.md).",
             "The partial verdict counts as not supported, for the judges and the human labels.",
