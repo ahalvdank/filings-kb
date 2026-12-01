@@ -250,8 +250,8 @@ def summarize_replay(records: list[dict], stats: dict) -> dict:
     summary["seconds_basis"] = ("sum of wallclock over a filing's logged (successful) extract "
                                 "calls; calls that failed outright wrote no line and are not "
                                 "counted")
-    summary["cost_basis"] = ("sum of cost_usd logged by the claude CLI on successful calls, at "
-                             "list price; failed attempts and CLI helper calls are not logged")
+    summary["cost_basis"] = ("sum of cost_usd logged by the claude CLI on successful extract calls, "
+                             "at list price; failed attempts and any other usage on the key are not logged")
     summary["excluded_lean_or_missing_tokens"] = stats["excluded_lean_or_missing_tokens"]
     summary["excluded_lean_mode"] = stats["excluded_lean_mode"]
     summary["excluded_missing_tokens"] = stats["excluded_missing_tokens"]

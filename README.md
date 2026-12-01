@@ -110,7 +110,7 @@ Four evals measure retrieval, citations, extraction and cost. The code and input
 
 #### Retrieval recall@k
 
-**Method.** I froze 30 questions, each about one section of one filing, before building any pool. For each question I pooled the dense retriever's top 5 and a BM25 top 5 over the same section, 230 passages in all, and labelled each one relevant or not. The relevant passages are the gold set. Recall@k is the share of gold passages in the dense retriever's top k. Micro pools every gold passage; macro averages the 30 per-question scores.
+**Method.** I froze 30 questions, each about one section of one filing, before building any pool. For each question I pooled the dense retriever's top 5 and a BM25 top 5 over the same section, 230 passages in all, and labelled each one relevant or not. The dense retriever searches only that section, filtered by ticker, fiscal year, item and accession, as the trace retriever does. The relevant passages are the gold set. Recall@k is the share of gold passages in the dense retriever's top k. Micro pools every gold passage; macro averages the 30 per-question scores.
 
 **Result.** 68 gold passages over 30 questions; every question has at least one.
 
@@ -128,7 +128,7 @@ Four evals measure retrieval, citations, extraction and cost. The code and input
 
 #### Citation faithfulness
 
-**Method.** The 12 published answers have 126 cited sentences. Each API judge read each sentence on its own, with exactly the passages and headers the answer model saw. The Gemini run read all 126 in one conversation, from a packet in the same format. Each judge returned `supported`, `partial` or `unsupported`. Only `supported` counts; `partial` counts as not supported. I labelled 52 sentences by the same rubric, in two sheets. The first holds the 25 sentences Opus run 1 flagged and 15 it passed, drawn with a fixed seed before the other runs existed. The second adds the 12 sentences that only a later run flagged and that the first sheet did not already hold. Together they hold every sentence any judge run flagged (39); the other 13 were passed by every judge. Agreement with my labels is binary (supported or not), with Cohen's kappa.
+**Method.** The 12 published answers have 126 cited sentences. Each API judge read each sentence on its own, with exactly the passages and headers the answer model saw. The Gemini run read all 126 in one conversation, from a packet in the same format. Each judge returned `supported`, `partial` or `unsupported`. Only `supported` counts; `partial` counts as not supported. I labelled 52 sentences by the same rubric, in two sheets. The first holds the 25 sentences Opus run 1 flagged and 15 it passed, drawn with a fixed seed from Opus run 1 alone, before the GPT and Gemini runs existed. The second adds the 12 sentences that only a later run flagged and that the first sheet did not already hold. Together they hold every sentence any judge run flagged (39); the other 13 were passed by every judge. Agreement with my labels is binary (supported or not), with Cohen's kappa.
 
 **Result.** No judge gave `unsupported`, and none failed to return a verdict.
 
@@ -162,7 +162,7 @@ I ran Opus twice. The second run supported 100 of 126, and the two runs agree on
 
 **Reproduce.** It can't be reproduced from this repo, because the inputs are private logs. The parser is `evals/v2/ingest_cost/from_replay_logs.py`, and its output is `evals/v2/ingest_cost/result.json`.
 
-**Caveats.** Failed calls and CLI helper calls write no log line, so the logged cost and time leave them out; the billed figures include them. Fetching, sectioning, chunking, embedding and entity linking are not in the cost.
+**Caveats.** The logs record only successful extract calls. Anything else billed to the key during the run, including failed attempts, is in the billed figures but not in the logged cost and time. Fetching, sectioning, chunking, embedding and entity linking are not in the cost.
 
 #### Against the thresholds proposed before measurement
 

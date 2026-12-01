@@ -18,6 +18,6 @@
 # Spot-check supplement
 
 `spot_sheet.csv` (40 rows) was frozen from Opus run 1 before the GPT and Gemini runs existed. After
-them, 12 units flagged by some judge (11 GPT-only, 1 Gemini-only, or flagged only by Opus run 2) were
+them, 12 units flagged by some judge (10 flagged only by GPT, 1 only by Gemini, 1 only by Opus run 2) were
 not on it. `spot_sheet_supplement.csv` adds exactly those 12 units, shuffled with seed 20261126,
 same columns, no judge verdict shown. Built by the controller with `units.format_passages`.

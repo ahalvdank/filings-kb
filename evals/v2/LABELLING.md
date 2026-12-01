@@ -91,8 +91,8 @@ the claims the extractor produced, what share are correct as whole records?
 - Every non-`TP` row counts once under its failure code, and the breakdown is published as counts.
   No cause is attached to any failure.
 - Separately, with no labelling: for all 6,533 extracted excerpts that have a public section, does
-  the excerpt appear in the filing text? 4,754 verbatim, and 5,683 once straight and curly quotes and
-  dashes are treated as equal.
+  the excerpt appear in the filing text? 4,754 verbatim, and 5,683 once curly quotes, en and em dashes and
+  minus signs are folded to ASCII.
 
 ### How to read a row
 
@@ -160,7 +160,7 @@ plausible-sounding answers that drift from the source.
   defined. Kappa is agreement above what two raters would reach by chance: 1 is perfect, 0 is chance
   level. It is undefined when one rater gives the same label to every row.
 - **The spot sample is not random.** The first sheet (40 rows) was frozen from Opus run 1 alone,
-  before the other runs existed: the 25 sentences it flagged and a seeded sample of 15 it passed.
+  before the GPT and Gemini runs existed: the 25 sentences it flagged and a seeded sample of 15 it passed.
   The second sheet (12 rows) adds the sentences that only a later run flagged and that the first
   sheet did not already hold. Together (52 rows) they
   hold every sentence any judge run flagged (39); the other 13 were passed by every judge. That is
@@ -210,7 +210,7 @@ where the rubric may be stricter than a human reader.
 - Logged cost per 10-K, extraction stage, across 14 API-billed 10-Ks from UAA, USB and VFC (private
   pipeline, Sonnet 4.6, prompt v3, default mode): median $3.82, p90 $5.67.
 - Your billing snapshot reconciles it. $61.70 was billed against $53.71 logged, so the logs capture
-  87.1%. Billed mean: $4.11 per 10-K over 15 filings.
+  87.1%, assuming all Sonnet 4.6 and Haiku 5.5 usage on that key during the run was this run. Billed mean: $4.11 per 10-K over 15 filings.
 - Time is the sum of logged successful calls: median 45 minutes per 10-K.
-- It matters because it is the unit economics of keeping a knowledge base current: what each new
-  filing costs to ingest.
+- It matters because it is the unit economics of keeping a knowledge base current: what the extraction
+  stage costs for each new filing.
