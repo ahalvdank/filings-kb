@@ -7,6 +7,7 @@ suite and forces removal of the marker.
 
 import csv
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -79,42 +80,75 @@ def test_split_table_chunks_carry_headers_and_units():
         assert needle in joined, needle
 
 
-# Keys v2 audited as unsupported AND absent from the full section text. Only
-# these can be caught by a presence gate against the section.
-CATCHABLE_KEYS = {"ca07": {"rsu_psu_units_outstanding_millions"}}
-# Audited-bad values that DO appear somewhere in the full section, so a
-# section-presence gate cannot catch them (a real limit Phase C must know):
-#   ca04 related_transaction ("Q3 2025 ..." is in the section; "category" is
-#        non-numeric and outside a numeric gate)
-#   ca07 espp_proceeds_usd, espp_shares_purchased_millions,
-#        unrecognized_compensation_usd
-#   ca09 purchase_price_usd, goodwill_assigned_usd, revenue/operating-loss
-#        since acquisition (all four numerics are in the section; the two
-#        non-numeric keys are outside a numeric gate)
-# ca33 is a wrong-attribution error whose numbers are present; grounding alone
-# is not expected to gate it, so only presence is checked.
+# Contract (spec 5.1): every number or date in a claim's attributes must appear
+# in the excerpt or within ONE SENTENCE either side of it in the source section;
+# `section_text` only locates that +-1-sentence window. Keys below are audited
+# as unsupported and are absent from that window (checked by the precondition
+# in the test with the existing `ungrounded`), so the gate must flag or drop them.
+# ca04 "category" is non-numeric and outside a numeric gate. ca33 is a
+# wrong-attribution error; grounding alone is not expected to gate it, so only
+# presence is checked. Every value in the full section would pass a
+# whole-section presence check, which is NOT the contract.
+MUST_FLAG_KEYS = {
+    "ca04": {"related_transaction"},
+    "ca07": {
+        "espp_proceeds_usd", "espp_shares_purchased_millions",
+        "rsu_psu_units_outstanding_millions", "unrecognized_compensation_usd",
+    },
+    "ca09": {
+        "purchase_price_usd", "goodwill_assigned_usd",
+        "revenue_contribution_since_acquisition_usd",
+        "operating_loss_since_acquisition_usd",
+    },
+}
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\u201c\"])|\n\s*\n")
+
+
+def _sentence_window(section_text: str, excerpt: str) -> str:
+    """The excerpt's sentence(s) plus one sentence either side, from the section."""
+    start = section_text.index(excerpt)
+    bounds = [0] + [m.end() for m in _SENTENCE_END.finditer(section_text)] + [len(section_text)]
+    first = max(i for i, b in enumerate(bounds) if b <= start)
+    last = min(i for i, b in enumerate(bounds) if b >= start + len(excerpt))
+    return section_text[bounds[max(first - 1, 0)]:bounds[min(last + 1, len(bounds) - 1)]]
 
 
 @pytest.mark.xfail(strict=True, raises=ImportError, reason="fixed in phase C")
 def test_v2_failed_claims_are_gated_or_corrected():
-    from filings_kb.grounding import gate_claim
-
     with (FIXTURES / "v2_claims.csv").open(newline="") as f:
         rows = {r["claim_id"]: r for r in csv.DictReader(f)}
     sections = json.loads((FIXTURES / "v2_claim_sections.json").read_text())
     assert set(rows) == ALL_CLAIM_IDS | {CONTROL_CLAIM_ID}
 
+    from filings_kb.grounding import ungrounded
+
+    def exempt(claim_id):
+        sec = sections[claim_id]
+        return {sec["fiscal_year"], int(sec["filed"][:4])}
+
+    # Fixture precondition: the named keys really are absent from the window.
+    for claim_id, keys in MUST_FLAG_KEYS.items():
+        row = rows[claim_id]
+        window = _sentence_window(sections[claim_id]["text"], row["excerpt"])
+        flagged = ungrounded(
+            json.loads(row["attributes_json"]), window, exempt_years=exempt(claim_id)
+        )
+        assert keys <= set(flagged), (claim_id, keys - set(flagged))
+
+    from filings_kb.grounding import gate_claim  # ImportError until phase C
+
     def gate(claim_id):
         row, sec = rows[claim_id], sections[claim_id]
-        exempt = {sec["fiscal_year"], int(sec["filed"][:4])}
         attributes = json.loads(row["attributes_json"])
-        result = gate_claim(attributes, row["excerpt"], sec["text"], exempt_years=exempt)
+        result = gate_claim(
+            attributes, row["excerpt"], sec["text"], exempt_years=exempt(claim_id)
+        )
         return attributes, result
 
     for claim_id in GATED_CLAIM_IDS:
         attributes, result = gate(claim_id)
         assert result is not None, claim_id  # ca04/ca09/ca33: presence only
-        for key in CATCHABLE_KEYS.get(claim_id, ()):
+        for key in sorted(MUST_FLAG_KEYS.get(claim_id, ())):
             dropped = key not in result.attributes
             assert key in result.ungrounded or dropped, (claim_id, key)
 
