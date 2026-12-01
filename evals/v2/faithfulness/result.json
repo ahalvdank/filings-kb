@@ -30,7 +30,8 @@
       "effort": "high",
       "provider": "anthropic",
       "cost_usd": "1.218416",
-      "second_run_cost_usd": "1.227096"
+      "second_run_cost_usd": "1.227096",
+      "second_run_supported": 100
     },
     "gpt-6.2-sol": {
       "units": 126,
@@ -92,13 +93,13 @@
   },
   "human_notes_marking_fair_reading": 10,
   "caveats": [
-    "The spot sample over-represents flagged sentences: it holds every sentence any judge run flagged plus a seeded sample of sentences every judge passed. Agreement with the human labels describes this sample, not all 126 sentences.",
+    "The spot sample over-represents flagged sentences: it holds every sentence any judge run flagged, plus the sentences that remain from a seeded sample of 15 that Opus run 1 passed (13 that every judge passed). Agreement with the human labels describes this sample, not all 126 sentences.",
     "The Gemini run is manual: one conversation, with its input split in two after the first part was cut off by the input limit (see manual/NOTES.md).",
     "The partial verdict counts as not supported, for the judges and the human labels."
   ],
   "meta": {
-    "git_commit": "651809d90b304d9d091f68eb4728fed7ec614f5f",
-    "measured_at": "2026-12-01T05:28:53.345706+00:00",
+    "git_commit": "07d090e6d90cf7114e29a1b39582db58510d8fb3",
+    "measured_at": "2026-12-01T17:03:21.592864+00:00",
     "inputs": {
       "evals/v2/faithfulness/units.jsonl": "1eb6383e77981dca710cce94425b1f98e9611a07b9ef324f0eca28216f57ca99",
       "evals/v2/faithfulness/judge_run1.jsonl": "0a9f7101894dc9058c6b74059743970c3e6c89159c0a648575d330b48e072736",
