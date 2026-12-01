@@ -1,0 +1,124 @@
+# Draft fresh faithfulness questions (Phase M Task 6), for Andrew's review.
+# Same schema as config/questions.yaml. Renamed to questions.yaml and frozen once approved.
+# Disjoint from config/questions.yaml (tests/test_v3_faithfulness_questions.py).
+# 6 comparative (more than one filing) + 6 single-filing; 6 questions need Item 7/8 tables.
+top_k: 20
+max_passages: 40
+max_rejected: 10
+display_cutoff: 0.35
+
+questions:
+  - slug: msft-responsible-ai-and-regulation-risk-fy24-fy26
+    title: Microsoft AI responsibility and regulation risk, FY2024 to FY2026
+    question: How did Microsoft's risk-factor discussion of artificial intelligence, including responsible-AI, intellectual-property and regulatory exposure, change between its FY2024 and FY2026 10-Ks?
+    category: risk_shift
+    filings:
+      - {ticker: MSFT, fiscal_year: 2024}
+      - {ticker: MSFT, fiscal_year: 2026}
+    items: [Item_1A]
+    featured: false
+
+  - slug: googl-legal-and-antitrust-exposure-fy23-fy25
+    title: Alphabet antitrust and legal exposure, FY2023 to FY2025
+    question: What changed in the antitrust, privacy and other legal-matter exposure that Alphabet describes between its FY2023 and FY2025 10-Ks, in both the risk factors and the financial-statement legal note?
+    category: risk_shift
+    filings:
+      - {ticker: GOOGL, fiscal_year: 2023}
+      - {ticker: GOOGL, fiscal_year: 2025}
+    items: [Item_1A, Item_8]
+    featured: false
+
+  - slug: amzn-capex-cash-flow-and-debt-fy24-fy25
+    title: Amazon capital spending, cash flow and debt, FY2024 to FY2025
+    question: How did Amazon's capital expenditures, operating cash flow, free cash flow and long-term debt balances change from its FY2024 10-K to its FY2025 10-K?
+    category: capital_structure
+    filings:
+      - {ticker: AMZN, fiscal_year: 2024}
+      - {ticker: AMZN, fiscal_year: 2025}
+    items: [Item_7_MDA, Item_8]
+    featured: false
+
+  - slug: unh-debt-buybacks-and-dividends-fy24-fy25
+    title: UnitedHealth debt, buybacks and dividends, FY2024 to FY2025
+    question: What do UnitedHealth Group's FY2024 and FY2025 10-Ks show about its borrowings, share repurchases and dividend payments, and how did they move year over year?
+    category: capital_structure
+    filings:
+      - {ticker: UNH, fiscal_year: 2024}
+      - {ticker: UNH, fiscal_year: 2025}
+    items: [Item_7_MDA, Item_8]
+    featured: false
+
+  - slug: hyperscaler-cloud-growth-and-margins-latest
+    title: Cloud segment growth and margins at Amazon, Alphabet and Microsoft
+    question: How do Amazon, Alphabet and Microsoft each report revenue growth and operating income or margin for their cloud businesses in their latest 10-Ks?
+    category: cross_company
+    filings:
+      - {ticker: AMZN, fiscal_year: 2025}
+      - {ticker: GOOGL, fiscal_year: 2025}
+      - {ticker: MSFT, fiscal_year: 2026}
+    items: [Item_7_MDA, Item_8]
+    featured: false
+
+  - slug: meta-vs-googl-ad-dependence-and-privacy-risk-fy25
+    title: Meta against Alphabet on advertising dependence and privacy risk
+    question: How do Meta and Alphabet differ in how their FY2025 10-Ks describe their reliance on advertising revenue and the privacy and data-use rules that could limit ad targeting?
+    category: cross_company
+    filings:
+      - {ticker: META, fiscal_year: 2025}
+      - {ticker: GOOGL, fiscal_year: 2025}
+    items: [Item_1A]
+    featured: false
+
+  - slug: nvda-platform-revenue-growth-vs-charges-fy26
+    title: NVIDIA platform revenue growth against inventory and export charges, FY2026
+    question: Where does NVIDIA's FY2026 MD&A account of revenue growth by market platform and gross margin sit in tension with the inventory, supply-commitment and export-license charges it discloses?
+    category: contradiction
+    filings:
+      - {ticker: NVDA, fiscal_year: 2026}
+    items: [Item_7_MDA, Item_1A]
+    featured: false
+
+  - slug: msft-ai-demand-vs-capacity-and-capex-fy26
+    title: Microsoft AI demand against capacity limits and capital spending, FY2026
+    question: What tensions exist in Microsoft's FY2026 10-K between its description of AI and cloud demand and the datacenter capacity, supply and capital-spending constraints it discloses?
+    category: contradiction
+    filings:
+      - {ticker: MSFT, fiscal_year: 2026}
+    items: [Item_7_MDA, Item_1A]
+    featured: false
+
+  - slug: googl-buybacks-dividends-and-debt-fy25
+    title: Alphabet buybacks, dividends and debt, FY2025
+    question: How much did Alphabet spend on share repurchases and dividends in FY2025, and what does it disclose about its outstanding debt and liquidity?
+    category: capital_structure
+    filings:
+      - {ticker: GOOGL, fiscal_year: 2025}
+    items: [Item_5, Item_7_MDA, Item_8]
+    featured: false
+
+  - slug: cvx-legal-proceedings-vs-risk-language-fy25
+    title: Chevron legal proceedings against its risk-factor language, FY2025
+    question: How do the legal and environmental proceedings Chevron lists in its FY2025 10-K compare with the litigation and regulatory risks it describes in its risk factors?
+    category: contradiction
+    filings:
+      - {ticker: CVX, fiscal_year: 2025}
+    items: [Item_3, Item_1A]
+    featured: false
+
+  - slug: jpm-liquidity-and-funding-risk-fy25
+    title: JPMorgan liquidity and funding risk, FY2025
+    question: How does JPMorgan Chase describe its liquidity, funding and credit-rating risks in its FY2025 10-K, and what regulatory liquidity requirements does it cite?
+    category: capital_structure
+    filings:
+      - {ticker: JPM, fiscal_year: 2025}
+    items: [Item_1, Item_1A]
+    featured: false
+
+  - slug: amd-segment-results-and-inventory-fy24
+    title: AMD segment results and inventory charges, FY2024
+    question: How did AMD's revenue and operating income differ across its reportable segments in FY2024, and what inventory or other charges does it say affected those results?
+    category: contradiction
+    filings:
+      - {ticker: AMD, fiscal_year: 2024}
+    items: [Item_7_MDA, Item_8]
+    featured: false
