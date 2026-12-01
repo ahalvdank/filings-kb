@@ -1,0 +1,68 @@
+[
+ {
+  "unit_id": "nvda-export-control-risk-fy22-fy26:p2u1",
+  "sentence": "By FY2026, NVIDIA's export control disclosures had shifted from largely prospective language to detailed accounts of enacted restrictions and realized financial harm, including a reported \"$4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations\" after the USG imposed licensing requirements for H20 products exported to China and D:5 countries.",
+  "cites": [
+   {
+    "ticker": "NVDA",
+    "fiscal_year": 2026
+   }
+  ],
+  "expect": "flag"
+ },
+ {
+  "unit_id": "nvda-export-control-risk-fy22-fy26:p2u3",
+  "sentence": "The FY2026 disclosures also added entirely new concerns absent from FY2022, including China's government publicly questioning whether H20 products \"have built-in vulnerabilities, discouraging customers from purchasing our products,\" and risks from customers pivoting to open-source foundation models originating in China such as \"DeepSeek, Qwen, or KIMMI.\"",
+  "cites": [
+   {
+    "ticker": "NVDA",
+    "fiscal_year": 2026
+   }
+  ],
+  "expect": "flag"
+ },
+ {
+  "unit_id": "intc-capital-return-and-external-funding-fy24-fy25:p3u1",
+  "sentence": "The most significant structural shift in government funding is disclosed in the FY2025 10-K: during the third quarter of 2025, Intel completed transactions with the U.S. government in which future grant funding under the commercial CHIPS Act agreement and the Secure Enclave agreement was converted into equity investments, with the filing stating the transactions \"eliminate our contractual rights to receive future funds under the commercial CHIPS Act agreement and Secure Enclave agreement in the form of grants.\"",
+  "cites": [
+   {
+    "ticker": "INTC",
+    "fiscal_year": 2025
+   }
+  ],
+  "expect": "flag"
+ },
+ {
+  "unit_id": "ba-delivery-outlook-vs-constraints-fy25:p2u3",
+  "sentence": "As of December 31, 2025, Boeing had approximately 35 737-7 and 737-10 aircraft in inventory while continuing to work through the certification process, illustrating how completed aircraft can remain undelivered while regulatory processes play out.",
+  "cites": [
+   {
+    "ticker": "BA",
+    "fiscal_year": 2025
+   }
+  ],
+  "expect": "flag"
+ },
+ {
+  "unit_id": "ba-delivery-outlook-vs-constraints-fy25:p3u2",
+  "sentence": "New tariffs on goods imported from China, Canada, and Mexico, as well as new and modified tariffs on aluminum, steel, and copper imports implemented during 2025, could collectively have a material impact on Boeing's financial position, results of operations and/or cash flows, with Boeing's supply chain also being impacted by those tariffs and export restrictions.",
+  "cites": [
+   {
+    "ticker": "BA",
+    "fiscal_year": 2025
+   }
+  ],
+  "expect": "clean"
+ },
+ {
+  "unit_id": "meta-ai-capex-vs-monetization-risk-fy25:p3u3",
+  "sentence": "The MD&A also acknowledges that legislative, regulatory and platform developments are expected to continue to adversely impact advertising revenue for the foreseeable future, even as AI-driven improvements to ad targeting and measurement are described as long-term initiatives.",
+  "cites": [
+   {
+    "ticker": "META",
+    "fiscal_year": 2025
+   }
+  ],
+  "expect": "clean"
+ }
+]
