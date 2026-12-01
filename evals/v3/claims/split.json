@@ -1,0 +1,485 @@
+{
+  "seed": 20261201,
+  "dev_tickers": [
+    "AMZN",
+    "BA",
+    "CVX",
+    "MSFT",
+    "UNH",
+    "XOM"
+  ],
+  "test_tickers": [
+    "AMD",
+    "GOOGL",
+    "INTC",
+    "JPM",
+    "META",
+    "NVDA"
+  ],
+  "dev_sections": [
+    {
+      "ticker": "BA",
+      "fiscal_year": 2022,
+      "accession": "0000012927-23-000007",
+      "item": "Item_7_MDA",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "GuidanceUpdate",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "fiscal_year": 2023,
+      "accession": "0000012927-24-000010",
+      "item": "Item_1",
+      "claim_types": [
+        "ESGCommitment",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "fiscal_year": 2024,
+      "accession": "0000012927-25-000015",
+      "item": "Item_1A",
+      "claim_types": [
+        "CapitalStructureEvent",
+        "MaterialEvent",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "BA",
+      "fiscal_year": 2024,
+      "accession": "0000012927-25-000015",
+      "item": "Item_7_MDA",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "GuidanceUpdate",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2022,
+      "accession": "0000093410-23-000009",
+      "item": "Item_1",
+      "claim_types": [
+        "ESGCommitment",
+        "GuidanceUpdate",
+        "MaterialEvent"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2023,
+      "accession": "0000093410-24-000013",
+      "item": "Item_1A",
+      "claim_types": [
+        "ESGCommitment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2024,
+      "accession": "0000093410-25-000009",
+      "item": "Item_1C",
+      "claim_types": [
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2024,
+      "accession": "0000093410-25-000009",
+      "item": "Item_3",
+      "claim_types": [
+        "LegalProceeding"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "fiscal_year": 2024,
+      "accession": "0000093410-25-000009",
+      "item": "Item_9B",
+      "claim_types": [
+        "InsiderTransaction"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "fiscal_year": 2023,
+      "accession": "0000731766-24-000081",
+      "item": "Item_1C",
+      "claim_types": [
+        "MaterialEvent",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "fiscal_year": 2024,
+      "accession": "0000034088-25-000010",
+      "item": "Item_1",
+      "claim_types": [
+        "MaterialEvent"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "fiscal_year": 2025,
+      "accession": "0000034088-26-000045",
+      "item": "Item_5",
+      "claim_types": [
+        "CapitalReturn",
+        "GuidanceUpdate"
+      ]
+    }
+  ],
+  "test_sections": [
+    {
+      "ticker": "AMD",
+      "fiscal_year": 2022,
+      "accession": "0000002488-23-000047",
+      "item": "Item_7_MDA",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "MaterialEvent",
+        "RevenueSegment"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "fiscal_year": 2023,
+      "accession": "0000002488-24-000012",
+      "item": "Item_7A",
+      "claim_types": [
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "fiscal_year": 2024,
+      "accession": "0000002488-25-000012",
+      "item": "Item_15",
+      "claim_types": [
+        "CapitalStructureEvent",
+        "LegalProceeding",
+        "MaterialEvent"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "accession": "0000002488-26-000021",
+      "item": "Item_7_MDA",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "fiscal_year": 2022,
+      "accession": "0000050863-23-000006",
+      "item": "Item_15",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "GuidanceUpdate",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "fiscal_year": 2022,
+      "accession": "0000050863-23-000006",
+      "item": "Item_1A",
+      "claim_types": [
+        "CapitalStructureEvent",
+        "GuidanceUpdate",
+        "LegalProceeding",
+        "MaterialEvent",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "fiscal_year": 2021,
+      "accession": "0000019617-22-000272",
+      "item": "Item_1A",
+      "claim_types": [
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "fiscal_year": 2022,
+      "accession": "0000019617-23-000231",
+      "item": "Item_15",
+      "claim_types": [
+        "CapitalReturn",
+        "CapitalStructureEvent",
+        "ESGCommitment",
+        "GuidanceUpdate",
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "fiscal_year": 2022,
+      "accession": "0000019617-23-000231",
+      "item": "Item_1A",
+      "claim_types": [
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "fiscal_year": 2024,
+      "accession": "0000019617-25-000270",
+      "item": "Item_1",
+      "claim_types": [
+        "LegalProceeding",
+        "MaterialEvent",
+        "RevenueSegment",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2023,
+      "accession": "0001045810-23-000017",
+      "item": "Item_1A",
+      "claim_types": [
+        "ESGCommitment",
+        "LegalProceeding",
+        "MaterialEvent",
+        "Risk"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "fiscal_year": 2024,
+      "accession": "0001045810-24-000029",
+      "item": "Item_9B",
+      "claim_types": [
+        "InsiderTransaction"
+      ]
+    }
+  ],
+  "excluded_v2": [
+    [
+      "0000002488-23-000047",
+      "Item_1A"
+    ],
+    [
+      "0000002488-24-000012",
+      "Item_8"
+    ],
+    [
+      "0000002488-26-000018",
+      "Item_1A"
+    ],
+    [
+      "0000012927-22-000010",
+      "Item_1A"
+    ],
+    [
+      "0000012927-22-000010",
+      "Item_7_MDA"
+    ],
+    [
+      "0000012927-23-000007",
+      "Item_5"
+    ],
+    [
+      "0000012927-24-000010",
+      "Item_7_MDA"
+    ],
+    [
+      "0000012927-25-000015",
+      "Item_8"
+    ],
+    [
+      "0000019617-24-000225",
+      "Item_15"
+    ],
+    [
+      "0000019617-24-000225",
+      "Item_9B"
+    ],
+    [
+      "0000019617-25-000270",
+      "Item_9B"
+    ],
+    [
+      "0000034088-25-000010",
+      "Item_5"
+    ],
+    [
+      "0000050863-22-000007",
+      "Item_5"
+    ],
+    [
+      "0000050863-23-000006",
+      "Item_2"
+    ],
+    [
+      "0000050863-24-000010",
+      "Item_2"
+    ],
+    [
+      "0000050863-25-000009",
+      "Item_15"
+    ],
+    [
+      "0000050863-26-000011",
+      "Item_15"
+    ],
+    [
+      "0000050863-26-000011",
+      "Item_1A"
+    ],
+    [
+      "0000050863-26-000011",
+      "Item_2"
+    ],
+    [
+      "0000050863-26-000011",
+      "Item_8"
+    ],
+    [
+      "0000093410-22-000019",
+      "Item_1"
+    ],
+    [
+      "0000093410-24-000013",
+      "Item_1"
+    ],
+    [
+      "0000950170-24-087843",
+      "Item_1"
+    ],
+    [
+      "0000950170-24-087843",
+      "Item_8"
+    ],
+    [
+      "0000950170-25-100235",
+      "Item_1A"
+    ],
+    [
+      "0001018724-22-000005",
+      "Item_8"
+    ],
+    [
+      "0001018724-25-000004",
+      "Item_8"
+    ],
+    [
+      "0001018724-26-000004",
+      "Item_9B"
+    ],
+    [
+      "0001045810-25-000023",
+      "Item_1"
+    ],
+    [
+      "0001045810-26-000021",
+      "Item_7_MDA"
+    ],
+    [
+      "0001193125-26-323660",
+      "Item_7_MDA"
+    ],
+    [
+      "0001326801-24-000012",
+      "Item_7_MDA"
+    ],
+    [
+      "0001564590-22-026876",
+      "Item_1"
+    ],
+    [
+      "0001564590-22-026876",
+      "Item_5"
+    ],
+    [
+      "0001628280-26-003942",
+      "Item_1A"
+    ],
+    [
+      "0001628280-26-003942",
+      "Item_7_MDA"
+    ],
+    [
+      "0001628280-26-008131",
+      "Item_15"
+    ],
+    [
+      "0001628280-26-008131",
+      "Item_9B"
+    ],
+    [
+      "0001652044-22-000019",
+      "Item_1"
+    ],
+    [
+      "0001652044-22-000019",
+      "Item_8"
+    ],
+    [
+      "0001652044-23-000016",
+      "Item_7_MDA"
+    ],
+    [
+      "0001652044-24-000022",
+      "Item_7_MDA"
+    ],
+    [
+      "0001652044-24-000022",
+      "Item_8"
+    ],
+    [
+      "0001652044-26-000018",
+      "Item_1C"
+    ]
+  ],
+  "meta": {
+    "git_commit": "12524a84b2912c58536f041b496c504544ce47a9",
+    "dirty": false,
+    "db_counts": {
+      "chunks": 12793,
+      "claim_evidence": 6613,
+      "entities": 6241,
+      "filings": 61,
+      "manual_review": 60,
+      "relationships": 12562,
+      "runs": 3294,
+      "sections": 1148
+    },
+    "seed_requested": 20261201
+  }
+}
