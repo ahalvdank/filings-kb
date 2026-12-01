@@ -7,7 +7,7 @@
     "mode": "default (KB_LEAN_EXTRACTION=false)",
     "backend": "claude -p, billed to an Anthropic API key",
     "run_dates_utc": "2026-11-26",
-    "parser_commit": "0d4b5855c32ff29758356393a640420b3a252885",
+    "parser_commit": "ee32b913132647aba03829532367172fdbb9f881",
     "billed_reconciliation": {
       "read_by": "Andrew, Anthropic console usage by model, 2026-11-26 21:46 EST",
       "billed_sonnet_4_6_usd": "61.20",
@@ -72,7 +72,7 @@
   },
   "total_seconds": 31832.9,
   "seconds_basis": "sum of wallclock over a filing's logged (successful) extract calls; calls that failed outright wrote no line and are not counted",
-  "cost_basis": "sum of cost_usd logged by the claude CLI on successful calls, at list price; failed attempts and CLI helper calls are not logged",
+  "cost_basis": "sum of cost_usd logged by the claude CLI on successful extract calls, at list price; failed attempts and any other usage on the key are not logged",
   "excluded_lean_or_missing_tokens": 1,
   "excluded_lean_mode": 1,
   "excluded_missing_tokens": 0,
