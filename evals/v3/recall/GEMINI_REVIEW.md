@@ -22,3 +22,14 @@ This is the provenance record for `evals/v3/recall/questions.yaml` (frozen at 13
   v3c20 was trimmed to "How did Reality Labs perform in 2023?", as both Gemini and Andrew suggested.
 
 **Method caveat for the write-up:** the final 30 match the ranking of one of the two question authors exactly, and that author ranked its own questions as two-thirds of the Keep tier. Andrew adopted the ranking. The selection is therefore not an independent third-party pick, as v2's was. This is a statement of method, not a claim about bias.
+
+## Revision: 40 questions (Andrew, 2026-12-01 21:02)
+
+Andrew chose to balance authorship: the best 20 of each author, 40 in total.
+- **Gemini, 20:** its own Keep 20.
+- **Claude, 20:**
+  - the 10 that Gemini rated Keep;
+  - Gemini's 8 "Maybe" questions: c02, c05, c11, c15, c19, c22, c28, c29. Of these, c05, c11, c28 and c29 were trimmed to a single question, as Gemini suggested;
+  - 2 Drop-tier questions rewritten to fix the flaw Gemini named: c07 now asks about the KC-46A loss only, and c14 about the VLSI dispute only. Gemini did not review the rewrites.
+
+With equal authorship, the single-author selection caveat above no longer applies. The remaining caveat is that the two rewrites are unreviewed.

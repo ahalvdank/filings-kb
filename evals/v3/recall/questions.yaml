@@ -1,4 +1,4 @@
-# Recall@k v3 candidate final 30 (Keep tier from 60-question Gemini + Claude pool), 2026-12-01.
+# Recall@k v3 final 40 (was 30) (Keep tier from 60-question Gemini + Claude pool), 2026-12-01.
 # Balanced: 11/11 companies (2-3 each), 5 section types, 15 fact / 15 thematic,
 # 21/30 table-heavy, 25/30 sections >=30 passages, 23 prior-FY / 7 latest-FY, 0 v2 scope overlap.
 # v3c20 trimmed to remove its compound tail (Andrew, 2026-12-01). FROZEN 2026-12-01 before any pool was built or labelled.
@@ -63,3 +63,26 @@ questions:
      question: "How large was the receivables financing facility UnitedHealth entered into during 2025?"}
   - {id: v3g30, ticker: UNH, fiscal_year: 2021, item: Item_1, kind: thematic,
      question: "How does UnitedHealth organize its business across its four reportable segments?"}
+  # Added 2026-12-01 (Andrew: 40 = best 20 Gemini + best 20 Claude). Claude's Keep 10 above; below:
+  # Gemini's 8 Claude "Maybe" questions (c05/c11/c28/c29 trimmed to one question per Gemini's notes)
+  # plus 2 Drop-tier rewrites (c07 -> KC-46A only, c14 -> VLSI only), which Gemini did not review.
+  - {id: v3c02, ticker: AMD, fiscal_year: 2022, item: Item_1A, kind: thematic,
+     question: "How could Intel's market position and business practices hurt AMD?"}
+  - {id: v3c05, ticker: AMZN, fiscal_year: 2024, item: Item_7_MDA, kind: thematic,
+     question: "What drove AWS operating income growth in 2024?"}
+  - {id: v3c07, ticker: BA, fiscal_year: 2021, item: Item_7_MDA, kind: fact,
+     question: "What additional loss did Boeing take on the KC-46A tanker program in late 2021?"}
+  - {id: v3c11, ticker: GOOGL, fiscal_year: 2022, item: Item_7_MDA, kind: fact,
+     question: "What severance and office-exit charges did Alphabet expect from its January 2023 restructuring?"}
+  - {id: v3c14, ticker: INTC, fiscal_year: 2023, item: Item_8, kind: thematic,
+     question: "How did Intel's patent dispute with VLSI develop in 2023?"}
+  - {id: v3c15, ticker: INTC, fiscal_year: 2021, item: Item_1A, kind: thematic,
+     question: "How exposed is Intel to losing business from a handful of large customers?"}
+  - {id: v3c19, ticker: META, fiscal_year: 2024, item: Item_8, kind: fact,
+     question: "How large a fine did European regulators hit Meta with in November 2024 over Facebook Marketplace?"}
+  - {id: v3c22, ticker: MSFT, fiscal_year: 2024, item: Item_8, kind: fact,
+     question: "How much commercial paper did Microsoft have outstanding at June 30, 2024, and at what average rate?"}
+  - {id: v3c28, ticker: UNH, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What loss did UnitedHealth expect from the December 2023 agreement to sell its Brazil operations?"}
+  - {id: v3c29, ticker: UNH, fiscal_year: 2021, item: Item_7_MDA, kind: thematic,
+     question: "Which Medicare and Medicaid funding pressures does UnitedHealth expect to weigh on its margins?"}
