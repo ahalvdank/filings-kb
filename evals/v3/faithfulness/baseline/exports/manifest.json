@@ -1,0 +1,130 @@
+{
+  "build_commit": "3cb1d44f399bf15158535c662a06f50ae3d13710",
+  "export_script_url": "https://github.com/ahalvdank/filings-kb/blob/3cb1d44f399bf15158535c662a06f50ae3d13710/filings_kb/export.py",
+  "full_corpus": {
+    "companies": 186,
+    "filings": 973
+  },
+  "pipeline_version": "0.1.0",
+  "run_timestamp": "2026-12-02T06:18:29Z",
+  "sample": {
+    "companies": [
+      "AMD",
+      "AMZN",
+      "BA",
+      "CVX",
+      "GOOGL",
+      "INTC",
+      "JPM",
+      "META",
+      "MSFT",
+      "NVDA",
+      "UNH",
+      "XOM"
+    ],
+    "filings": 61
+  },
+  "traces": [
+    {
+      "category": "risk_shift",
+      "featured": false,
+      "question": "How did Microsoft's risk-factor discussion of artificial intelligence, including responsible-AI, intellectual-property and regulatory exposure, change between its FY2024 and FY2026 10-Ks?",
+      "slug": "msft-responsible-ai-and-regulation-risk-fy24-fy26",
+      "tickers": [
+        "MSFT"
+      ],
+      "title": "Microsoft AI responsibility and regulation risk, FY2024 to FY2026"
+    },
+    {
+      "category": "risk_shift",
+      "featured": false,
+      "question": "What changed in the antitrust, privacy and other legal-matter exposure that Alphabet describes between its FY2023 and FY2025 10-Ks, in both the risk factors and the financial-statement legal note?",
+      "slug": "googl-legal-and-antitrust-exposure-fy23-fy25",
+      "tickers": [
+        "GOOGL"
+      ],
+      "title": "Alphabet antitrust and legal exposure, FY2023 to FY2025"
+    },
+    {
+      "category": "capital_structure",
+      "featured": false,
+      "question": "How did the debt issuances, credit facilities and capital-expenditure plans that Amazon discloses change between its FY2024 and FY2025 10-Ks?",
+      "slug": "amzn-debt-credit-and-capex-fy24-fy25",
+      "tickers": [
+        "AMZN"
+      ],
+      "title": "Amazon debt, credit facilities and capital spending, FY2024 to FY2025"
+    },
+    {
+      "category": "capital_structure",
+      "featured": false,
+      "question": "What do UnitedHealth Group's FY2024 and FY2025 10-Ks show about its borrowings, share repurchases and dividend payments, and how did they move year over year?",
+      "slug": "unh-debt-buybacks-and-dividends-fy24-fy25",
+      "tickers": [
+        "UNH"
+      ],
+      "title": "UnitedHealth debt, buybacks and dividends, FY2024 to FY2025"
+    },
+    {
+      "category": "cross_company",
+      "featured": false,
+      "question": "How do Meta and Alphabet differ in how their FY2025 10-Ks describe their reliance on advertising revenue and the privacy and data-use rules that could limit ad targeting?",
+      "slug": "meta-vs-googl-ad-dependence-and-privacy-risk-fy25",
+      "tickers": [
+        "META",
+        "GOOGL"
+      ],
+      "title": "Meta against Alphabet on advertising dependence and privacy risk"
+    },
+    {
+      "category": "contradiction",
+      "featured": false,
+      "question": "How does NVIDIA's FY2026 MD&A report revenue growth by market platform and gross margin alongside the inventory, supply-commitment and export-license charges it discloses?",
+      "slug": "nvda-platform-revenue-growth-vs-charges-fy26",
+      "tickers": [
+        "NVDA"
+      ],
+      "title": "NVIDIA platform revenue growth against inventory and export charges, FY2026"
+    },
+    {
+      "category": "contradiction",
+      "featured": false,
+      "question": "How does Microsoft's FY2026 10-K describe AI and cloud demand alongside the datacenter capacity, supply and capital-spending constraints it discloses?",
+      "slug": "msft-ai-demand-vs-capacity-and-capex-fy26",
+      "tickers": [
+        "MSFT"
+      ],
+      "title": "Microsoft AI demand against capacity limits and capital spending, FY2026"
+    },
+    {
+      "category": "contradiction",
+      "featured": false,
+      "question": "How do the legal and environmental proceedings Chevron lists in its FY2025 10-K compare with the litigation and regulatory risks it describes in its risk factors?",
+      "slug": "cvx-legal-proceedings-vs-risk-language-fy25",
+      "tickers": [
+        "CVX"
+      ],
+      "title": "Chevron legal proceedings against its risk-factor language, FY2025"
+    },
+    {
+      "category": "capital_structure",
+      "featured": false,
+      "question": "How does JPMorgan Chase describe its liquidity, funding and credit-rating risks in its FY2025 10-K, and what regulatory liquidity requirements does it cite?",
+      "slug": "jpm-liquidity-and-funding-risk-fy25",
+      "tickers": [
+        "JPM"
+      ],
+      "title": "JPMorgan liquidity and funding risk, FY2025"
+    },
+    {
+      "category": "contradiction",
+      "featured": false,
+      "question": "How did AMD's revenue and operating income differ across its reportable segments in FY2024, and what restructuring, acquisition or other charges does it say affected those results?",
+      "slug": "amd-segment-results-and-charges-fy24",
+      "tickers": [
+        "AMD"
+      ],
+      "title": "AMD segment results and charges, FY2024"
+    }
+  ]
+}

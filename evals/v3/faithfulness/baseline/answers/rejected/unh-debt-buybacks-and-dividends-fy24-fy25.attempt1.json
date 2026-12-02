@@ -1,0 +1,11 @@
+{
+  "attempt": 1,
+  "errors": [
+    "paragraph 1 unit 1: number 2969 is not in its cited passages [1]"
+  ],
+  "input_sha256": "8a7a4f3570dc318d844929e0f7e30c638acd3c7ae63795f96135d9efd809b3fd",
+  "model": "claude-sonnet-4-6",
+  "prompt_sha256": "5a490e20a06e3555f7bc895e8e7fdd84c9ff0c3b7af744e9c795b7bee10b81db",
+  "raw": "{\"paragraphs\": [[{\"text\": \"In the FY2025 10-K, UnitedHealth Group's proceeds from issuance of long-term debt fell sharply to $2,969 million in 2025 from $17,811 million in 2024, with the even earlier FY2023 year standing at $6,394 million.\", \"cites\": [1]}, {\"text\": \"Despite lower new debt issuances, cash paid for interest rose to $4,030 million in FY2025 from $3,594 million in FY2024.\", \"cites\": [1]}, {\"text\": \"Overall, cash flows used for financing activities widened to $11,644 million in FY2025 compared to $3,512 million in FY2024.\", \"cites\": [1]}], [{\"text\": \"The FY2024 10-K shows that the company repurchased 17 million common shares for a total of $9,005 million during FY2024.\", \"cites\": [15]}, {\"text\": \"In FY2025, UnitedHealth Group repurchased 12 million common shares for $5,525 million, a reduction in both share volume and dollar amount relative to the prior year.\", \"cites\": [5]}, {\"text\": \"The FY2024 10-K states that in June 2024, the Board amended the share repurchase program to authorize up to 35 million additional shares, with 33 million shares remaining as of December 31, 2024.\", \"cites\": [32]}, {\"text\": \"The FY2025 10-K states that as of December 31, 2025, Board authorization allowed the purchase of up to 21 million shares of common stock.\", \"cites\": [35]}], [{\"text\": \"Cash dividends paid on common shares in FY2024 totaled $7,533 million at $8.18 per share.\", \"cites\": [15]}, {\"text\": \"In FY2025, total common share dividends paid rose to $7,916 million at $8.73 per share.\", \"cites\": [5]}, {\"text\": \"The FY2024 10-K notes that in June 2024, the Board increased the quarterly cash dividend to an annual rate of $8.40 compared to $7.52 per share.\", \"cites\": [32]}, {\"text\": \"The FY2025 10-K notes that in June 2025, the Board further increased the quarterly dividend to an annual rate of $8.84 compared to $8.40 per share.\", \"cites\": [35]}]]}\"",
+  "slug": "unh-debt-buybacks-and-dividends-fy24-fy25"
+}
