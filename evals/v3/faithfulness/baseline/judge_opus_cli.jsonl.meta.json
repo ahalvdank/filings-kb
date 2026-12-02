@@ -1,0 +1,25 @@
+[
+  {
+    "route": "claude-cli-subscription",
+    "requested_model": "claude-opus-5-5",
+    "requested_effort": "high",
+    "cli_version": "2.1.321 (Claude Code)",
+    "cli_executable": "2.1.321",
+    "git_commit": "6d71290fd1e10f86e3884de3205eeedc766b6b79",
+    "git_dirty": false,
+    "prompt_sha256": "a6e1333f6b18679b02592a9eb70336891710fd3be47b293b79925aaa9cc75c16",
+    "units_sha256": "cdd86caa3eea0b2c26841b7b6a566e671fb95c04a941e7f87fb4b8a5a41771ec",
+    "timestamp_utc": "2026-12-02T14:39:19Z",
+    "known_route_differences": [
+      "max_tokens is not passed to the CLI; the output cap is the CLI's own",
+      "structured output goes through the CLI's synthetic tool: the request carries a structured-output tool definition and success reports stop_reason tool_use",
+      "unidentified CLI-added input, about 1,400 tokens above the v2 API fit on unit 1 (3,175 vs about 1,759); not captured, may vary; run from an empty temp cwd with --safe-mode, no tools, no MCP, no settings sources, no slash commands",
+      "cost is the CLI's total_cost_usd (list-price equivalent, not a charge); per-record cost_usd uses v2 rates"
+    ],
+    "observed_models": [
+      "claude-opus-5-5"
+    ],
+    "called": 98,
+    "list_price_equivalent_usd": "1.894917599999999985"
+  }
+]
