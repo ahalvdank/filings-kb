@@ -170,6 +170,46 @@ def test_unaccepted_results_raise_instead_of_becoming_verdicts(over, match):
         _judge(FakeRunner(json.dumps(_cli_json(**over))))
 
 
+def test_structured_output_that_is_not_a_schema_verdict_raises():
+    for bad in ({"verdict": "maybe", "unsupported_span": None}, {"verdict": "supported"},
+                {"verdict": "supported", "unsupported_span": None, "extra": 1}):
+        with pytest.raises(RuntimeError, match="schema"):
+            _judge(FakeRunner(json.dumps(_cli_json(structured_output=bad))))
+
+
+def test_cost_is_counted_even_when_the_result_is_rejected():
+    client = ClaudeCliClient(runner=FakeRunner(json.dumps(_cli_json(api_error_status=429))))
+    with pytest.raises(RuntimeError):
+        judge.judge_unit(client, UNIT, "P")
+    assert client.total_cost_usd == Decimal("0.032124")
+
+
+def test_refusal_cost_is_counted_once():
+    data = _cli_json(stop_reason="refusal")
+    client = ClaudeCliClient(runner=FakeRunner(json.dumps(data)))
+    judge.judge_unit(client, UNIT, "P")
+    assert client.total_cost_usd == Decimal("0.032124")
+
+
+def test_limit_message_is_shown_when_is_error_true_and_model_usage_empty():
+    data = _cli_json(is_error=True, result="You've hit your session limit", modelUsage={})
+    del data["usage"]
+    with pytest.raises(RuntimeError, match="session limit"):
+        _judge(FakeRunner(json.dumps(data)))
+
+
+def test_nonzero_exit_with_json_stdout_includes_its_result_text():
+    out = json.dumps({"is_error": True, "result": "Weekly limit reached"})
+    with pytest.raises(RuntimeError, match="Weekly limit reached"):
+        _judge(FakeRunner(out, returncode=1, stderr=""))
+
+
+def test_nonzero_exit_with_plain_stdout_includes_its_tail():
+    out = "A" * 2000 + "THE-END"
+    with pytest.raises(RuntimeError, match="THE-END"):
+        _judge(FakeRunner(out, returncode=1))
+
+
 def test_limit_message_with_is_error_false_raises():
     data = _cli_json(result="You've hit your session limit", subtype="success")
     del data["structured_output"]
@@ -265,6 +305,10 @@ def test_meta_entry_fields(tmp_path):
     assert entry["timestamp_utc"].endswith("Z")
     assert any("max_tokens" in d for d in entry["known_route_differences"])
     assert any("structured" in d.lower() for d in entry["known_route_differences"])
+    text = " ".join(entry["known_route_differences"])
+    assert "unidentified" in text and "1,400" in text
+    assert "preamble" not in text and "measured" not in text
+    assert entry["cli_executable"] is None
 
 
 def test_meta_appends_one_entry_per_invocation(tmp_path):
@@ -305,3 +349,61 @@ def test_finish_meta_records_observed_models_and_list_price_total(tmp_path):
     assert entry["observed_models"] == ["claude-opus-5-5"]
     assert entry["list_price_equivalent_usd"] == "0.064248"
     assert entry["called"] == 2
+
+
+def test_meta_refuses_existing_nonempty_out_with_no_meta(tmp_path):
+    (tmp_path / "run.jsonl").write_text('{"unit_id": "a"}\n')
+    with pytest.raises(ValueError, match="no meta"):
+        _meta(tmp_path)
+    assert not (tmp_path / "run.jsonl.meta.json").exists()
+
+
+def test_meta_allows_empty_existing_out(tmp_path):
+    (tmp_path / "run.jsonl").write_text("")
+    assert _meta(tmp_path).exists()
+
+
+def test_meta_refuses_out_whose_meta_list_is_empty(tmp_path):
+    (tmp_path / "run.jsonl").write_text('{"unit_id": "a"}\n')
+    (tmp_path / "run.jsonl.meta.json").write_text("[]")
+    with pytest.raises(ValueError, match="no meta"):
+        _meta(tmp_path)
+
+
+def test_meta_records_executable_as_version_directory_name_only(tmp_path):
+    meta = _meta(tmp_path, cli_executable="2.1.321")
+    assert json.loads(meta.read_text())[0]["cli_executable"] == "2.1.321"
+
+
+def test_resolve_executable_follows_symlinks_once(tmp_path):
+    real = tmp_path / "versions" / "2.1.321"
+    real.parent.mkdir()
+    real.write_text("#!/bin/sh\n")
+    link = tmp_path / "claude"
+    link.symlink_to(real)
+    path = judge_cli.resolve_executable(which=lambda name: str(link))
+    assert path == real.resolve()
+    assert judge_cli.version_dir_name(path) == "2.1.321"
+
+
+def test_resolve_executable_raises_when_claude_missing():
+    with pytest.raises(RuntimeError, match="claude"):
+        judge_cli.resolve_executable(which=lambda name: None)
+
+
+def test_every_call_uses_the_resolved_executable_path(tmp_path):
+    runner = FakeRunner(json.dumps(_cli_json()))
+    client = ClaudeCliClient(executable=str(tmp_path / "2.1.321"), runner=runner)
+    judge.judge_unit(client, UNIT, "P")
+    judge.judge_unit(client, UNIT, "P")
+    assert [c["cmd"][0] for c in runner.calls] == [str(tmp_path / "2.1.321")] * 2
+
+
+def test_finish_meta_returns_cli_cost_summed_over_all_entries(tmp_path):
+    meta = _meta(tmp_path)
+    judge_cli.finish_meta(meta, observed_models={"m"}, list_price_equivalent_usd=Decimal("1.5"),
+                          called=1)
+    _meta(tmp_path, git_commit="def")
+    total = judge_cli.finish_meta(meta, observed_models={"m"},
+                                  list_price_equivalent_usd=Decimal("0.25"), called=1)
+    assert total == Decimal("1.75")

@@ -16,10 +16,10 @@ Known differences from v2's API route (also written to the meta as
   tool, so the request carries that tool definition and a successful call reports
   ``stop_reason: "tool_use"``. The answer is in ``structured_output`` and is re-serialised
   as the text block ``judge._parse`` expects.
-* The CLI adds its own context. It runs from an empty temporary directory with ``--safe-mode``,
-  no tools, no MCP, no settings sources and no slash commands to keep that small, but a
-  fixed Claude Code preamble and the tool definition remain; the amount is measured, not
-  assumed, in the fix-round report.
+* The CLI adds input the API route does not send. It runs from an empty temporary directory
+  with ``--safe-mode``, no tools, no MCP, no settings sources and no slash commands, but
+  unidentified CLI-added input remains: about 1,400 tokens above the v2 API fit on unit 1
+  (3,175 vs about 1,759). Not captured; it may vary.
 * The child runs with ``ANTHROPIC_API_KEY`` and ``ANTHROPIC_AUTH_TOKEN`` removed so it uses
   the subscription login and cannot silently bill an API key. No other variable is touched.
 * Dollar figures: the summary and meta report the sum of the CLI's own ``total_cost_usd``
@@ -46,6 +46,7 @@ sha or units sha is refused.
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from datetime import datetime, timezone
@@ -101,7 +102,7 @@ class _Messages:
                                f"{stderr.strip()}") from exc
         if proc.returncode != 0:
             raise RuntimeError(f"claude CLI exited {proc.returncode}: {proc.stderr.strip()}; "
-                               f"stdout: {proc.stdout.strip()[:500]}")
+                               f"{_stdout_detail(proc.stdout)}")
         try:
             data = json.loads(proc.stdout)
         except json.JSONDecodeError as exc:
@@ -109,15 +110,31 @@ class _Messages:
                                f"stderr: {proc.stderr.strip()}") from exc
         if not isinstance(data, dict):
             raise RuntimeError(f"claude CLI returned non-object JSON: {proc.stdout[:200]!r}")
+        if data.get("total_cost_usd") is not None:  # counted even if the result is rejected
+            self._client.total_cost_usd += Decimal(str(data["total_cost_usd"]))
         response = _to_response(data, model, proc.stderr.strip())
         self._client.calls += 1
-        self._client.total_cost_usd += response.cost_usd
         self._client.observed_models |= response.models
         return response
 
 
+def _stdout_detail(stdout: str) -> str:
+    """Why a failed call failed, from its stdout: the JSON ``result`` text, else the tail."""
+    try:
+        data = json.loads(stdout)
+    except json.JSONDecodeError:
+        data = None
+    if isinstance(data, dict) and data.get("result") is not None:
+        return f"result: {str(data['result'])[:500]!r}"
+    return f"stdout tail: {stdout.strip()[-500:]!r}"
+
+
 def _to_response(data: dict, model: str, stderr: str = "") -> Any:
     """CLI result JSON -> the object ``judge.judge_unit`` reads, or ``RuntimeError``."""
+    refusal = data.get("stop_reason") == "refusal"
+    if data.get("is_error") and not refusal:
+        raise RuntimeError(f"claude CLI reported an error: {data.get('result')!r}; "
+                           f"stderr: {stderr}")
     usage = data.get("usage")
     if not isinstance(usage, dict) or "input_tokens" not in usage or "output_tokens" not in usage:
         raise RuntimeError(f"claude CLI result has no usage; its cost cannot be counted: "
@@ -125,16 +142,12 @@ def _to_response(data: dict, model: str, stderr: str = "") -> Any:
     models = set(data.get("modelUsage") or {})
     if models != {model}:
         raise RuntimeError(f"claude CLI ran model(s) {sorted(models)}, requested {model!r}")
-    cost = data.get("total_cost_usd")
-    if cost is None:
+    if data.get("total_cost_usd") is None:
         raise RuntimeError("claude CLI result has no total_cost_usd; spend cannot be counted")
     shaped = {"usage": SimpleNamespace(**{f: int(usage.get(f) or 0) for f in judge.USAGE_FIELDS}),
-              "cost_usd": Decimal(str(cost)), "models": models}
-    if data.get("stop_reason") == "refusal":
+              "models": models}
+    if refusal:
         return SimpleNamespace(content=[], stop_reason="refusal", **shaped)
-    if data.get("is_error"):
-        raise RuntimeError(f"claude CLI reported an error: {data.get('result')!r}; "
-                           f"stderr: {stderr}")
     for key, want in (("subtype", "success"), ("terminal_reason", "completed"),
                       ("api_error_status", None)):
         if data.get(key) != want:
@@ -149,6 +162,8 @@ def _to_response(data: dict, model: str, stderr: str = "") -> Any:
     # --json-schema output arrives through a synthetic tool call, so a completed answer
     # reports tool_use; that is the normal end of the turn.
     text = json.dumps(structured, ensure_ascii=False)
+    if judge._parse(text) is None:
+        raise RuntimeError(f"claude CLI structured_output is not a schema verdict: {text[:200]}")
     return SimpleNamespace(content=[SimpleNamespace(type="text", text=text)],
                            stop_reason="end_turn", **shaped)
 
@@ -176,30 +191,53 @@ KNOWN_ROUTE_DIFFERENCES = [
     "max_tokens is not passed to the CLI; the output cap is the CLI's own",
     "structured output goes through the CLI's synthetic tool: the request carries a "
     "structured-output tool definition and success reports stop_reason tool_use",
-    "residual CLI context remains (fixed Claude Code preamble); run from an empty temp cwd "
-    "with --safe-mode, no tools, no MCP, no settings sources, no slash commands",
+    "unidentified CLI-added input, about 1,400 tokens above the v2 API fit on unit 1 "
+    "(3,175 vs about 1,759); not captured, may vary; run from an empty temp cwd with "
+    "--safe-mode, no tools, no MCP, no settings sources, no slash commands",
     "cost is the CLI's total_cost_usd (list-price equivalent, not a charge); per-record "
     "cost_usd uses v2 rates",
 ]
 _RESUME_KEYS = ("route", "cli_version", "prompt_sha256", "units_sha256")
 
 
+def resolve_executable(which: Callable[[str], str | None] = shutil.which) -> Path:
+    """Absolute, symlink-resolved path of ``claude``, so every call runs the same binary.
+
+    Raises:
+        RuntimeError: if ``claude`` is not on PATH.
+    """
+    found = which("claude")
+    if not found:
+        raise RuntimeError("claude CLI not found on PATH")
+    return Path(found).resolve()
+
+
+def version_dir_name(executable: Path) -> str:
+    """The binary's file name (the version directory entry), never the full home path."""
+    return executable.name
+
+
 def write_meta(out: Path, units_path: Path, prompt_path: Path, *, cli_version: str,
-               git_commit: str, dirty: bool) -> Path:
+               git_commit: str, dirty: bool, cli_executable: str | None = None) -> Path:
     """Append this invocation's entry to ``<out>.meta.json`` (a JSON list); returns its path.
 
     Raises:
-        ValueError: if the file's last entry has a different route, CLI version, prompt sha
+        ValueError: if ``out`` exists and is non-empty but has no meta entries (it was not
+            written by this route, or its meta was lost), or if the file's last entry has a different route, CLI version, prompt sha
             or units sha. Nothing is written in that case.
     """
     entry = {"route": ROUTE, "requested_model": judge.MODEL, "requested_effort": judge.EFFORT,
-             "cli_version": cli_version, "git_commit": git_commit, "git_dirty": dirty,
+             "cli_version": cli_version, "cli_executable": cli_executable,
+             "git_commit": git_commit, "git_dirty": dirty,
              "prompt_sha256": judge.sha256_file(prompt_path),
              "units_sha256": judge.sha256_file(units_path),
              "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              "known_route_differences": KNOWN_ROUTE_DIFFERENCES}
     path = out.with_name(out.name + ".meta.json")
     entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not entries and out.exists() and out.stat().st_size > 0:
+        raise ValueError(f"{out} is non-empty but {path} has no meta entries; refusing to mix "
+                         "records of unknown route or CLI version into it")
     if entries:
         diff = {k: (entries[-1].get(k), entry[k]) for k in _RESUME_KEYS
                 if entries[-1].get(k) != entry[k]}
@@ -211,12 +249,17 @@ def write_meta(out: Path, units_path: Path, prompt_path: Path, *, cli_version: s
 
 
 def finish_meta(path: Path, *, observed_models: set[str], list_price_equivalent_usd: Decimal,
-                called: int) -> None:
-    """Record the outcome of this invocation on the last entry of ``path``."""
+                called: int) -> Decimal:
+    """Record this invocation's outcome on the last entry of ``path``.
+
+    Returns:
+        The CLI-reported list-price equivalent summed over every entry in the file.
+    """
     entries = json.loads(path.read_text(encoding="utf-8"))
     entries[-1].update(observed_models=sorted(observed_models), called=called,
                        list_price_equivalent_usd=str(list_price_equivalent_usd))
     path.write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    return sum((Decimal(e.get("list_price_equivalent_usd", "0")) for e in entries), Decimal(0))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -229,22 +272,26 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     units = read_units(args.units)
-    cli_version = subprocess.run(["claude", "--version"], capture_output=True, text=True,
+    executable = resolve_executable()
+    cli_version = subprocess.run([str(executable), "--version"], capture_output=True, text=True,
                                  check=True).stdout.strip()
     meta_path = write_meta(args.out, args.units, judge.PROMPT_PATH, cli_version=cli_version,
                            git_commit=_git("rev-parse", "HEAD").strip(),
-                           dirty=bool(_git("status", "--porcelain").strip()))
-    client = ClaudeCliClient()
+                           dirty=bool(_git("status", "--porcelain").strip()),
+                           cli_executable=version_dir_name(executable))
+    client = ClaudeCliClient(executable=str(executable))
+    total_cli_usd = client.total_cost_usd
     try:
         summary = judge.run(units, args.out, args.run_label, args.max_usd, client=client,
                             model=judge.MODEL, effort=judge.EFFORT, limit=args.limit,
                             provider="anthropic")
     finally:
-        finish_meta(meta_path, observed_models=client.observed_models,
+        total_cli_usd = finish_meta(meta_path, observed_models=client.observed_models,
                     list_price_equivalent_usd=client.total_cost_usd,
                     called=client.calls)
     print(f"called {summary['called']}, skipped {summary['skipped']}, "
-          f"list-price equivalent (CLI total_cost_usd, NOT charged) ${client.total_cost_usd}; "
+          f"list-price equivalent (CLI total_cost_usd, NOT charged) ${total_cli_usd} over all "
+          f"meta entries (${client.total_cost_usd} this invocation); "
           f"per-record cost_usd uses v2 rates (${summary['spent_usd']}); "
           f"stopped on budget: {summary['stopped_on_budget']}; meta {meta_path}")
 
