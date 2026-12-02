@@ -19,9 +19,20 @@ USAGE = {"input_tokens": 10, "output_tokens": 20, "cache_read_input_tokens": 3,
 VERDICT = {"verdict": "supported", "unsupported_span": None}
 
 
+FIXTURE = Path(__file__).parent / "fixtures" / "judge_cli_raw_stdout.json"
+
+
 def _cli_json(**over) -> dict:
-    data = {"type": "result", "subtype": "success", "is_error": False, "result": "",
-            "stop_reason": "end_turn", "usage": dict(USAGE), "structured_output": VERDICT}
+    """The real CLI success result (captured fixture) with ``over`` applied."""
+    data = json.loads(FIXTURE.read_text())
+    data.update(over)
+    return data
+
+
+def _synthetic(**over) -> dict:
+    """A hand-made result with the fixture's shape, for fields the fixture fixes."""
+    data = _cli_json(usage=dict(USAGE), total_cost_usd=0.5,
+                     modelUsage={"claude-opus-5-5": {}})
     data.update(over)
     return data
 
@@ -33,8 +44,9 @@ class FakeRunner:
         self._out = (stdout, returncode, stderr)
         self._raises = raises
 
-    def __call__(self, cmd, *, input, env, timeout):
-        self.calls.append({"cmd": cmd, "input": input, "env": env, "timeout": timeout})
+    def __call__(self, cmd, *, input, env, timeout, cwd):
+        self.calls.append({"cmd": cmd, "input": input, "env": env, "timeout": timeout,
+                           "cwd": cwd})
         if self._raises:
             raise self._raises
         out, rc, err = self._out
@@ -45,13 +57,22 @@ def _judge(runner: FakeRunner) -> dict:
     return judge.judge_unit(ClaudeCliClient(runner=runner), UNIT, "PROMPT")
 
 
-def test_success_via_structured_output_maps_to_judge_record():
-    runner = FakeRunner(json.dumps(_cli_json()))
-    rec = _judge(runner)
+def test_real_cli_fixture_maps_to_judge_record():
+    runner = FakeRunner(FIXTURE.read_text())
+    client = ClaudeCliClient(runner=runner)
+    rec = judge.judge_unit(client, UNIT, "PROMPT")
     assert rec["verdict"] == "supported" and rec["unsupported_span"] is None
     assert rec["stop_reason"] == "end_turn"
-    assert rec["usage"] == USAGE
+    assert rec["usage"] == {"input_tokens": 2, "output_tokens": 261,
+                            "cache_read_input_tokens": 0, "cache_creation_input_tokens": 3362}
     assert json.loads(rec["raw"]) == VERDICT
+    assert client.total_cost_usd == Decimal("0.032124")
+    assert client.observed_models == {"claude-opus-5-5"}
+
+
+def test_fixture_has_no_session_identifiers():
+    data = json.loads(FIXTURE.read_text())
+    assert "session_id" not in data and "uuid" not in data
 
 
 def test_structured_output_with_span_is_exact_schema_text():
@@ -60,10 +81,16 @@ def test_structured_output_with_span_is_exact_schema_text():
     assert (rec["verdict"], rec["unsupported_span"]) == ("partial", "5.5 billion")
 
 
-def test_falls_back_to_result_text_when_no_structured_output():
-    data = _cli_json(result=json.dumps(VERDICT))
+def test_end_turn_stop_reason_with_structured_output_is_accepted():
+    rec = _judge(FakeRunner(json.dumps(_cli_json(stop_reason="end_turn"))))
+    assert rec["verdict"] == "supported"
+
+
+def test_result_text_without_structured_output_raises():
+    data = _cli_json()
     del data["structured_output"]
-    assert _judge(FakeRunner(json.dumps(data)))["verdict"] == "supported"
+    with pytest.raises(RuntimeError, match="structured_output"):
+        _judge(FakeRunner(json.dumps(data)))
 
 
 def test_command_has_model_system_effort_schema_and_isolation_flags():
@@ -77,12 +104,29 @@ def test_command_has_model_system_effort_schema_and_isolation_flags():
     assert cmd[cmd.index("--effort") + 1] == judge.EFFORT
     assert json.loads(cmd[cmd.index("--json-schema") + 1]) == judge.VERDICT_SCHEMA
     assert cmd[cmd.index("--output-format") + 1] == "json"
-    for flag in ("--no-session-persistence", "--strict-mcp-config", "--disable-slash-commands"):
+    for flag in ("--no-session-persistence", "--strict-mcp-config", "--disable-slash-commands",
+                 "--safe-mode"):
         assert flag in cmd
+    assert "--bare" not in cmd
     assert cmd[cmd.index("--tools") + 1] == ""
     assert cmd[cmd.index("--setting-sources") + 1] == ""
     assert call["input"] == judge.user_message(UNIT)
     assert "PROMPT" not in call["input"]
+
+
+def test_runs_in_an_empty_temporary_cwd_that_is_cleaned_up():
+    runner = FakeRunner(json.dumps(_cli_json()))
+    seen = {}
+
+    def spy(cmd, **kw):
+        cwd = Path(kw["cwd"])
+        seen["empty"] = cwd.is_dir() and not any(cwd.iterdir())
+        seen["cwd"] = cwd
+        return runner(cmd, **kw)
+
+    judge.judge_unit(ClaudeCliClient(runner=spy), UNIT, "PROMPT")
+    assert seen["empty"] and not seen["cwd"].exists()
+    assert seen["cwd"] != Path.cwd()
 
 
 def test_api_key_env_vars_stripped_and_others_untouched(monkeypatch):
@@ -98,26 +142,40 @@ def test_api_key_env_vars_stripped_and_others_untouched(monkeypatch):
     assert os.environ["ANTHROPIC_API_KEY"] == "sk-secret"  # parent env not mutated
 
 
-def test_refusal_stop_reason_gives_refusal_verdict():
-    data = _cli_json(stop_reason="refusal")
+def test_refusal_gives_refusal_verdict_even_when_is_error_true():
+    data = _cli_json(stop_reason="refusal", is_error=True, subtype="error_during_execution")
     del data["structured_output"]
     assert _judge(FakeRunner(json.dumps(data)))["verdict"] == "refusal"
 
 
-def test_structured_output_with_tool_use_stop_reason_is_a_completed_turn():
-    rec = _judge(FakeRunner(json.dumps(_cli_json(stop_reason="tool_use"))))
-    assert rec["verdict"] == "supported" and rec["stop_reason"] == "end_turn"
+def test_refusal_without_usage_raises():
+    data = _cli_json(stop_reason="refusal")
+    del data["usage"]
+    with pytest.raises(RuntimeError, match="usage"):
+        _judge(FakeRunner(json.dumps(data)))
 
 
-def test_tool_use_stop_without_structured_output_is_parse_error():
-    data = _cli_json(stop_reason="tool_use", result=json.dumps(VERDICT))
+@pytest.mark.parametrize("over, match", [
+    ({"stop_reason": None}, "stop_reason"),
+    ({"stop_reason": "max_tokens"}, "stop_reason"),
+    ({"subtype": "error_max_turns"}, "subtype"),
+    ({"terminal_reason": "max_turns"}, "terminal_reason"),
+    ({"api_error_status": 429}, "api_error_status"),
+    ({"modelUsage": {"claude-sonnet-5-5": {}}}, "model"),
+    ({"modelUsage": {"claude-opus-5-5": {}, "claude-haiku-5": {}}}, "model"),
+    ({"modelUsage": {}}, "model"),
+])
+def test_unaccepted_results_raise_instead_of_becoming_verdicts(over, match):
+    with pytest.raises(RuntimeError, match=match):
+        _judge(FakeRunner(json.dumps(_cli_json(**over))))
+
+
+def test_limit_message_with_is_error_false_raises():
+    data = _cli_json(result="You've hit your session limit", subtype="success")
     del data["structured_output"]
-    assert _judge(FakeRunner(json.dumps(data)))["verdict"] == "parse_error"
-
-
-def test_non_end_turn_stop_is_parse_error():
-    rec = _judge(FakeRunner(json.dumps(_cli_json(stop_reason="max_tokens"))))
-    assert rec["verdict"] == "parse_error"
+    data["terminal_reason"] = "blocking_limit"
+    with pytest.raises(RuntimeError):
+        _judge(FakeRunner(json.dumps(data)))
 
 
 def test_is_error_raises_with_result_text():
@@ -126,9 +184,10 @@ def test_is_error_raises_with_result_text():
         _judge(FakeRunner(json.dumps(data)))
 
 
-def test_nonzero_exit_raises_with_stderr():
-    with pytest.raises(RuntimeError, match="boom on stderr"):
-        _judge(FakeRunner("", returncode=2, stderr="boom on stderr"))
+def test_nonzero_exit_raises_with_stderr_and_stdout_excerpt():
+    with pytest.raises(RuntimeError) as err:
+        _judge(FakeRunner("stdout detail here", returncode=2, stderr="boom on stderr"))
+    assert "boom on stderr" in str(err.value) and "stdout detail here" in str(err.value)
 
 
 def test_timeout_raises_runtime_error():
@@ -149,11 +208,25 @@ def test_missing_usage_raises_rather_than_recording_zero_cost():
         _judge(FakeRunner(json.dumps(data)))
 
 
+def test_missing_total_cost_raises():
+    data = _cli_json()
+    del data["total_cost_usd"]
+    with pytest.raises(RuntimeError, match="total_cost_usd"):
+        _judge(FakeRunner(json.dumps(data)))
+
+
 def test_missing_cache_fields_default_to_zero():
-    data = _cli_json(usage={"input_tokens": 5, "output_tokens": 6})
+    data = _synthetic(usage={"input_tokens": 5, "output_tokens": 6})
     rec = _judge(FakeRunner(json.dumps(data)))
     assert rec["usage"] == {"input_tokens": 5, "output_tokens": 6,
                             "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
+
+
+def test_client_sums_cli_total_cost_across_calls():
+    client = ClaudeCliClient(runner=FakeRunner(json.dumps(_cli_json())))
+    judge.judge_unit(client, UNIT, "P")
+    judge.judge_unit(client, UNIT, "P")
+    assert client.total_cost_usd == Decimal("0.064248")
 
 
 def test_run_writes_v2_records(tmp_path):
@@ -169,17 +242,66 @@ def test_run_writes_v2_records(tmp_path):
     assert "provider" not in rec
 
 
-def test_meta_sidecar_fields(tmp_path):
+def _meta(tmp_path, **over):
     units = tmp_path / "units.jsonl"
-    units.write_text("x\n")
-    out = tmp_path / "run.jsonl"
-    meta = judge_cli.write_meta(out, units, Path(judge.PROMPT_PATH),
-                                cli_version="9.9.9 (Claude Code)", git_commit="abc", dirty=True)
+    if not units.exists():
+        units.write_text("x\n")
+    kw = {"cli_version": "9.9.9 (Claude Code)", "git_commit": "abc", "dirty": True}
+    kw.update(over)
+    return judge_cli.write_meta(tmp_path / "run.jsonl", units, Path(judge.PROMPT_PATH), **kw)
+
+
+def test_meta_entry_fields(tmp_path):
+    meta = _meta(tmp_path)
     assert meta == tmp_path / "run.jsonl.meta.json"
-    data = json.loads(meta.read_text())
-    assert data["route"] == "claude-cli-subscription"
-    assert data["cli_version"] == "9.9.9 (Claude Code)"
-    assert data["git_commit"] == "abc" and data["git_dirty"] is True
-    assert data["prompt_sha256"] == judge.sha256_file(judge.PROMPT_PATH)
-    assert data["units_sha256"] == judge.sha256_file(units)
-    assert data["timestamp_utc"].endswith("Z")
+    (entry,) = json.loads(meta.read_text())
+    assert entry["route"] == "claude-cli-subscription"
+    assert entry["requested_model"] == "claude-opus-5-5"
+    assert entry["requested_effort"] == judge.EFFORT
+    assert entry["cli_version"] == "9.9.9 (Claude Code)"
+    assert entry["git_commit"] == "abc" and entry["git_dirty"] is True
+    assert entry["prompt_sha256"] == judge.sha256_file(judge.PROMPT_PATH)
+    assert entry["units_sha256"] == judge.sha256_file(tmp_path / "units.jsonl")
+    assert entry["timestamp_utc"].endswith("Z")
+    assert any("max_tokens" in d for d in entry["known_route_differences"])
+    assert any("structured" in d.lower() for d in entry["known_route_differences"])
+
+
+def test_meta_appends_one_entry_per_invocation(tmp_path):
+    _meta(tmp_path)
+    meta = _meta(tmp_path, git_commit="def")
+    assert [e["git_commit"] for e in json.loads(meta.read_text())] == ["abc", "def"]
+
+
+@pytest.mark.parametrize("over", [{"cli_version": "1.0.0"}])
+def test_meta_refuses_resume_when_cli_version_changed(tmp_path, over):
+    _meta(tmp_path)
+    with pytest.raises(ValueError, match="cli_version"):
+        _meta(tmp_path, **over)
+    assert len(json.loads((tmp_path / "run.jsonl.meta.json").read_text())) == 1
+
+
+def test_meta_refuses_resume_when_units_changed(tmp_path):
+    _meta(tmp_path)
+    (tmp_path / "units.jsonl").write_text("changed\n")
+    with pytest.raises(ValueError, match="units_sha256"):
+        _meta(tmp_path)
+
+
+def test_meta_refuses_resume_when_route_differs(tmp_path):
+    meta = _meta(tmp_path)
+    entries = json.loads(meta.read_text())
+    entries[-1]["route"] = "api"
+    meta.write_text(json.dumps(entries))
+    with pytest.raises(ValueError, match="route"):
+        _meta(tmp_path)
+
+
+def test_finish_meta_records_observed_models_and_list_price_total(tmp_path):
+    meta = _meta(tmp_path)
+    judge_cli.finish_meta(meta, observed_models={"claude-opus-5-5"},
+                          list_price_equivalent_usd=Decimal("0.064248"), called=2)
+    (entry,) = json.loads(meta.read_text())
+    assert entry["observed_models"] == ["claude-opus-5-5"]
+    assert entry["list_price_equivalent_usd"] == "0.064248"
+    assert entry["called"] == 2
