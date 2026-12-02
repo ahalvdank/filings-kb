@@ -1,0 +1,65 @@
+# Recall@k v3 candidate final 30 (Keep tier from 60-question Gemini + Claude pool), 2026-12-01.
+# Balanced: 11/11 companies (2-3 each), 5 section types, 15 fact / 15 thematic,
+# 21/30 table-heavy, 25/30 sections >=30 passages, 23 prior-FY / 7 latest-FY, 0 v2 scope overlap.
+# v3c20 trimmed to remove its compound tail (Andrew, 2026-12-01). FROZEN 2026-12-01 before any pool was built or labelled.
+questions:
+  - {id: v3c01, ticker: AMD, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What does AMD's revolving credit agreement tie its interest rate and fees to on the environmental side?"}
+  - {id: v3g02, ticker: AMD, fiscal_year: 2022, item: Item_8, kind: thematic,
+     question: "How did AMD reshape its debt, revolving credit, and commercial paper arrangements during 2022?"}
+  - {id: v3g03, ticker: AMD, fiscal_year: 2021, item: Item_1A, kind: thematic,
+     question: "How could AMD's reliance on outside chipmakers and minimum wafer purchase commitments hurt its business?"}
+  - {id: v3c03, ticker: AMZN, fiscal_year: 2022, item: Item_7_MDA, kind: fact,
+     question: "What operating income did Amazon guide to for the first quarter of 2023?"}
+  - {id: v3g04, ticker: AMZN, fiscal_year: 2021, item: Item_8, kind: fact,
+     question: "What happened in 2021 with the European Commission's state aid tax dispute over Amazon's Luxembourg operations?"}
+  - {id: v3g05, ticker: AMZN, fiscal_year: 2025, item: Item_8, kind: thematic,
+     question: "How did Amazon expand its borrowing capacity and issue new debt during 2025?"}
+  - {id: v3c06, ticker: BA, fiscal_year: 2023, item: Item_8, kind: fact,
+     question: "What portion of Boeing's year-end 2023 backlog did it expect to turn into revenue during 2024?"}
+  - {id: v3c08, ticker: BA, fiscal_year: 2022, item: Item_8, kind: thematic,
+     question: "What legal and regulatory proceedings stemming from the 737 MAX accidents does Boeing describe in its 2022 notes?"}
+  - {id: v3g07, ticker: BA, fiscal_year: 2024, item: Item_8, kind: thematic,
+     question: "How did Boeing raise new equity and debt financing during 2024 to bolster its liquidity?"}
+  - {id: v3c09, ticker: CVX, fiscal_year: 2023, item: Item_1, kind: fact,
+     question: "By how much did Chevron expect its worldwide production to grow in 2024?"}
+  - {id: v3g10, ticker: CVX, fiscal_year: 2022, item: Item_1, kind: thematic,
+     question: "How was Chevron expanding its renewable fuels and lower-carbon commercial businesses in 2022?"}
+  - {id: v3g12, ticker: GOOGL, fiscal_year: 2024, item: Item_7_MDA, kind: fact,
+     question: "What quarterly cash dividend did Alphabet initiate for the first time in 2024?"}
+  - {id: v3g13, ticker: GOOGL, fiscal_year: 2021, item: Item_8, kind: fact,
+     question: "How much total borrowing capacity did Alphabet secure under the revolving credit lines it entered into in April 2021?"}
+  - {id: v3g14, ticker: GOOGL, fiscal_year: 2025, item: Item_1A, kind: thematic,
+     question: "What workforce, culture, and talent retention challenges does Alphabet highlight as risks to its business?"}
+  - {id: v3c16, ticker: INTC, fiscal_year: 2025, item: Item_8, kind: fact,
+     question: "At what price per share did Intel agree to sell stock to NVIDIA in 2025?"}
+  - {id: v3g15, ticker: INTC, fiscal_year: 2024, item: Item_8, kind: thematic,
+     question: "How did Intel expand and amend its bank revolving credit facilities across 2024 and early 2025?"}
+  - {id: v3g17, ticker: INTC, fiscal_year: 2022, item: Item_8, kind: fact,
+     question: "How much did Intel raise through Arizona municipal development bonds during 2022?"}
+  - {id: v3g18, ticker: JPM, fiscal_year: 2021, item: Item_1A, kind: thematic,
+     question: "How could a credit rating downgrade hurt JPMorgan's funding costs and market access?"}
+  - {id: v3g19, ticker: JPM, fiscal_year: 2022, item: Item_1A, kind: thematic,
+     question: "What operational and reputational risks does JPMorgan face from failing to manage conflicts of interest?"}
+  - {id: v3c20, ticker: META, fiscal_year: 2023, item: Item_7_MDA, kind: thematic,
+     question: "How did Reality Labs perform in 2023?"}
+  - {id: v3c21, ticker: META, fiscal_year: 2022, item: Item_8, kind: fact,
+     question: "What did the FTC do in July 2022 about Meta's planned purchase of Within Unlimited?"}
+  - {id: v3g20, ticker: META, fiscal_year: 2025, item: Item_8, kind: fact,
+     question: "How much did Meta raise in its November 2025 senior unsecured notes offering?"}
+  - {id: v3c23, ticker: MSFT, fiscal_year: 2023, item: Item_7_MDA, kind: thematic,
+     question: "What drove the revenue changes in each of Microsoft's three segments during fiscal 2023?"}
+  - {id: v3g23, ticker: MSFT, fiscal_year: 2026, item: Item_8, kind: fact,
+     question: "What share of its remaining performance obligations did Microsoft expect to recognize as revenue within twelve months at fiscal 2026 year-end?"}
+  - {id: v3g25, ticker: MSFT, fiscal_year: 2025, item: Item_1A, kind: thematic,
+     question: "How does Microsoft describe its exposure to nation-state cyberattacks and security vulnerabilities across its cloud services?"}
+  - {id: v3c27, ticker: NVDA, fiscal_year: 2026, item: Item_15, kind: fact,
+     question: "How much did NVIDIA enlarge its commercial paper program in January 2026?"}
+  - {id: v3g26, ticker: NVDA, fiscal_year: 2025, item: Item_15, kind: fact,
+     question: "How much did NVIDIA spend on stock buybacks after fiscal 2025 closed through February 2025?"}
+  - {id: v3g27, ticker: NVDA, fiscal_year: 2025, item: Item_1A, kind: thematic,
+     question: "How can rapid architecture transitions and complex new product launches create supply and revenue risks for NVIDIA?"}
+  - {id: v3g29, ticker: UNH, fiscal_year: 2025, item: Item_8, kind: fact,
+     question: "How large was the receivables financing facility UnitedHealth entered into during 2025?"}
+  - {id: v3g30, ticker: UNH, fiscal_year: 2021, item: Item_1, kind: thematic,
+     question: "How does UnitedHealth organize its business across its four reportable segments?"}
