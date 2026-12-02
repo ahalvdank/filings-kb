@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from evals.v3.recall.build import assert_frozen, check_disjoint
+from evals.v3.recall.build import assert_frozen, check_disjoint, main
 
 REPO = Path(__file__).resolve().parents[1]
 V2_QUESTIONS = REPO / "evals/v2/recall/questions.yaml"
@@ -139,3 +139,12 @@ class TestClaudeCandidates:
 @pytest.mark.skipif(not V3_FROZEN.exists(), reason="questions.yaml is picked and frozen by the owner later")
 def test_v3_questions_disjoint_from_v2():
     assert check_disjoint(load(V3_FROZEN), load(V2_QUESTIONS)) == []
+
+
+class TestMainRefusesUnfrozen:
+    def test_untracked_questions_file_raises_and_writes_nothing(self, tmp_git_repo: Path):
+        (tmp_git_repo / "questions.yaml").write_text("questions: []\n")
+        with pytest.raises(RuntimeError, match="uncommitted"):
+            main(["--db", "unused.sqlite", "--chroma", "unused", "--out-dir", str(tmp_git_repo)])
+        assert not (tmp_git_repo / "pool.json").exists()
+        assert not (tmp_git_repo / "labelling_sheet.csv").exists()
