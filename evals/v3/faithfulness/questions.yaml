@@ -1,5 +1,5 @@
-# Draft fresh faithfulness questions (Phase M Task 6), for Andrew's review.
-# Same schema as config/questions.yaml. Renamed to questions.yaml and frozen once approved.
+# Fresh faithfulness questions (Phase M Task 6). FROZEN 2026-12-01 after Andrew's and Gemini's review,
+# before any answer was generated. Same schema as config/questions.yaml.
 # Disjoint from config/questions.yaml (tests/test_v3_faithfulness_questions.py).
 # 6 comparative (more than one filing) + 6 single-filing; 8 questions name Item 7/8 tables.
 top_k: 20
@@ -28,9 +28,9 @@ questions:
     items: [Item_1A, Item_8]
     featured: false
 
-  - slug: amzn-capex-cash-flow-and-debt-fy24-fy25
-    title: Amazon capital spending, cash flow and debt, FY2024 to FY2025
-    question: How did Amazon's capital expenditures, operating cash flow, free cash flow and long-term debt balances change from its FY2024 10-K to its FY2025 10-K?
+  - slug: amzn-debt-credit-and-capex-fy24-fy25
+    title: Amazon debt, credit facilities and capital spending, FY2024 to FY2025
+    question: How did the debt issuances, credit facilities and capital-expenditure plans that Amazon discloses change between its FY2024 and FY2025 10-Ks?
     category: capital_structure
     filings:
       - {ticker: AMZN, fiscal_year: 2024}
@@ -56,7 +56,7 @@ questions:
       - {ticker: AMZN, fiscal_year: 2025}
       - {ticker: GOOGL, fiscal_year: 2025}
       - {ticker: MSFT, fiscal_year: 2026}
-    items: [Item_7_MDA, Item_8]
+    items: [Item_7_MDA]
     featured: false
 
   - slug: meta-vs-googl-ad-dependence-and-privacy-risk-fy25
@@ -71,7 +71,7 @@ questions:
 
   - slug: nvda-platform-revenue-growth-vs-charges-fy26
     title: NVIDIA platform revenue growth against inventory and export charges, FY2026
-    question: Where does NVIDIA's FY2026 MD&A account of revenue growth by market platform and gross margin sit in tension with the inventory, supply-commitment and export-license charges it discloses?
+    question: How does NVIDIA's FY2026 MD&A report revenue growth by market platform and gross margin alongside the inventory, supply-commitment and export-license charges it discloses?
     category: contradiction
     filings:
       - {ticker: NVDA, fiscal_year: 2026}
@@ -80,20 +80,20 @@ questions:
 
   - slug: msft-ai-demand-vs-capacity-and-capex-fy26
     title: Microsoft AI demand against capacity limits and capital spending, FY2026
-    question: What tensions exist in Microsoft's FY2026 10-K between its description of AI and cloud demand and the datacenter capacity, supply and capital-spending constraints it discloses?
+    question: How does Microsoft's FY2026 10-K describe AI and cloud demand alongside the datacenter capacity, supply and capital-spending constraints it discloses?
     category: contradiction
     filings:
       - {ticker: MSFT, fiscal_year: 2026}
     items: [Item_7_MDA, Item_1A]
     featured: false
 
-  - slug: googl-buybacks-dividends-and-debt-fy25
-    title: Alphabet buybacks, dividends and debt, FY2025
-    question: How much did Alphabet spend on share repurchases and dividends in FY2025, and what does it disclose about its outstanding debt and liquidity?
+  - slug: intc-equity-warrants-and-debt-fy25
+    title: Intel equity, warrant and debt financing, FY2025
+    question: What equity and warrant issuances and debt maturities does Intel disclose in its FY2025 financial statement notes?
     category: capital_structure
     filings:
-      - {ticker: GOOGL, fiscal_year: 2025}
-    items: [Item_5, Item_7_MDA, Item_8]
+      - {ticker: INTC, fiscal_year: 2025}
+    items: [Item_8]
     featured: false
 
   - slug: cvx-legal-proceedings-vs-risk-language-fy25
@@ -114,9 +114,9 @@ questions:
     items: [Item_1, Item_1A]
     featured: false
 
-  - slug: amd-segment-results-and-inventory-fy24
-    title: AMD segment results and inventory charges, FY2024
-    question: How did AMD's revenue and operating income differ across its reportable segments in FY2024, and what inventory or other charges does it say affected those results?
+  - slug: amd-segment-results-and-charges-fy24
+    title: AMD segment results and charges, FY2024
+    question: How did AMD's revenue and operating income differ across its reportable segments in FY2024, and what restructuring, acquisition or other charges does it say affected those results?
     category: contradiction
     filings:
       - {ticker: AMD, fiscal_year: 2024}
