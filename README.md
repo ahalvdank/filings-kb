@@ -4,7 +4,7 @@ Part of [portfolio.kellidoscope.com](https://portfolio.kellidoscope.com).
 
 A pipeline over 61 SEC filings (12 companies, five fiscal years each, plus one 10-K/A). It fetches the filings, splits them into sections and chunks, embeds them, links the claims extracted from them into a small knowledge store, and answers questions with sentence-level citations back to the source passages. The "Query Traces" demo on my portfolio site renders the 12 answers exported in `exports/traces/`, 8 of them featured.
 
-I was the architect, product manager and engineering team lead; AI coding agents worked like my staff engineers and wrote most of the code.
+I was the architect, product manager and engineering team lead. I wrote code, and AI coding agents acted like my staff engineers and force multipliers.
 
 This is a public rewrite of my private pipeline: the code is rewritten, not copied. Two things come over unchanged, the v3 extraction prompt and its extraction outputs, described below.
 
