@@ -1,6 +1,8 @@
 # filings-kb
 
-Part of [portfolio.kellidoscope.com](https://portfolio.kellidoscope.com).
+Part of [www.kellidoscope.com](https://www.kellidoscope.com). The [case study](https://www.kellidoscope.com/projects/10k-kb/) covers the design, and the [query traces](https://www.kellidoscope.com/demos/10k-kb/) replay the answers.
+
+On this sample: 0.96 recall@10 over 30 questions, 101 of 126 answer sentences supported by their citations (Claude Opus 5.5 as judge), and 42 of 50 audited claims fully correct. Methods and caveats are under [v2 evals](#v2-evals).
 
 A pipeline over 61 SEC filings (12 companies, five fiscal years each, plus one 10-K/A). It fetches the filings, splits them into sections and chunks, embeds them, links the claims extracted from them into a small knowledge store, and answers questions with sentence-level citations back to the source passages. The "Query Traces" demo on my portfolio site renders the 12 answers exported in `exports/traces/`, 8 of them featured.
 
@@ -17,8 +19,6 @@ git clone https://github.com/ahalvdank/filings-kb && cd filings-kb
 make install
 make traces-from-cache
 ```
-
-The repository URL goes live when the portfolio site launches.
 
 `make traces-from-cache` needs no API key, no database and no network. It rebuilds `exports/` (traces, audit notes, `manifest.json`, `failed.json`) from the committed answers in `data/committed/answers/`, and the output is byte-identical to what is committed. The install is the slow part (torch and chromadb).
 
